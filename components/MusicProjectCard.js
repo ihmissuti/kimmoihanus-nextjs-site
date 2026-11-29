@@ -76,6 +76,36 @@ function ReleaseRow({ label, release, accent }) {
   );
 }
 
+function ScoreRow({ score, accent }) {
+  const link = 'font-mono text-xs uppercase tracking-widest transition-colors music-stage-link';
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <span className="font-mono text-xs uppercase tracking-widest" style={{ color: accent }}>
+        Sheet music
+      </span>
+      <span className="text-white">{score.title}</span>
+      <a href={score.pdf} target="_blank" rel="noopener" className={link}>
+        {score.label} ↓
+      </a>
+      {score.youtube_url && (
+        <a href={score.youtube_url} target="_blank" rel="noopener noreferrer" className={link}>
+          YouTube ↗
+        </a>
+      )}
+      {score.spotify_url && (
+        <a href={score.spotify_url} target="_blank" rel="noopener noreferrer" className={link}>
+          Spotify ↗
+        </a>
+      )}
+      {!score.spotify_url && score.release_date && (
+        <span className="text-sm" style={{ color: '#9ca3af' }}>
+          Spotify {formatReleaseDate(score.release_date)}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function MusicProjectCard({ project, size = 'featured', releases = null }) {
   const accent = project.accent || '#e8622c';
   const compact = size === 'compact';
@@ -120,6 +150,14 @@ export default function MusicProjectCard({ project, size = 'featured', releases 
         <div className="mb-6 space-y-2 text-sm" style={{ color: '#d1d5db' }}>
           <ReleaseRow label="Latest" release={releases.latest} accent={accent} />
           <ReleaseRow label="Next" release={releases.next} accent={accent} />
+        </div>
+      )}
+
+      {!compact && releases && releases.scores && releases.scores.length > 0 && (
+        <div className="mb-6 space-y-2 text-sm" style={{ color: '#d1d5db' }}>
+          {releases.scores.map((score) => (
+            <ScoreRow key={score.pdf} score={score} accent={accent} />
+          ))}
         </div>
       )}
 
