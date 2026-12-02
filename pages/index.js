@@ -13,7 +13,7 @@ import styles from '@/css/graphics.module.css';
 import PostListItem from '@/components/PostListItem';
 
 const DESCRIPTION =
-  'Songwriter behind Cometfall and rotwurm, from Helsinki. I write and compose the songs on guitar, bass or MIDI, and AI performs and produces them from my demos. Also Co-Founder & CTO at Superlines.';
+  'Co-founder at Superlines (AI Search Intelligence Platform) and AI Native Growth at F-Secure. Songwriting since 2005; main projects Cometfall and rotwurm. Original instrumentals on Spotify and YouTube, wider catalogue on SoundCloud.';
 
 export async function getStaticProps() {
   const [posts, graphics] = await Promise.all([getPosts(), getGraphics()]);
@@ -39,17 +39,39 @@ export default function Home({ posts, graphics, releases }) {
         <div className="mb-12">
           <h1 className="text-4xl font-black mb-4">Kimmo Ihanus</h1>
           <p className="text-2xl font-bold leading-snug mb-4">
-            Songwriter behind Cometfall and rotwurm. Helsinki, Finland.
-          </p>
-          <p className="font-medium leading-relaxed mb-6 text-gray-600 dark:text-gray-300">
-            I write and compose the songs on guitar, bass or MIDI. AI performs and produces them from my demos.
-          </p>
-          <p className="text-sm text-gray-600 dark:text-gray-300">
-            Also: Co-Founder &amp; CTO at{' '}
+            Co-founder at{' '}
             <a href="https://www.superlines.io" className="underline">
               Superlines
+            </a>{' '}
+            – AI Search Intelligence Platform. AI Native Growth at F-Secure.
+          </p>
+          <p className="font-medium leading-relaxed mb-4 text-gray-600 dark:text-gray-300">
+            Songwriting since 2005. Main projects:{' '}
+            <a href="https://cometfallmusic.com" className="underline">
+              Cometfall
+            </a>{' '}
+            and{' '}
+            <a href="https://rotwurm.com" className="underline">
+              rotwurm
             </a>
-            .{' '}
+            . Original instrumentals on{' '}
+            <a href="https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf" className="underline">
+              Spotify
+            </a>{' '}
+            and{' '}
+            <a href="https://www.youtube.com/@kimmoihanus" className="underline">
+              YouTube
+            </a>
+            .
+          </p>
+          <p className="font-medium leading-relaxed mb-6 text-gray-600 dark:text-gray-300">
+            Wider catalogue of music on{' '}
+            <a href="https://soundcloud.com/ihmissuti" className="underline">
+              SoundCloud
+            </a>
+            .
+          </p>
+          <p className="text-sm text-gray-600 dark:text-gray-300">
             <Link href="/cv">
               <a className="font-medium hover:underline">Work &amp; CV →</a>
             </Link>{' '}
