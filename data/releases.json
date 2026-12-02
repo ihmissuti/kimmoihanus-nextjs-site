@@ -370,6 +370,9 @@
           "pdf": "/scores/the-invisible-child.pdf",
           "label": "Free piano score (PDF)",
           "youtube_url": "https://youtu.be/d33wcsN6h8g",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/NNzzX"
+          },
           "release_date": "2026-12-11"
         }
       ]
