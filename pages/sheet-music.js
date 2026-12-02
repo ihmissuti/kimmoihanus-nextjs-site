@@ -12,9 +12,21 @@ export async function getStaticProps() {
 
 const link = 'font-mono text-xs uppercase tracking-widest transition-colors music-stage-link';
 
+// youtu.be/<id>, youtube.com/watch?v=<id> or /shorts/<id> -> the video id.
+function youtubeId(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname === 'youtu.be') return u.pathname.slice(1) || null;
+    return u.searchParams.get('v') || u.pathname.split('/').filter(Boolean).pop() || null;
+  } catch (e) {
+    return null;
+  }
+}
+
 function ScoreCard({ score }) {
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = !score.spotify_url && score.release_date && score.release_date > today;
+  const videoId = score.youtube_url && youtubeId(score.youtube_url);
   return (
     <div className="rounded-lg border p-6 md:p-8" style={{ backgroundColor: '#0d0d0d', borderColor: '#262626' }}>
       <p className="font-mono text-xs uppercase tracking-widest mb-2" style={{ color: '#e8622c' }}>
@@ -25,6 +37,22 @@ function ScoreCard({ score }) {
         <p className="mb-5" style={{ color: '#9ca3af' }}>
           {score.note}
         </p>
+      )}
+      {videoId && (
+        <div
+          className="mb-6 rounded overflow-hidden"
+          style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}
+        >
+          <iframe
+            title={`${score.title} (video)`}
+            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            loading="lazy"
+            frameBorder="0"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+          ></iframe>
+        </div>
       )}
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
         <a href={score.pdf} target="_blank" rel="noopener" className={link}>
