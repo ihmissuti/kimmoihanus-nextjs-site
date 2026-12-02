@@ -13,6 +13,7 @@ export default function Header() {
         <nav className="flex items-center">
           <NavItem href="/">Home</NavItem>
           <NavItem href="/music">Music</NavItem>
+          <NavItem href="/sheet-music">Scores</NavItem>
           <NavItem href="/posts">Posts</NavItem>
           <NavItem href="/cv">Work</NavItem>
         </nav>

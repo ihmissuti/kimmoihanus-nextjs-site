@@ -1,13 +1,10 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
       "name": "Cometfall",
-      "genres": [
-        "alternative rock",
-        "psychedelic rock"
-      ],
+      "genres": ["alternative rock", "psychedelic rock"],
       "spotify": "https://open.spotify.com/artist/2HQ9MRr9LEem4ZTzJM8KsN",
       "website": "https://cometfallmusic.com",
       "same_as": [
@@ -191,18 +188,9 @@
     },
     "napalm-cunt": {
       "name": "Napalm Cunt",
-      "genres": [
-        "death metal",
-        "black metal",
-        "gore metal",
-        "goregrind",
-        "industrial metal"
-      ],
+      "genres": ["death metal", "black metal", "gore metal", "goregrind", "industrial metal"],
       "founded": 2005,
-      "founders": [
-        "Jon Korhonen",
-        "Kimmo Ihanus"
-      ],
+      "founders": ["Jon Korhonen", "Kimmo Ihanus"],
       "spotify": "https://open.spotify.com/artist/68HEecYIedPW8gll8KTpJg",
       "website": "https://napalmcunt.com",
       "same_as": [
@@ -269,85 +257,22 @@
       ]
     },
     "amzart": {
-      "name": "Amzart",
-      "genres": [
-        "hip-hop",
-        "rap"
-      ],
-      "spotify": "https://open.spotify.com/artist/2IA9euRzwuly5CuCNEypCJ",
+      "name": "amzart",
+      "genres": [],
+      "spotify": null,
       "website": null,
-      "same_as": [
-        "https://open.spotify.com/artist/2IA9euRzwuly5CuCNEypCJ",
-        "https://www.instagram.com/amzartmusic/"
-      ],
-      "latest": {
-        "title": "No Coast",
-        "type": "single",
-        "date": "2026-11-21"
-      },
-      "next": {
-        "title": "Night Bell",
-        "type": "single",
-        "date": "2026-12-11"
-      },
-      "released": [
-        {
-          "title": "No Coast",
-          "type": "single",
-          "date": "2026-11-21"
-        },
-        {
-          "title": "Fall Awake",
-          "type": "single",
-          "date": "2026-10-31"
-        },
-        {
-          "title": "Chase Angels",
-          "type": "single",
-          "date": "2026-10-10"
-        },
-        {
-          "title": "Bow When It's Time",
-          "type": "single",
-          "date": "2026-09-19"
-        },
-        {
-          "title": "You Go Soft",
-          "type": "single",
-          "date": "2026-08-28",
-          "spotify_url": "https://open.spotify.com/track/4Xg01CJsq3sAh7XDYcSwsI"
-        },
-        {
-          "title": "800mg",
-          "type": "album",
-          "date": "2026-07-31",
-          "spotify_url": "https://open.spotify.com/album/3TnthYcmY7eiIndmgk8CI9"
-        }
-      ],
-      "upcoming": [
-        {
-          "title": "Night Bell",
-          "type": "single",
-          "date": "2026-12-11"
-        }
-      ]
+      "same_as": [],
+      "latest": null,
+      "next": null,
+      "released": [],
+      "upcoming": []
     },
     "erizou": {
-      "name": "Erizou",
-      "genres": [
-        "EDM",
-        "progressive house",
-        "reggaeton",
-        "latin"
-      ],
-      "spotify": "https://open.spotify.com/artist/7GY9sAyIvttsZav3Xtn6v1",
+      "name": "erizou",
+      "genres": [],
+      "spotify": null,
       "website": null,
-      "same_as": [
-        "https://open.spotify.com/artist/7GY9sAyIvttsZav3Xtn6v1",
-        "https://www.youtube.com/@erizou_official",
-        "https://www.instagram.com/erizou_official/",
-        "https://www.tiktok.com/@erizou_"
-      ],
+      "same_as": [],
       "latest": {
         "title": "Lado oscuro",
         "type": "album",
@@ -359,54 +284,24 @@
           "title": "Lado oscuro",
           "type": "album",
           "date": "2026-07-03"
-        },
-        {
-          "title": "Lado Oscuro",
-          "type": "single",
-          "date": "2026-06-19",
-          "spotify_url": "https://open.spotify.com/track/0vJyGeOx1jZxCtS9vx7zNz"
-        },
-        {
-          "title": "Cántame",
-          "type": "single",
-          "date": "2026-06-05",
-          "spotify_url": "https://open.spotify.com/track/1d3x2hBppw08tpzukKQ3f1"
         }
       ],
       "upcoming": []
     },
     "halogeist": {
-      "name": "Halogeist",
-      "genres": [
-        "EDM"
-      ],
-      "spotify": "https://open.spotify.com/artist/5uajUWjmTDxgSvWDUFSWuQ",
+      "name": "halogeist",
+      "genres": [],
+      "spotify": null,
       "website": null,
-      "same_as": [
-        "https://open.spotify.com/artist/5uajUWjmTDxgSvWDUFSWuQ",
-        "https://www.instagram.com/halogeistmusic"
-      ],
-      "latest": {
-        "title": "Enter the Chamber",
-        "type": "album",
-        "date": "2026-08-29"
-      },
+      "same_as": [],
+      "latest": null,
       "next": null,
-      "released": [
-        {
-          "title": "Enter the Chamber",
-          "type": "album",
-          "date": "2026-08-29"
-        }
-      ],
+      "released": [],
       "upcoming": []
     },
     "kimmo-ihanus": {
       "name": "Kimmo Ihanus",
-      "genres": [
-        "Acoustic guitar",
-        "Instrumental"
-      ],
+      "genres": ["Acoustic guitar", "Instrumental"],
       "spotify": "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
       "website": "https://kimmoihanus.com",
       "same_as": [
@@ -457,6 +352,14 @@
         }
       ],
       "scores": [
+        {
+          "title": "Orbit",
+          "pdf": "/scores/orbit.pdf",
+          "label": "Free piano score (draft PDF)",
+          "note": "Written for solo piano from my 2015 acoustic guitar instrumental. A draft that no pianist has checked yet, so treat it as a guide and play it your way.",
+          "demo_url": "https://soundcloud.com/ihmissuti/orbit",
+          "release_date": "2026-12-04"
+        },
         {
           "title": "The Invisible Child",
           "pdf": "/scores/the-invisible-child.pdf",
