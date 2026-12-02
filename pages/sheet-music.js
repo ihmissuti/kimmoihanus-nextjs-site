@@ -45,6 +45,16 @@ function ScoreCard({ score }) {
             YouTube ↗
           </a>
         )}
+        {score.store_links?.musicnotes && (
+          <a href={score.store_links.musicnotes} target="_blank" rel="noopener noreferrer" className={link}>
+            Support: Musicnotes ↗
+          </a>
+        )}
+        {score.store_links?.arrangeme && (
+          <a href={score.store_links.arrangeme} target="_blank" rel="noopener noreferrer" className={link}>
+            Support: Sheet Music Plus ↗
+          </a>
+        )}
         {score.demo_url && (
           <a href={score.demo_url} target="_blank" rel="noopener noreferrer" className={link}>
             Original demo ↗

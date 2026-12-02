@@ -4,10 +4,7 @@
   "artists": {
     "cometfall": {
       "name": "Cometfall",
-      "genres": [
-        "alternative rock",
-        "psychedelic rock"
-      ],
+      "genres": ["alternative rock", "psychedelic rock"],
       "spotify": "https://open.spotify.com/artist/2HQ9MRr9LEem4ZTzJM8KsN",
       "website": "https://cometfallmusic.com",
       "same_as": [
@@ -191,18 +188,9 @@
     },
     "napalm-cunt": {
       "name": "Napalm Cunt",
-      "genres": [
-        "death metal",
-        "black metal",
-        "gore metal",
-        "goregrind",
-        "industrial metal"
-      ],
+      "genres": ["death metal", "black metal", "gore metal", "goregrind", "industrial metal"],
       "founded": 2005,
-      "founders": [
-        "Jon Korhonen",
-        "Kimmo Ihanus"
-      ],
+      "founders": ["Jon Korhonen", "Kimmo Ihanus"],
       "spotify": "https://open.spotify.com/artist/68HEecYIedPW8gll8KTpJg",
       "website": "https://napalmcunt.com",
       "same_as": [
@@ -313,10 +301,7 @@
     },
     "kimmo-ihanus": {
       "name": "Kimmo Ihanus",
-      "genres": [
-        "Acoustic guitar",
-        "Instrumental"
-      ],
+      "genres": ["Acoustic guitar", "Instrumental"],
       "spotify": "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
       "website": "https://kimmoihanus.com",
       "same_as": [
@@ -370,9 +355,13 @@
         {
           "title": "Orbit",
           "pdf": "/scores/orbit.pdf",
-          "label": "Free piano score (draft PDF)",
-          "note": "Written for solo piano from my 2015 acoustic guitar instrumental. A draft that no pianist has checked yet, so treat it as a guide and play it your way.",
+          "label": "Free piano score (PDF)",
+          "note": "Written for solo piano from my 2015 acoustic guitar instrumental, and played through by a professional pianist. Intermediate level. Pedal throughout; small freedoms with the tempo are welcome.",
           "demo_url": "https://soundcloud.com/ihmissuti/orbit",
+          "midi": "/scores/orbit.mid",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/TGgzS"
+          },
           "release_date": "2026-12-04"
         },
         {
