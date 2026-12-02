@@ -52,7 +52,7 @@ function ScoreCard({ score }) {
         )}
         {score.store_links?.arrangeme && (
           <a href={score.store_links.arrangeme} target="_blank" rel="noopener noreferrer" className={link}>
-            Support: Sheet Music Plus ↗
+            Support: Sheet Music Direct ↗
           </a>
         )}
         {score.demo_url && (
