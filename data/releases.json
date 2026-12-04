@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
@@ -26,16 +26,21 @@
         "https://genius.com/artists/Cometfall"
       ],
       "latest": {
-        "title": "Ashes in Blue",
-        "type": "single",
-        "date": "2026-11-27"
-      },
-      "next": {
         "title": "I Forgot How to Move",
         "type": "single",
         "date": "2026-12-04"
       },
+      "next": {
+        "title": "Move Me, Great Power",
+        "type": "album",
+        "date": "2026-12-11"
+      },
       "released": [
+        {
+          "title": "I Forgot How to Move",
+          "type": "single",
+          "date": "2026-12-04"
+        },
         {
           "title": "Ashes in Blue",
           "type": "single",
@@ -61,20 +66,9 @@
           "type": "album",
           "date": "2026-10-16",
           "spotify_url": "https://open.spotify.com/album/3y9iOO9TnB2Eqo8YSUgSIT"
-        },
-        {
-          "title": "Undertow",
-          "type": "single",
-          "date": "2026-09-25",
-          "spotify_url": "https://open.spotify.com/track/2bTngUPJK4EyVEfKCFznh9"
         }
       ],
       "upcoming": [
-        {
-          "title": "I Forgot How to Move",
-          "type": "single",
-          "date": "2026-12-04"
-        },
         {
           "title": "Move Me, Great Power",
           "type": "album",
@@ -105,16 +99,21 @@
         "https://genius.com/artists/Rotwurm"
       ],
       "latest": {
-        "title": "War Slime",
-        "type": "single",
-        "date": "2026-11-27"
-      },
-      "next": {
         "title": "The Wound of Existence",
         "type": "single",
         "date": "2026-12-04"
       },
+      "next": {
+        "title": "The Inverse Tide",
+        "type": "single",
+        "date": "2026-12-11"
+      },
       "released": [
+        {
+          "title": "The Wound of Existence",
+          "type": "single",
+          "date": "2026-12-04"
+        },
         {
           "title": "War Slime",
           "type": "single",
@@ -139,19 +138,9 @@
           "title": "She Grinds",
           "type": "single",
           "date": "2026-10-16"
-        },
-        {
-          "title": "Into the Hollow of a Stone",
-          "type": "single",
-          "date": "2026-10-09"
         }
       ],
       "upcoming": [
-        {
-          "title": "The Wound of Existence",
-          "type": "single",
-          "date": "2026-12-04"
-        },
         {
           "title": "The Inverse Tide",
           "type": "single",
@@ -325,17 +314,28 @@
         "https://www.youtube.com/@kimmoihanus"
       ],
       "latest": {
-        "title": "Sunday Bubble",
+        "title": "Orbit",
         "type": "single",
-        "date": "2026-11-27",
-        "spotify_url": "https://open.spotify.com/track/3TbYwdWO9mAs3WckCUMw3p"
+        "date": "2026-12-04",
+        "spotify_url": "https://open.spotify.com/track/0do3zPBiDCDGZqDWtBhKJi"
       },
       "next": {
-        "title": "800mg",
+        "title": "The Invisible Child",
         "type": "single",
-        "date": "2026-12-04"
+        "date": "2026-12-11"
       },
       "released": [
+        {
+          "title": "Orbit",
+          "type": "single",
+          "date": "2026-12-04",
+          "spotify_url": "https://open.spotify.com/track/0do3zPBiDCDGZqDWtBhKJi"
+        },
+        {
+          "title": "800mg",
+          "type": "single",
+          "date": "2026-12-04"
+        },
         {
           "title": "Sunday Bubble",
           "type": "single",
@@ -350,16 +350,6 @@
         }
       ],
       "upcoming": [
-        {
-          "title": "800mg",
-          "type": "single",
-          "date": "2026-12-04"
-        },
-        {
-          "title": "Orbit",
-          "type": "single",
-          "date": "2026-12-04"
-        },
         {
           "title": "The Invisible Child",
           "type": "single",
@@ -378,6 +368,7 @@
             "musicnotes": "https://www.musicnotes.com/l/TGgzS",
             "arrangeme": "https://www.sheetmusicdirect.com/en-US/se/ID_No/2326829/Product.aspx"
           },
+          "spotify_url": "https://open.spotify.com/track/0do3zPBiDCDGZqDWtBhKJi",
           "release_date": "2026-12-04"
         },
         {
