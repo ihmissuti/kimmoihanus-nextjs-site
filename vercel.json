@@ -1,12 +1,24 @@
 {
   "framework": null,
-  "installCommand": "npm install --no-audit --no-fund --ignore-scripts && python3 -m pip install -r site/requirements.txt",
-  "buildCommand": "python3 site/build.py",
+  "installCommand": "npm install --no-audit --no-fund --ignore-scripts && python3 -m pip install --target .pylib -r site/requirements.txt",
+  "buildCommand": "PYTHONPATH=.pylib python3 site/build.py",
   "outputDirectory": "site/dist",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/cv", "destination": "/work/", "permanent": true },
-    { "source": "/writing", "destination": "/posts/", "permanent": true },
-    { "source": "/writing/", "destination": "/posts/", "permanent": true }
+    {
+      "source": "/cv",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "destination": "/posts/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/",
+      "destination": "/posts/",
+      "permanent": true
+    }
   ]
 }
