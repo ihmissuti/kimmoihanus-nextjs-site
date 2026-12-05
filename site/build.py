@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Plain-HTML build of kimmoihanus.com (prototype, branch plain-html).
+
+No framework, no npm. Reads the same data the Next.js site reads
+(data/releases.json, written by music-projects/tools/site-kimmoihanus/export.py)
+plus media.json (Spotify covers, YouTube feed) and writes static files to dist/.
+
+    python3 site/build.py            # -> site/dist/
+    python3 -m http.server -d site/dist 8080
+
+Two layers:
+  * visual pages  (/, /music/, /sheet-music/)  - covers, players, video, score previews
+  * text pages    (/music/<artist>/, /sheet-music/<slug>/) - the SEO/GEO pages with
+                   full text, facts and JSON-LD; the visual pages link into them.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DIST = HERE / "dist"
+SITE = "https://kimmoihanus.com"
+TODAY = date.today().isoformat()
+
+REL = json.loads((ROOT / "data/releases.json").read_text())["artists"]
+MEDIA = json.loads((HERE / "media.json").read_text())
+POSTS_DIR = ROOT / "posts"
+
+# Main projects shown visually. Others are listed in text on /music/.
+FOCUS = ["cometfall", "rotwurm", "napalm-cunt"]
+OTHER = ["kimmo-ihanus", "amzart", "erizou", "halogeist"]
+
+BLURB = {
+    "cometfall": "Cosmic alternative rock from Helsinki. Psychedelic, spacious, and heavier than it first sounds.",
+    "rotwurm": "Black and death metal from Helsinki. Cold tremolo, heavy low end, and old Finnish curses.",
+    "napalm-cunt": "Death, black and gore metal that started to rot in Helsinki in 2005. With Jon Korhonen.",
+    "kimmo-ihanus": "Instrumentals under my own name: acoustic guitar pieces, piano, and old demos.",
+}
+
+e = html.escape
+
+
+# ---------------------------------------------------------------- helpers
+def slugify(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def fmt_date(d: str) -> str:
+    try:
+        y, m, dd = d.split("-")
+        return f"{int(dd)} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(m)-1]} {y}"
+    except Exception:
+        return d
+
+
+def host(u: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+
+
+def jsonld(obj) -> str:
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+
+def page(path: str, title: str, desc: str, body: str, ld: list | None = None, dark: bool = True) -> None:
+    canonical = SITE + path
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=page" if path.startswith(href) and href != "/" else ""}>{label}</a>'
+        for href, label in [("/music/", "Music"), ("/sheet-music/", "Sheet music"), ("/writing/", "Writing"), ("/about/", "About")]
+    )
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canonical}">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/site.js" defer></script>
+{''.join(jsonld(x) for x in (ld or []))}
+</head>
+<body class="{'dark' if dark else 'light'}">
+<header class="top"><a class="name" href="/">Kimmo Ihanus</a><nav>{nav}</nav></header>
+<main>
+{body}
+</main>
+<footer class="foot">
+  <nav aria-label="Elsewhere">
+    <a href="https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf">Spotify</a>
+    <a href="https://www.youtube.com/@kimmoihanus">YouTube</a>
+    <a href="https://www.linkedin.com/in/kimmoihanus/">LinkedIn</a>
+    <a href="/work/">Work &amp; CV</a>
+  </nav>
+  <p>Songwriter in Helsinki, Finland.</p>
+</footer>
+</body>
+</html>
+"""
+    out = DIST / path.lstrip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc)
+    SITEMAP.append(canonical)
+
+
+SITEMAP: list[str] = []
+
+
+# ---------------------------------------------------------------- components
+def yt(video: dict, cls: str = "") -> str:
+    """Click-to-play YouTube: a thumbnail until clicked, no third-party JS on load."""
+    vid = video["id"]
+    return f"""<figure class="yt {cls}">
+  <button class="yt-play" data-yt="{vid}" aria-label="Play {e(video['title'])}">
+    <img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="yt-btn" aria-hidden="true"></span>
+  </button>
+  <figcaption>{e(video['title'])}</figcaption>
+</figure>"""
+
+
+def spotify_embed(kind: str, sid: str, height: int = 152) -> str:
+    return (f'<iframe class="sp" title="Spotify player" src="https://open.spotify.com/embed/{kind}/{sid}?theme=0" '
+            f'height="{height}" loading="lazy" allow="encrypted-media; clipboard-write; picture-in-picture"></iframe>')
+
+
+def cover_tile(c: dict, artist: str) -> str:
+    return f"""<a class="cover" href="{c['url']}">
+  <img src="{c['img']}" alt="{e(c['title'])} cover art" loading="lazy" width="640" height="640">
+  <span class="cap"><b>{e(c['title'])}</b><i>{e(REL[artist]['name'])} · {c['type']} · {c['date'][:4]}</i></span>
+</a>"""
+
+
+def score_slug(s: dict) -> str:
+    return Path(s["pdf"]).stem
+
+
+def score_card(s: dict) -> str:
+    slug = score_slug(s)
+    return f"""<a class="score" href="/sheet-music/{slug}/">
+  <img src="/static/scores/previews/{slug}.png" alt="First page of the {e(s['title'])} piano score" loading="lazy" width="600" height="776">
+  <span class="cap"><b>{e(s['title'])}</b><i>Solo piano · free PDF</i></span>
+</a>"""
+
+
+def posts(limit=None):
+    items = []
+    for f in sorted(POSTS_DIR.glob("*.md"), reverse=True):
+        txt = f.read_text()
+        m = re.search(r"^title:\s*['\"]?(.+?)['\"]?\s*$", txt, re.M)
+        d = re.search(r"^date:\s*['\"]?([0-9-]+)", txt, re.M)
+        if m:
+            items.append({"title": m.group(1), "date": d.group(1) if d else "", "slug": f.stem})
+    items.sort(key=lambda x: x["date"], reverse=True)
+    return items[:limit] if limit else items
+
+
+# ---------------------------------------------------------------- pages
+def build_home():
+    cf = REL["cometfall"]
+    latest = cf["latest"]
+    cf_cover = next((c for c in MEDIA["covers"]["cometfall"] if c["title"].lower() == latest["title"].lower()), MEDIA["covers"]["cometfall"][0])
+    nxt = cf.get("next") or {}
+
+    # newest covers across the focus projects + instrumentals
+    covers = []
+    for a in FOCUS + ["kimmo-ihanus"]:
+        for c in MEDIA["covers"].get(a, [])[:4]:
+            covers.append((c, a))
+    covers.sort(key=lambda x: x[0]["date"], reverse=True)
+
+    videos = []
+    for a in ["cometfall", "kimmo-ihanus", "rotwurm"]:
+        videos += [v for v in MEDIA["videos"].get(a, []) if not v["short"]][:1]
+
+    scores = REL["kimmo-ihanus"].get("scores", [])
+    tiles = ""
+    for a in FOCUS:
+        img = MEDIA["artist_images"].get(a) or (MEDIA["covers"][a][0]["img"] if MEDIA["covers"].get(a) else "")
+        tiles += f"""<a class="project p-{a}" href="/music/{a}/">
+  <img src="{img}" alt="{e(REL[a]['name'])}" loading="lazy">
+  <span class="cap"><b>{e(REL[a]['name'])}</b><i>{e(' · '.join(REL[a]['genres'][:2]))}</i></span>
+</a>"""
+
+    body = f"""
+<section class="hero">
+  <div class="hero-media">
+    <video src="/static/media/i-forgot-how-to-move-loop.mp4" poster="{cf_cover['img']}" autoplay muted loop playsinline aria-label="Clip from I Forgot How to Move"></video>
+  </div>
+  <div class="hero-text">
+    <p class="kicker">New from Cometfall · {fmt_date(latest['date'])}</p>
+    <h1>{e(latest['title'])}</h1>
+    {spotify_embed('album', cf_cover['id'])}
+    <p class="next">Next: <b>{e(nxt.get('title',''))}</b> · {nxt.get('type','')} · {fmt_date(nxt.get('date',''))}</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2 class="label">Projects</h2>
+  <div class="projects">{tiles}</div>
+  <p class="more"><a href="/music/">All projects and releases →</a></p>
+</section>
+
+<section class="band">
+  <h2 class="label">Latest releases</h2>
+  <div class="covers">{''.join(cover_tile(c, a) for c, a in covers[:8])}</div>
+</section>
+
+<section class="band">
+  <h2 class="label">Watch</h2>
+  <div class="videos">{''.join(yt(v) for v in videos)}</div>
+</section>
+
+<section class="band">
+  <h2 class="label">Sheet music</h2>
+  <div class="scores">{''.join(score_card(s) for s in scores)}</div>
+  <p class="more"><a href="/sheet-music/">Free scores →</a></p>
+</section>
+
+<section class="band text">
+  <h2 class="label">Writing</h2>
+  <ul class="list">{''.join(f'<li><a href="/posts/{p["slug"]}">{e(p["title"])}</a><time>{p["date"]}</time></li>' for p in posts(3))}</ul>
+</section>
+"""
+    ld = [{
+        "@context": "https://schema.org", "@type": "Person", "name": "Kimmo Ihanus", "url": SITE,
+        "jobTitle": "Songwriter", "homeLocation": {"@type": "Place", "name": "Helsinki, Finland"},
+        "sameAs": REL["kimmo-ihanus"]["same_as"],
+    }]
+    page("/", "Kimmo Ihanus - songwriter, Helsinki", "Songwriter in Helsinki. Cometfall, rotwurm, Napalm Cunt, instrumentals and free piano sheet music.", body, ld)
+
+
+def build_music():
+    blocks = ""
+    for a in FOCUS + ["kimmo-ihanus"]:
+        r = REL[a]
+        covers = MEDIA["covers"].get(a, [])[:6]
+        blocks += f"""<section class="artist-row">
+  <div class="artist-head"><h2><a href="/music/{a}/">{e(r['name'])}</a></h2><p>{e(BLURB.get(a,''))}</p>
+  <p class="more"><a href="/music/{a}/">About {e(r['name'])} →</a> <a href="{r['spotify']}">Spotify ↗</a></p></div>
+  <div class="covers small">{''.join(cover_tile(c, a) for c in covers)}</div>
+</section>"""
+        build_artist(a)
+    others = "".join(f'<li><a href="{REL[a]["spotify"]}">{e(REL[a]["name"])}</a> <i>{e(" · ".join(REL[a]["genres"][:2]))}</i></li>' for a in OTHER[1:])
+    body = f"""<section class="page-head"><p class="kicker">Music</p><h1>Projects &amp; releases</h1>
+<p class="lede">I write songs on guitar, bass or MIDI and release them under a few names.</p></section>
+{blocks}
+<section class="band text"><h2 class="label">Also released as</h2><ul class="list">{others}</ul>
+<p><a href="/music/archive/">Demos, song stories and the SoundCloud archive →</a></p></section>"""
+    page("/music/", "Music - Kimmo Ihanus", "Cometfall, rotwurm, Napalm Cunt and Kimmo Ihanus instrumentals: releases, videos and where to listen.", body)
+
+
+def build_artist(a: str):
+    """Text-rich page: the one search engines and AI answers should cite."""
+    r = REL[a]
+    rel_rows = "".join(f"<tr><td>{e(x['title'])}</td><td>{x['type']}</td><td>{x['date']}</td></tr>" for x in r.get("released", []))
+    up = "".join(f"<tr><td>{e(x['title'])}</td><td>{x['type']}</td><td>{x['date']} (upcoming)</td></tr>" for x in r.get("upcoming", []))
+    vids = [v for v in MEDIA["videos"].get(a, []) if not v["short"]][:2]
+    listen = "".join(f' · <a href="{u}">{e(host(u))}</a>' for u in r["same_as"][:5] if "spotify" not in u)
+    body = f"""<article class="prose">
+<p class="kicker">Music</p><h1>{e(r['name'])}</h1>
+<p class="lede">{e(BLURB.get(a, ''))}</p>
+<dl class="facts"><dt>Genres</dt><dd>{e(', '.join(r['genres']))}</dd><dt>From</dt><dd>Helsinki, Finland</dd>
+<dt>Listen</dt><dd><a href="{r['spotify']}">Spotify</a>{listen}</dd></dl>
+{('<div class="videos two">' + ''.join(yt(v) for v in vids) + '</div>') if vids else ''}
+<h2>Discography</h2>
+<table class="disco"><thead><tr><th>Title</th><th>Type</th><th>Released</th></tr></thead><tbody>{up}{rel_rows}</tbody></table>
+</article>"""
+    ld = [{"@context": "https://schema.org", "@type": "MusicGroup", "name": r["name"], "genre": r["genres"],
+           "url": f"{SITE}/music/{a}/", "sameAs": r["same_as"], "foundingLocation": "Helsinki, Finland"}]
+    page(f"/music/{a}/", f"{r['name']} - {', '.join(r['genres'][:2])} from Helsinki", BLURB.get(a, r["name"]), body, ld)
+
+
+def build_sheet_music():
+    scores = REL["kimmo-ihanus"].get("scores", [])
+    body = f"""<section class="page-head"><p class="kicker">Free to play</p><h1>Sheet music</h1>
+<p class="lede">Free piano scores of my own pieces. Download, practise, play them your way.</p></section>
+<section class="band"><div class="scores big">{''.join(score_card(s) for s in scores)}</div></section>
+<section class="band text"><h2 class="label">All scores</h2>
+<table class="disco"><thead><tr><th>Title</th><th>Instrumentation</th><th>Level</th><th>Files</th></tr></thead><tbody>
+{''.join(f'<tr><td><a href="/sheet-music/{score_slug(s)}/">{e(s["title"])}</a></td><td>Solo piano</td><td>{"Intermediate" if "ntermediate" in (s.get("note") or "") else "-"}</td><td>PDF{" · MIDI" if s.get("midi") else ""}</td></tr>' for s in scores)}
+</tbody></table></section>"""
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free piano sheet music by Kimmo Ihanus",
+           "hasPart": [{"@type": "MusicComposition", "name": s["title"], "url": f"{SITE}/sheet-music/{score_slug(s)}/"} for s in scores]}]
+    page("/sheet-music/", "Free piano sheet music (PDF) - Kimmo Ihanus", "Free piano sheet music PDFs of Kimmo Ihanus's original pieces, with recordings and MIDI.", body, ld)
+    for s in scores:
+        build_score(s)
+
+
+def build_score(s: dict):
+    slug = score_slug(s)
+    vid = None
+    if s.get("youtube_url"):
+        m = re.search(r"(?:youtu\.be/|v=|shorts/)([\w-]{11})", s["youtube_url"])
+        vid = m and m.group(1)
+    sp = s.get("spotify_url", "").rstrip("/").split("/")[-1] if s.get("spotify_url") else None
+    links = [f'<a class="btn" href="/static/scores/{slug}.pdf" download>Download PDF</a>']
+    if s.get("midi"):
+        links.append(f'<a class="btn ghost" href="/static/scores/{slug}.mid" download>MIDI</a>')
+    stores = "".join(f'<li><a href="{u}">{n}</a></li>' for k, u in (s.get("store_links") or {}).items()
+                     for n in [{"musicnotes": "Musicnotes", "arrangeme": "Sheet Music Direct"}.get(k, k)])
+    body = f"""<article class="score-page">
+  <div class="score-preview"><a href="/static/scores/{slug}.pdf"><img src="/static/scores/previews/{slug}.png" alt="First page of the {e(s['title'])} piano score" width="600" height="776"></a></div>
+  <div class="prose">
+    <p class="kicker">Free piano sheet music</p>
+    <h1>{e(s['title'])}</h1>
+    <p class="lede">{e(s.get('note') or '')}</p>
+    <p class="actions">{' '.join(links)}</p>
+    <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>Solo piano</dd>
+    <dt>Licence</dt><dd>Free for personal use and practice</dd>{f'<dt>Recording</dt><dd>{fmt_date(s["release_date"])}</dd>' if s.get('release_date') else ''}</dl>
+    {yt({'id': vid, 'title': s['title'] + ' (performance)'}) if vid else ''}
+    {spotify_embed('track', sp) if sp else ''}
+    {f'<h2>Support the work</h2><ul class="list">{stores}</ul>' if stores else ''}
+  </div>
+</article>"""
+    ld = [{"@context": "https://schema.org", "@type": "MusicComposition", "name": s["title"], "composer": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE},
+           "url": f"{SITE}/sheet-music/{slug}/", "musicalKey": None, "description": s.get("note"),
+           "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{SITE}/static/scores/{slug}.pdf", "encodingFormat": "application/pdf"},
+           "isAccessibleForFree": True}]
+    ld[0] = {k: v for k, v in ld[0].items() if v is not None}
+    page(f"/sheet-music/{slug}/", f"{s['title']} - free piano sheet music (PDF) - Kimmo Ihanus",
+         f"Free piano score of {s['title']} by Kimmo Ihanus. PDF download, recording and notes on playing it.", body, ld)
+
+
+# ---------------------------------------------------------------- assets
+def score_previews():
+    import fitz  # PyMuPDF
+    out = DIST / "static/scores/previews"
+    out.mkdir(parents=True, exist_ok=True)
+    for pdf in sorted((ROOT / "public/scores").glob("*.pdf")):
+        shutil.copy(pdf, DIST / "static/scores" / pdf.name)
+        png = out / f"{pdf.stem}.png"
+        doc = fitz.open(pdf)
+        pix = doc[0].get_pixmap(matrix=fitz.Matrix(1.0, 1.0))  # ~612x792 at 72 dpi
+        pix.save(png)
+    for mid in (ROOT / "public/scores").glob("*.mid"):
+        shutil.copy(mid, DIST / "static/scores" / mid.name)
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(HERE / "static", DIST / "static")
+    score_previews()
+    build_home()
+    build_music()
+    build_sheet_music()
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in SITEMAP) + "</urlset>\n")
+    print(f"built {len(SITEMAP)} pages -> {DIST}")
+
+
+if __name__ == "__main__":
+    main()

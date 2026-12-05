@@ -38,3 +38,4 @@ public/rss-feed.xml
 public/sitemap.xml
 
 .vercel
+site/dist/
