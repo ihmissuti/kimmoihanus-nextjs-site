@@ -38,13 +38,6 @@ export default function Home({ posts, graphics, releases }) {
       <div className="max-w-3xl mx-auto mb-6 p-4">
         <div className="mb-12">
           <h1 className="text-4xl font-black mb-4">Kimmo Ihanus</h1>
-          <p className="text-2xl font-bold leading-snug mb-4">
-            Co-founder at{' '}
-            <a href="https://www.superlines.io" className="underline">
-              Superlines
-            </a>{' '}
-            – AI Search Intelligence Platform. AI Native Growth at F-Secure.
-          </p>
           <p className="font-medium leading-relaxed mb-4 text-gray-600 dark:text-gray-300">
             Songwriting since 2005. Main projects:{' '}
             <a href="https://cometfallmusic.com" className="underline">
