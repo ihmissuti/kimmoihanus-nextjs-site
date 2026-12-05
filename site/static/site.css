@@ -107,3 +107,16 @@ h2 { font-size: 24px; letter-spacing: -.01em; margin: 40px 0 12px; }
   .top nav { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-media video { display: none; } }
+
+/* ported text pages (about, work, tools, archive, graphics, posts) */
+.legacy { max-width: 760px; }
+.legacy img { height: auto; border-radius: 6px; }
+.legacy h1 { font-size: 36px; margin: 8px 0 16px; }
+.legacy h2 { margin-top: 40px; }
+.legacy a { text-decoration: underline; text-underline-offset: 3px; }
+.legacy .flex { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.legacy .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.legacy pre, .post pre { overflow-x: auto; padding: 12px; background: #111; border-radius: 6px; font-size: 13px; }
+.post img { height: auto; border-radius: 6px; margin: 16px 0; }
+.post h2 { margin-top: 40px; }
+.post blockquote { border-left: 3px solid var(--line); margin: 16px 0; padding-left: 16px; color: #cfcfcf; }

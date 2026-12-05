@@ -19,6 +19,7 @@ import html
 import json
 import re
 import shutil
+from urllib.parse import quote
 from datetime import date
 from pathlib import Path
 
@@ -67,11 +68,11 @@ def jsonld(obj) -> str:
     return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
 
 
-def page(path: str, title: str, desc: str, body: str, ld: list | None = None, dark: bool = True) -> None:
-    canonical = SITE + path
+def page(path: str, title: str, desc: str, body: str, ld: list | None = None, dark: bool = True, as_file: bool = False) -> None:
+    canonical = SITE + quote(path)
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if path.startswith(href) and href != "/" else ""}>{label}</a>'
-        for href, label in [("/music/", "Music"), ("/sheet-music/", "Sheet music"), ("/writing/", "Writing"), ("/about/", "About")]
+        for href, label in [("/music/", "Music"), ("/sheet-music/", "Sheet music"), ("/posts/", "Writing"), ("/about/", "About")]
     )
     doc = f"""<!doctype html>
 <html lang="en">
@@ -85,6 +86,8 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canonical}">
 <link rel="stylesheet" href="/static/site.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="Kimmo Ihanus - writing" href="/rss-feed.xml">
 <script src="/static/site.js" defer></script>
 {''.join(jsonld(x) for x in (ld or []))}
 </head>
@@ -105,7 +108,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
 </body>
 </html>
 """
-    out = DIST / path.lstrip("/") / "index.html"
+    out = DIST / (path.lstrip("/") + ".html") if as_file else DIST / path.lstrip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
     SITEMAP.append(canonical)
@@ -227,7 +230,7 @@ def build_home():
 
 <section class="band text">
   <h2 class="label">Writing</h2>
-  <ul class="list">{''.join(f'<li><a href="/posts/{p["slug"]}">{e(p["title"])}</a><time>{p["date"]}</time></li>' for p in posts(3))}</ul>
+  <ul class="list">{''.join(f'<li><a href="/posts/{quote(p["slug"])}">{e(p["title"])}</a><time>{p["date"]}</time></li>' for p in posts(3))}</ul>
 </section>
 """
     ld = [{
@@ -330,6 +333,86 @@ def build_score(s: dict):
          f"Free piano score of {s['title']} by Kimmo Ihanus. PDF download, recording and notes on playing it.", body, ld)
 
 
+
+
+# ---------------------------------------------------------------- text pages ported from the Next.js site (2026-12-05)
+CONTENT = HERE / "content"   # about/cv/tools/music-archive/graphics: <main> snapshots of the Next.js pages, edit here
+
+
+def legacy(name: str):
+    meta = json.loads((CONTENT / f"{name}.meta.json").read_text())
+    return (CONTENT / f"{name}.html").read_text(), meta
+
+
+def front(txt: str):
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", txt, re.S)
+    if not m:
+        return {}, txt
+    fm = {}
+    for line in m.group(1).splitlines():
+        k, _, v = line.partition(":")
+        if _:
+            fm[k.strip()] = v.strip().strip("'\"")
+    return fm, m.group(2)
+
+
+def md(txt: str) -> str:
+    import markdown
+    txt = re.sub(r"<!--.*?-->", "", txt, flags=re.S)  # draft/review notes never reach the page
+    return markdown.markdown(txt, extensions=["extra", "toc", "sane_lists"], output_format="html5")
+
+
+def all_posts():
+    items = []
+    for f in POSTS_DIR.glob("*.md"):
+        fm, body = front(f.read_text())
+        if fm.get("title"):
+            items.append({**fm, "slug": f.stem, "body": body})
+    return sorted(items, key=lambda x: x.get("date", ""), reverse=True)
+
+
+def build_posts():
+    ps = all_posts()
+    rows = "".join(f'<li><a href="/posts/{quote(p["slug"])}">{e(p["title"])}</a><time>{p.get("date","")}</time></li>' for p in ps)
+    page("/posts/", "Writing - Kimmo Ihanus", "Notes on music, AI, search and building products by Kimmo Ihanus.",
+         f'<section class="page-head"><p class="kicker">Writing</p><h1>Posts</h1></section><section class="band text"><ul class="list">{rows}</ul></section>')
+    for p in ps:
+        body = f"""<article class="prose post">
+<p class="kicker"><time datetime="{p.get('date','')}">{fmt_date(p.get('date',''))}</time></p>
+<h1>{e(p['title'])}</h1>
+{md(p['body'])}
+<p class="more"><a href="/posts/">All posts →</a></p>
+</article>"""
+        ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p.get("date"),
+               "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}, "url": f"{SITE}/posts/{quote(p['slug'])}",
+               **({"description": p["description"]} if p.get("description") else {})}]
+        page(f"/posts/{p['slug']}", p["title"] + " - Kimmo Ihanus", p.get("description") or p["title"], body, ld, as_file=True)
+    items = "".join(f"""<item><title>{e(p['title'])}</title><link>{SITE}/posts/{quote(p['slug'])}</link><guid>{SITE}/posts/{quote(p['slug'])}</guid><pubDate>{p.get('date','')}</pubDate>{f"<description>{e(p['description'])}</description>" if p.get('description') else ''}</item>""" for p in ps)
+    (DIST / "rss-feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kimmo Ihanus</title><link>{SITE}</link><description>Writing by Kimmo Ihanus</description>{items}</channel></rss>\n')
+
+
+def build_legacy_pages():
+    for name, path in [("about", "/about/"), ("cv", "/work/"), ("tools", "/tools/"), ("music", "/music/archive/")]:
+        body, meta = legacy(name)
+        title, desc = meta["title"], meta["description"]
+        if name == "music":
+            title, desc = "Music archive: demos, song stories and SoundCloud - Kimmo Ihanus", "Older songs, demos and the stories behind them."
+        page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
+
+
+def build_graphics():
+    body, meta = legacy("graphics")
+    page("/graphics/", meta["title"] + " - Kimmo Ihanus", meta["description"] or "Digital drawings and graphics by Kimmo Ihanus.", f'<div class="legacy">{body}</div>')
+    for f in sorted((ROOT / "graphics").glob("*.md")):
+        fm, txt = front(f.read_text())
+        img = fm.get("image", "")
+        vid = fm.get("video", "")
+        m = re.search(r"[?&]v=([\w-]{11})", vid)
+        media = yt({"id": m.group(1), "title": f.stem}) if m else (f'<img src="{e(img)}" alt="{e(f.stem)}">' if img else "")
+        page(f"/graphics/{f.stem}/", f"{f.stem.capitalize()} - graphics - Kimmo Ihanus", (txt.strip().splitlines() or [f.stem])[0][:150],
+             f'<article class="prose"><p class="kicker">Graphics · {fmt_date(fm.get("date",""))}</p><h1>{e(f.stem.capitalize())}</h1>{media}{md(txt)}<p class="more"><a href="/graphics/">All graphics →</a></p></article>')
+
+
 # ---------------------------------------------------------------- assets
 def score_previews():
     import fitz  # PyMuPDF
@@ -348,11 +431,17 @@ def score_previews():
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
+    # everything the old site served from public/ keeps its URL (/emo.png, /scores/*.pdf, /graphics/*.jpeg ...)
+    shutil.copytree(ROOT / "public", DIST, ignore=shutil.ignore_patterns("sitemap.xml", "rss-feed.xml", "noflash.js"))
     shutil.copytree(HERE / "static", DIST / "static")
     score_previews()
     build_home()
     build_music()
     build_sheet_music()
+    build_posts()
+    build_legacy_pages()
+    build_graphics()
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in SITEMAP) + "</urlset>\n")
