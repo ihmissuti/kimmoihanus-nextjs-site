@@ -1,6 +1,7 @@
 ---
 title: 'Notes on AI and Music, from a Lifetime of Making It'
 date: 2026-07-19
+hidden: true
 ---
 
 This isn't an attempt to predict what AI will do to music. It's a look at that question through almost a lifetime spent making it.

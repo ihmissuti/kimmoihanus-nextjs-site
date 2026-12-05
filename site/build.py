@@ -68,7 +68,7 @@ def jsonld(obj) -> str:
     return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
 
 
-def page(path: str, title: str, desc: str, body: str, ld: list | None = None, dark: bool = True, as_file: bool = False) -> None:
+def page(path: str, title: str, desc: str, body: str, ld: list | None = None, dark: bool = True, as_file: bool = False, in_sitemap: bool = True) -> None:
     canonical = SITE + quote(path)
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if path.startswith(href) and href != "/" else ""}>{label}</a>'
@@ -113,7 +113,8 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
     out = DIST / (path.lstrip("/") + ".html") if as_file else DIST / path.lstrip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
-    SITEMAP.append(canonical)
+    if in_sitemap:
+        SITEMAP.append(canonical)
 
 
 # Same tracking the Next.js site had (pages/_document.js): Simple Analytics,
@@ -171,7 +172,7 @@ def posts(limit=None):
         txt = f.read_text()
         m = re.search(r"^title:\s*['\"]?(.+?)['\"]?\s*$", txt, re.M)
         d = re.search(r"^date:\s*['\"]?([0-9-]+)", txt, re.M)
-        if m:
+        if m and not re.search(r"^hidden:\s*true\s*$", txt, re.M | re.I):  # hidden: reachable by URL, not listed
             items.append({"title": m.group(1), "date": d.group(1) if d else "", "slug": f.stem})
     items.sort(key=lambda x: x["date"], reverse=True)
     return items[:limit] if limit else items
@@ -389,9 +390,16 @@ def all_posts():
     return sorted(items, key=lambda x: x.get("date", ""), reverse=True)
 
 
+def is_hidden(p: dict) -> bool:
+    """`hidden: true` in the frontmatter: the post keeps its URL but is left out of
+    the lists, the sitemap and the RSS feed (same rule the Next.js site had)."""
+    return str(p.get("hidden", "")).lower() == "true"
+
+
 def build_posts():
     ps = all_posts()
-    rows = "".join(f'<li><a href="/posts/{quote(p["slug"])}">{e(p["title"])}</a><time>{p.get("date","")}</time></li>' for p in ps)
+    shown = [p for p in ps if not is_hidden(p)]
+    rows = "".join(f'<li><a href="/posts/{quote(p["slug"])}">{e(p["title"])}</a><time>{p.get("date","")}</time></li>' for p in shown)
     page("/posts/", "Writing - Kimmo Ihanus", "Notes on music, AI, search and building products by Kimmo Ihanus.",
          f'<section class="page-head"><p class="kicker">Writing</p><h1>Posts</h1></section><section class="band text"><ul class="list">{rows}</ul></section>')
     for p in ps:
@@ -404,8 +412,8 @@ def build_posts():
         ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p.get("date"),
                "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}, "url": f"{SITE}/posts/{quote(p['slug'])}",
                **({"description": p["description"]} if p.get("description") else {})}]
-        page(f"/posts/{p['slug']}", p["title"] + " - Kimmo Ihanus", p.get("description") or p["title"], body, ld, as_file=True)
-    items = "".join(f"""<item><title>{e(p['title'])}</title><link>{SITE}/posts/{quote(p['slug'])}</link><guid>{SITE}/posts/{quote(p['slug'])}</guid><pubDate>{p.get('date','')}</pubDate>{f"<description>{e(p['description'])}</description>" if p.get('description') else ''}</item>""" for p in ps)
+        page(f"/posts/{p['slug']}", p["title"] + " - Kimmo Ihanus", p.get("description") or p["title"], body, ld, as_file=True, in_sitemap=not is_hidden(p))
+    items = "".join(f"""<item><title>{e(p['title'])}</title><link>{SITE}/posts/{quote(p['slug'])}</link><guid>{SITE}/posts/{quote(p['slug'])}</guid><pubDate>{p.get('date','')}</pubDate>{f"<description>{e(p['description'])}</description>" if p.get('description') else ''}</item>""" for p in shown)
     (DIST / "rss-feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kimmo Ihanus</title><link>{SITE}</link><description>Writing by Kimmo Ihanus</description>{items}</channel></rss>\n')
 
 

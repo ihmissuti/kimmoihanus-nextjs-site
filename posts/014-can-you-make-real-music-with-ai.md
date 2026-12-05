@@ -2,6 +2,7 @@
 title: 'Can You Make Real Music With AI? The Questions I Keep Getting Asked'
 date: 2026-09-08
 description: 'Making good music with AI does not happen by prompting from zero. A songwriter of thirty years answers the questions he keeps getting asked about AI-assisted music, lyrics, taste, authorship, and what the tools cannot do.'
+hidden: true
 ---
 
 <!--

@@ -1,6 +1,7 @@
 ---
 title: 'Google Calendar as an LLM orchestrator'
 date: 2026-02-02
+hidden: true
 ---
 
 ## Automating marketing with Google Calendar and LLMs
