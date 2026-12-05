@@ -183,6 +183,13 @@ def build_home():
     latest = cf["latest"]
     cf_cover = next((c for c in MEDIA["covers"]["cometfall"] if c["title"].lower() == latest["title"].lower()), MEDIA["covers"]["cometfall"][0])
     nxt = cf.get("next") or {}
+    # Hero = the latest release's own clip (media.py cuts it); no clip yet -> its cover.
+    hero = MEDIA.get("hero") or {}
+    if hero.get("src") and hero.get("title", "").lower() == latest["title"].lower():
+        hero_media = (f'<video src="{e(hero["src"])}" poster="{cf_cover["img"]}" autoplay muted loop playsinline '
+                      f'aria-label="Clip from {e(latest["title"])}"></video>')
+    else:
+        hero_media = f'<img src="{cf_cover["img"]}" alt="{e(latest["title"])} cover" class="hero-cover">'
 
     # newest covers across the focus projects + instrumentals
     covers = []
@@ -207,7 +214,7 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="hero-media">
-    <video src="/static/media/i-forgot-how-to-move-loop.mp4" poster="{cf_cover['img']}" autoplay muted loop playsinline aria-label="Clip from I Forgot How to Move"></video>
+    {hero_media}
   </div>
   <div class="hero-text">
     <p class="kicker">New from Cometfall · {fmt_date(latest['date'])}</p>

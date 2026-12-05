@@ -1,460 +1,464 @@
 {
-  "covers": {
-    "cometfall": [
-      {
-        "title": "Paper and Hope",
-        "type": "album",
-        "date": "2026-10-16",
-        "img": "https://i.scdn.co/image/ab67616d0000b273accb136230bcd1873dd9b601",
-        "url": "https://open.spotify.com/album/3y9iOO9TnB2Eqo8YSUgSIT",
-        "id": "3y9iOO9TnB2Eqo8YSUgSIT"
-      },
-      {
-        "title": "Buried Elsewhere",
-        "type": "album",
-        "date": "2026-08-14",
-        "img": "https://i.scdn.co/image/ab67616d0000b2739e70c19f0ba689150592f940",
-        "url": "https://open.spotify.com/album/0zScQnw0u7RhedWRQIa3Yo",
-        "id": "0zScQnw0u7RhedWRQIa3Yo"
-      },
-      {
-        "title": "I Forgot How to Move",
-        "type": "single",
-        "date": "2026-12-04",
-        "img": "https://i.scdn.co/image/ab67616d0000b27333cd73e73725cb004c0bf90f",
-        "url": "https://open.spotify.com/album/4Lw2fuaQPYRYMS0joTNnRn",
-        "id": "4Lw2fuaQPYRYMS0joTNnRn"
-      },
-      {
-        "title": "Ashes in Blue",
-        "type": "single",
-        "date": "2026-11-27",
-        "img": "https://i.scdn.co/image/ab67616d0000b273e19d8638fbe9a6a758d2227c",
-        "url": "https://open.spotify.com/album/2yfpf5up40u4YfdZ0jXADl",
-        "id": "2yfpf5up40u4YfdZ0jXADl"
-      },
-      {
-        "title": "Wild Tommy Rain",
-        "type": "single",
-        "date": "2026-11-20",
-        "img": "https://i.scdn.co/image/ab67616d0000b2733c0335123b409303d35cdfbe",
-        "url": "https://open.spotify.com/album/7v7EXjWWVsRbxvLjgrp5WQ",
-        "id": "7v7EXjWWVsRbxvLjgrp5WQ"
-      },
-      {
-        "title": "Machinery of Stars",
-        "type": "single",
-        "date": "2026-11-13",
-        "img": "https://i.scdn.co/image/ab67616d0000b273c52d38c7e7dbe74259e99626",
-        "url": "https://open.spotify.com/album/2LVl4CKovkFDj8OsC0O8Ey",
-        "id": "2LVl4CKovkFDj8OsC0O8Ey"
-      },
-      {
-        "title": "Held Under Light",
-        "type": "single",
-        "date": "2026-11-06",
-        "img": "https://i.scdn.co/image/ab67616d0000b2731f80933aa1be5a63c891f08f",
-        "url": "https://open.spotify.com/album/7zu1HOJp0QPGnddKDtO838",
-        "id": "7zu1HOJp0QPGnddKDtO838"
-      },
-      {
-        "title": "Undertow",
-        "type": "single",
-        "date": "2026-09-25",
-        "img": "https://i.scdn.co/image/ab67616d0000b2739e35ac3212a98e5777effa1b",
-        "url": "https://open.spotify.com/album/7CDd9gb1ZoFsVNa8wo6ORN",
-        "id": "7CDd9gb1ZoFsVNa8wo6ORN"
-      },
-      {
-        "title": "Paper Radio",
-        "type": "single",
-        "date": "2026-09-11",
-        "img": "https://i.scdn.co/image/ab67616d0000b2732cd7908f6f7e7bb24ce892f3",
-        "url": "https://open.spotify.com/album/2V2RtjCJogOxEIOmyhbXMI",
-        "id": "2V2RtjCJogOxEIOmyhbXMI"
-      },
-      {
-        "title": "The Orange Jang",
-        "type": "single",
-        "date": "2026-07-24",
-        "img": "https://i.scdn.co/image/ab67616d0000b27360d2f36f2478d0f8fdc9012f",
-        "url": "https://open.spotify.com/album/5PF7iF1pRArBIyOKM1qg2V",
-        "id": "5PF7iF1pRArBIyOKM1qg2V"
-      }
-    ],
-    "rotwurm": [
-      {
-        "title": "The Wound of Existence",
-        "type": "single",
-        "date": "2026-12-04",
-        "img": "https://i.scdn.co/image/ab67616d0000b27365d930fc711607425444e70b",
-        "url": "https://open.spotify.com/album/6vQDtOUwU6zKLJVN5PAs0s",
-        "id": "6vQDtOUwU6zKLJVN5PAs0s"
-      },
-      {
-        "title": "War Slime",
-        "type": "single",
-        "date": "2026-11-27",
-        "img": "https://i.scdn.co/image/ab67616d0000b2738beb4d3657b5013c167e9fdc",
-        "url": "https://open.spotify.com/album/1CrLrI4Be7S3ksBgj0nGVg",
-        "id": "1CrLrI4Be7S3ksBgj0nGVg"
-      },
-      {
-        "title": "Blood Is the Key",
-        "type": "single",
-        "date": "2026-11-13",
-        "img": "https://i.scdn.co/image/ab67616d0000b273cbf49b162fe50aa185c63e54",
-        "url": "https://open.spotify.com/album/5pMcKQ4tKUSJgcVbbu0uEc",
-        "id": "5pMcKQ4tKUSJgcVbbu0uEc"
-      },
-      {
-        "title": "Great Hunger",
-        "type": "single",
-        "date": "2026-11-06",
-        "img": "https://i.scdn.co/image/ab67616d0000b27367292fd82e0d82624fa59bc5",
-        "url": "https://open.spotify.com/album/4272rwSqu0X0fthpoGNQHi",
-        "id": "4272rwSqu0X0fthpoGNQHi"
-      },
-      {
-        "title": "Passenger",
-        "type": "single",
-        "date": "2026-10-30",
-        "img": "https://i.scdn.co/image/ab67616d0000b27353b4d23f69dc4db65db6f71a",
-        "url": "https://open.spotify.com/album/4F0M9THftNUPSC7Ya0mZYM",
-        "id": "4F0M9THftNUPSC7Ya0mZYM"
-      },
-      {
-        "title": "She Grinds",
-        "type": "single",
-        "date": "2026-10-16",
-        "img": "https://i.scdn.co/image/ab67616d0000b27393cc76f4ffcc4756fff03639",
-        "url": "https://open.spotify.com/album/2NzzCc2OrrV8dxzkbJBe1U",
-        "id": "2NzzCc2OrrV8dxzkbJBe1U"
-      },
-      {
-        "title": "Into the Hollow of a Stone",
-        "type": "single",
-        "date": "2026-10-09",
-        "img": "https://i.scdn.co/image/ab67616d0000b273196286e518468ae562312d0c",
-        "url": "https://open.spotify.com/album/5xKCOhb8L75qIjcWcBziIj",
-        "id": "5xKCOhb8L75qIjcWcBziIj"
-      },
-      {
-        "title": "Among the Slain",
-        "type": "single",
-        "date": "2026-09-25",
-        "img": "https://i.scdn.co/image/ab67616d0000b273f11a949111faba9e54f367cb",
-        "url": "https://open.spotify.com/album/4YpXnBzSUiGS2kFcgg4pUF",
-        "id": "4YpXnBzSUiGS2kFcgg4pUF"
-      },
-      {
-        "title": "Here in the Carven Hall",
-        "type": "single",
-        "date": "2026-09-11",
-        "img": "https://i.scdn.co/image/ab67616d0000b273b53e6fa7003c15c250ef60dc",
-        "url": "https://open.spotify.com/album/5EtpakaMdrp1sHhsuUBih1",
-        "id": "5EtpakaMdrp1sHhsuUBih1"
-      },
-      {
-        "title": "Black Star",
-        "type": "single",
-        "date": "2026-08-28",
-        "img": "https://i.scdn.co/image/ab67616d0000b2733ada12842ea8e84b8002f7ed",
-        "url": "https://open.spotify.com/album/0pJ9lVUtgICS22aTzdYpqE",
-        "id": "0pJ9lVUtgICS22aTzdYpqE"
-      }
-    ],
-    "napalm-cunt": [
-      {
-        "title": "Cadaverial Face Implant",
-        "type": "single",
-        "date": "2026-11-20",
-        "img": "https://i.scdn.co/image/ab67616d0000b273ebc0b2b014dfcccb9b37722d",
-        "url": "https://open.spotify.com/album/3wUM6I8bw6GF9AltcCNBcD",
-        "id": "3wUM6I8bw6GF9AltcCNBcD"
-      },
-      {
-        "title": "Underground Human Flesh Store",
-        "type": "single",
-        "date": "2026-11-13",
-        "img": "https://i.scdn.co/image/ab67616d0000b273bbde0ab65aa916dd0d1807ed",
-        "url": "https://open.spotify.com/album/3mJ3Cx0HrCYPgn38WqpwtV",
-        "id": "3mJ3Cx0HrCYPgn38WqpwtV"
-      }
-    ],
-    "kimmo-ihanus": [
-      {
-        "title": "Orbit",
-        "type": "single",
-        "date": "2026-12-04",
-        "img": "https://i.scdn.co/image/ab67616d0000b273750a7b52898947ef3ad51ad2",
-        "url": "https://open.spotify.com/album/4MUTDVmPjpVuAQEj7RTQf2",
-        "id": "4MUTDVmPjpVuAQEj7RTQf2"
-      },
-      {
-        "title": "Sunday Bubble (Demo)",
-        "type": "single",
-        "date": "2026-11-27",
-        "img": "https://i.scdn.co/image/ab67616d0000b27369072d844ba1bbda13a3d13c",
-        "url": "https://open.spotify.com/album/2515JJn7FFP4fRvUZfdxh5",
-        "id": "2515JJn7FFP4fRvUZfdxh5"
-      },
-      {
-        "title": "Lullaby for the Worm",
-        "type": "single",
-        "date": "2026-11-20",
-        "img": "https://i.scdn.co/image/ab67616d0000b273edfb911c6f78137825468ad4",
-        "url": "https://open.spotify.com/album/3I0EKS4epqxkR4pKA0OXxa",
-        "id": "3I0EKS4epqxkR4pKA0OXxa"
-      }
-    ]
-  },
-  "artist_images": {
-    "cometfall": "https://i.scdn.co/image/ab6761610000e5eb52917fce8067f13b00fb2e5c",
-    "rotwurm": "https://i.scdn.co/image/ab6761610000e5ebd579ddf2db904ababdf5d72d",
-    "napalm-cunt": "https://i.scdn.co/image/ab6761610000e5eb087424f399b6281c77a4912c",
-    "kimmo-ihanus": "https://i.scdn.co/image/ab6761610000e5ebc1256bffe96474288a4274aa"
-  },
-  "videos": {
-    "cometfall": [
-      {
-        "id": "mib7AENJMzA",
-        "title": "Cometfall - Held Under Light (Lyric Visualizer)",
-        "date": "2026-12-04",
-        "short": false
-      },
-      {
-        "id": "I1Vng3sW0fM",
-        "title": "Crowned in the victories of dead men | I Forgot How to Move #cometfall #shorts",
-        "date": "2026-12-04",
-        "short": true
-      },
-      {
-        "id": "KD5ZmS4GX9M",
-        "title": "Cometfall \u2014 I Forgot How to Move (OUT NOW) #shorts",
-        "date": "2026-12-04",
-        "short": true
-      },
-      {
-        "id": "zChCYx25ncQ",
-        "title": "\"I Forgot How to Move\" out now \u2014 album Dec 11 \u2014 Cometfall",
-        "date": "2026-12-03",
-        "short": true
-      },
-      {
-        "id": "9_DAHZDjMJw",
-        "title": "I Forgot How to Move",
-        "date": "2026-12-03",
-        "short": false
-      },
-      {
-        "id": "ztatuaHJ_Fo",
-        "title": "Cometfall \u2014 I Forgot How to Move (glitch jam) | out Dec 4 #shorts",
-        "date": "2026-12-03",
-        "short": true
-      },
-      {
-        "id": "PGHHm64zT6M",
-        "title": "They'd split you head to heel | Keeper of the Light #cometfall #shorts",
-        "date": "2026-12-02",
-        "short": true
-      },
-      {
-        "id": "YYuI7smMVOc",
-        "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 5/5 | Cometfall",
-        "date": "2026-12-02",
-        "short": false
-      },
-      {
-        "id": "u1KxV6xfoOk",
-        "title": "The 2015 demo, in full \u2014 Now It's My Turn (out Dec 11) #cometfall",
-        "date": "2026-12-02",
-        "short": true
-      },
-      {
-        "id": "_W0JmM1HTO8",
-        "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 4/5 | Cometfall",
-        "date": "2026-12-01",
-        "short": false
-      },
-      {
-        "id": "5njo0K-M2TE",
-        "title": "Cometfall \u2014 I Forgot How to Move out Friday Dec 4 #shorts",
-        "date": "2026-12-01",
-        "short": true
-      },
-      {
-        "id": "CJ7nQULGHvY",
-        "title": "The 2012 demo, in full \u2014 Ashes in Blue (out Dec 11) #cometfall",
-        "date": "2026-12-01",
-        "short": true
-      },
-      {
-        "id": "w5V7rdCyhp8",
-        "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 3/5 | Cometfall",
-        "date": "2026-11-30",
-        "short": false
-      },
-      {
-        "id": "LNKXyrKBsNk",
-        "title": "The 2005 demo, in full \u2014 I Forgot How to Move (out Dec 4) #cometfall",
-        "date": "2026-11-30",
-        "short": true
-      },
-      {
-        "id": "6Lsu216jkoM",
-        "title": "\"I Forgot How to Move\" \u2014 Cometfall (sneak peek)",
-        "date": "2026-11-29",
-        "short": true
-      }
-    ],
-    "rotwurm": [
-      {
-        "id": "PZEnShvf-Bk",
-        "title": "Sword or the prayer? | rotwurm - Blood Is the Key (Lyric Video) #blackmetal",
-        "date": "2026-12-04",
-        "short": false
-      },
-      {
-        "id": "n_g0rJQvbcQ",
-        "title": "In the temple of your reflection, you crown the void | The Wound of Existence #blackmetal #shorts",
-        "date": "2026-12-04",
-        "short": true
-      },
-      {
-        "id": "Q5IodXtw6Hc",
-        "title": "Thread by Thread, second half of the riff | rotwurm #blackmetal #shorts",
-        "date": "2026-12-04",
-        "short": true
-      },
-      {
-        "id": "XfiMiYOa1K4",
-        "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 5/5 | rotwurm",
-        "date": "2026-12-03",
-        "short": false
-      },
-      {
-        "id": "Pzw-9HKfdn0",
-        "title": "plague-pit dread | Under the Houses #blackmetal #shorts",
-        "date": "2026-12-03",
-        "short": true
-      },
-      {
-        "id": "4iO8GFok6LA",
-        "title": "Warm slime in my eyes | War Slime #doommetal #shorts",
-        "date": "2026-12-02",
-        "short": true
-      },
-      {
-        "id": "nqfVSX-mhb0",
-        "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 4/5 | rotwurm",
-        "date": "2026-12-02",
-        "short": false
-      },
-      {
-        "id": "1uq0zb-d0wA",
-        "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 3/5 | rotwurm",
-        "date": "2026-12-01",
-        "short": false
-      },
-      {
-        "id": "Zwgnr0p7vH4",
-        "title": "Creation is undoing, undoing is creation | The Wound of Existence #blackmetal #shorts",
-        "date": "2026-12-01",
-        "short": true
-      },
-      {
-        "id": "Iq11jkyKAb8",
-        "title": "Creation is undoing, undoing is creation | The Wound of Existence #blackmetal #shorts",
-        "date": "2026-12-01",
-        "short": true
-      },
-      {
-        "id": "GeL_ZYZqKWo",
-        "title": "Tottele, noita, where the song burns out | rotwurm #blackmetal #shorts",
-        "date": "2026-12-01",
-        "short": true
-      },
-      {
-        "id": "AKixzDDFZjU",
-        "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 2/5 | rotwurm",
-        "date": "2026-11-30",
-        "short": false
-      },
-      {
-        "id": "nWhUqlU2Kro",
-        "title": "I see through the filth | War Slime #doommetal #shorts",
-        "date": "2026-11-30",
-        "short": true
-      },
-      {
-        "id": "YaFVZE8tvPc",
-        "title": "Under the Houses | We know there is pain #blackmetal #shorts",
-        "date": "2026-11-30",
-        "short": true
-      },
-      {
-        "id": "nn_s_7XXje0",
-        "title": "unlearn the shape of your name | The Wound of Existence #metal #shorts",
-        "date": "2026-11-29",
-        "short": true
-      }
-    ],
-    "kimmo-ihanus": [
-      {
-        "id": "oRMgu4Szs64",
-        "title": "800mg: the riff from my 2015 home demo #guitar",
-        "date": "2026-12-04",
-        "short": true
-      },
-      {
-        "id": "49qplK-19BY",
-        "title": "Kimmo Ihanus - Vesper (slow synth instrumental)",
-        "date": "2026-12-04",
-        "short": false
-      },
-      {
-        "id": "cgZ_LKo5prE",
-        "title": "Kimmo Ihanus - The Hangman (guitar, filmed 2015)",
-        "date": "2026-12-03",
-        "short": false
-      },
-      {
-        "id": "DV7mILEHsas",
-        "title": "The Invisible Child: written in 2005, played on a real grand by Luca Longoni",
-        "date": "2026-12-02",
-        "short": true
-      },
-      {
-        "id": "xX-nXmVIfvc",
-        "title": "Sunday Bubble, a guitar demo from two decades ago #acousticguitar",
-        "date": "2026-12-01",
-        "short": true
-      },
-      {
-        "id": "Ux61jk7s1nk",
-        "title": "Lullaby for the Worm, a 2015 home recording #acousticguitar",
-        "date": "2026-11-30",
-        "short": true
-      },
-      {
-        "id": "d33wcsN6h8g",
-        "title": "Kimmo Ihanus - The Invisible Child (solo piano, played by Luca Longoni)",
-        "date": "2026-11-29",
-        "short": false
-      },
-      {
-        "id": "Iw2WCKeHhFY",
-        "title": "Kimmo Ihanus - Sunday Bubble (Demo) (acoustic guitar instrumental)",
-        "date": "2026-11-29",
-        "short": false
-      },
-      {
-        "id": "YfVz1MW9XME",
-        "title": "Kimmo Ihanus - Lullaby for the Worm (acoustic guitar instrumental)",
-        "date": "2026-11-29",
-        "short": false
-      }
-    ]
-  }
+ "covers": {
+  "cometfall": [
+   {
+    "title": "Paper and Hope",
+    "type": "album",
+    "date": "2026-10-16",
+    "img": "https://i.scdn.co/image/ab67616d0000b273accb136230bcd1873dd9b601",
+    "url": "https://open.spotify.com/album/3y9iOO9TnB2Eqo8YSUgSIT",
+    "id": "3y9iOO9TnB2Eqo8YSUgSIT"
+   },
+   {
+    "title": "Buried Elsewhere",
+    "type": "album",
+    "date": "2026-08-14",
+    "img": "https://i.scdn.co/image/ab67616d0000b2739e70c19f0ba689150592f940",
+    "url": "https://open.spotify.com/album/0zScQnw0u7RhedWRQIa3Yo",
+    "id": "0zScQnw0u7RhedWRQIa3Yo"
+   },
+   {
+    "title": "I Forgot How to Move",
+    "type": "single",
+    "date": "2026-12-04",
+    "img": "https://i.scdn.co/image/ab67616d0000b27333cd73e73725cb004c0bf90f",
+    "url": "https://open.spotify.com/album/4Lw2fuaQPYRYMS0joTNnRn",
+    "id": "4Lw2fuaQPYRYMS0joTNnRn"
+   },
+   {
+    "title": "Ashes in Blue",
+    "type": "single",
+    "date": "2026-11-27",
+    "img": "https://i.scdn.co/image/ab67616d0000b273e19d8638fbe9a6a758d2227c",
+    "url": "https://open.spotify.com/album/2yfpf5up40u4YfdZ0jXADl",
+    "id": "2yfpf5up40u4YfdZ0jXADl"
+   },
+   {
+    "title": "Wild Tommy Rain",
+    "type": "single",
+    "date": "2026-11-20",
+    "img": "https://i.scdn.co/image/ab67616d0000b2733c0335123b409303d35cdfbe",
+    "url": "https://open.spotify.com/album/7v7EXjWWVsRbxvLjgrp5WQ",
+    "id": "7v7EXjWWVsRbxvLjgrp5WQ"
+   },
+   {
+    "title": "Machinery of Stars",
+    "type": "single",
+    "date": "2026-11-13",
+    "img": "https://i.scdn.co/image/ab67616d0000b273c52d38c7e7dbe74259e99626",
+    "url": "https://open.spotify.com/album/2LVl4CKovkFDj8OsC0O8Ey",
+    "id": "2LVl4CKovkFDj8OsC0O8Ey"
+   },
+   {
+    "title": "Held Under Light",
+    "type": "single",
+    "date": "2026-11-06",
+    "img": "https://i.scdn.co/image/ab67616d0000b2731f80933aa1be5a63c891f08f",
+    "url": "https://open.spotify.com/album/7zu1HOJp0QPGnddKDtO838",
+    "id": "7zu1HOJp0QPGnddKDtO838"
+   },
+   {
+    "title": "Undertow",
+    "type": "single",
+    "date": "2026-09-25",
+    "img": "https://i.scdn.co/image/ab67616d0000b2739e35ac3212a98e5777effa1b",
+    "url": "https://open.spotify.com/album/7CDd9gb1ZoFsVNa8wo6ORN",
+    "id": "7CDd9gb1ZoFsVNa8wo6ORN"
+   },
+   {
+    "title": "Paper Radio",
+    "type": "single",
+    "date": "2026-09-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b2732cd7908f6f7e7bb24ce892f3",
+    "url": "https://open.spotify.com/album/2V2RtjCJogOxEIOmyhbXMI",
+    "id": "2V2RtjCJogOxEIOmyhbXMI"
+   },
+   {
+    "title": "The Orange Jang",
+    "type": "single",
+    "date": "2026-07-24",
+    "img": "https://i.scdn.co/image/ab67616d0000b27360d2f36f2478d0f8fdc9012f",
+    "url": "https://open.spotify.com/album/5PF7iF1pRArBIyOKM1qg2V",
+    "id": "5PF7iF1pRArBIyOKM1qg2V"
+   }
+  ],
+  "rotwurm": [
+   {
+    "title": "The Wound of Existence",
+    "type": "single",
+    "date": "2026-12-04",
+    "img": "https://i.scdn.co/image/ab67616d0000b27365d930fc711607425444e70b",
+    "url": "https://open.spotify.com/album/6vQDtOUwU6zKLJVN5PAs0s",
+    "id": "6vQDtOUwU6zKLJVN5PAs0s"
+   },
+   {
+    "title": "War Slime",
+    "type": "single",
+    "date": "2026-11-27",
+    "img": "https://i.scdn.co/image/ab67616d0000b2738beb4d3657b5013c167e9fdc",
+    "url": "https://open.spotify.com/album/1CrLrI4Be7S3ksBgj0nGVg",
+    "id": "1CrLrI4Be7S3ksBgj0nGVg"
+   },
+   {
+    "title": "Blood Is the Key",
+    "type": "single",
+    "date": "2026-11-13",
+    "img": "https://i.scdn.co/image/ab67616d0000b273cbf49b162fe50aa185c63e54",
+    "url": "https://open.spotify.com/album/5pMcKQ4tKUSJgcVbbu0uEc",
+    "id": "5pMcKQ4tKUSJgcVbbu0uEc"
+   },
+   {
+    "title": "Great Hunger",
+    "type": "single",
+    "date": "2026-11-06",
+    "img": "https://i.scdn.co/image/ab67616d0000b27367292fd82e0d82624fa59bc5",
+    "url": "https://open.spotify.com/album/4272rwSqu0X0fthpoGNQHi",
+    "id": "4272rwSqu0X0fthpoGNQHi"
+   },
+   {
+    "title": "Passenger",
+    "type": "single",
+    "date": "2026-10-30",
+    "img": "https://i.scdn.co/image/ab67616d0000b27353b4d23f69dc4db65db6f71a",
+    "url": "https://open.spotify.com/album/4F0M9THftNUPSC7Ya0mZYM",
+    "id": "4F0M9THftNUPSC7Ya0mZYM"
+   },
+   {
+    "title": "She Grinds",
+    "type": "single",
+    "date": "2026-10-16",
+    "img": "https://i.scdn.co/image/ab67616d0000b27393cc76f4ffcc4756fff03639",
+    "url": "https://open.spotify.com/album/2NzzCc2OrrV8dxzkbJBe1U",
+    "id": "2NzzCc2OrrV8dxzkbJBe1U"
+   },
+   {
+    "title": "Into the Hollow of a Stone",
+    "type": "single",
+    "date": "2026-10-09",
+    "img": "https://i.scdn.co/image/ab67616d0000b273196286e518468ae562312d0c",
+    "url": "https://open.spotify.com/album/5xKCOhb8L75qIjcWcBziIj",
+    "id": "5xKCOhb8L75qIjcWcBziIj"
+   },
+   {
+    "title": "Among the Slain",
+    "type": "single",
+    "date": "2026-09-25",
+    "img": "https://i.scdn.co/image/ab67616d0000b273f11a949111faba9e54f367cb",
+    "url": "https://open.spotify.com/album/4YpXnBzSUiGS2kFcgg4pUF",
+    "id": "4YpXnBzSUiGS2kFcgg4pUF"
+   },
+   {
+    "title": "Here in the Carven Hall",
+    "type": "single",
+    "date": "2026-09-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b273b53e6fa7003c15c250ef60dc",
+    "url": "https://open.spotify.com/album/5EtpakaMdrp1sHhsuUBih1",
+    "id": "5EtpakaMdrp1sHhsuUBih1"
+   },
+   {
+    "title": "Black Star",
+    "type": "single",
+    "date": "2026-08-28",
+    "img": "https://i.scdn.co/image/ab67616d0000b2733ada12842ea8e84b8002f7ed",
+    "url": "https://open.spotify.com/album/0pJ9lVUtgICS22aTzdYpqE",
+    "id": "0pJ9lVUtgICS22aTzdYpqE"
+   }
+  ],
+  "napalm-cunt": [
+   {
+    "title": "Cadaverial Face Implant",
+    "type": "single",
+    "date": "2026-11-20",
+    "img": "https://i.scdn.co/image/ab67616d0000b273ebc0b2b014dfcccb9b37722d",
+    "url": "https://open.spotify.com/album/3wUM6I8bw6GF9AltcCNBcD",
+    "id": "3wUM6I8bw6GF9AltcCNBcD"
+   },
+   {
+    "title": "Underground Human Flesh Store",
+    "type": "single",
+    "date": "2026-11-13",
+    "img": "https://i.scdn.co/image/ab67616d0000b273bbde0ab65aa916dd0d1807ed",
+    "url": "https://open.spotify.com/album/3mJ3Cx0HrCYPgn38WqpwtV",
+    "id": "3mJ3Cx0HrCYPgn38WqpwtV"
+   }
+  ],
+  "kimmo-ihanus": [
+   {
+    "title": "Orbit",
+    "type": "single",
+    "date": "2026-12-04",
+    "img": "https://i.scdn.co/image/ab67616d0000b273750a7b52898947ef3ad51ad2",
+    "url": "https://open.spotify.com/album/4MUTDVmPjpVuAQEj7RTQf2",
+    "id": "4MUTDVmPjpVuAQEj7RTQf2"
+   },
+   {
+    "title": "Sunday Bubble (Demo)",
+    "type": "single",
+    "date": "2026-11-27",
+    "img": "https://i.scdn.co/image/ab67616d0000b27369072d844ba1bbda13a3d13c",
+    "url": "https://open.spotify.com/album/2515JJn7FFP4fRvUZfdxh5",
+    "id": "2515JJn7FFP4fRvUZfdxh5"
+   },
+   {
+    "title": "Lullaby for the Worm",
+    "type": "single",
+    "date": "2026-11-20",
+    "img": "https://i.scdn.co/image/ab67616d0000b273edfb911c6f78137825468ad4",
+    "url": "https://open.spotify.com/album/3I0EKS4epqxkR4pKA0OXxa",
+    "id": "3I0EKS4epqxkR4pKA0OXxa"
+   }
+  ]
+ },
+ "artist_images": {
+  "cometfall": "https://i.scdn.co/image/ab6761610000e5eb52917fce8067f13b00fb2e5c",
+  "rotwurm": "https://i.scdn.co/image/ab6761610000e5ebd579ddf2db904ababdf5d72d",
+  "napalm-cunt": "https://i.scdn.co/image/ab6761610000e5eb087424f399b6281c77a4912c",
+  "kimmo-ihanus": "https://i.scdn.co/image/ab6761610000e5ebc1256bffe96474288a4274aa"
+ },
+ "videos": {
+  "cometfall": [
+   {
+    "id": "mib7AENJMzA",
+    "title": "Cometfall - Held Under Light (Lyric Visualizer)",
+    "date": "2026-12-04",
+    "short": false
+   },
+   {
+    "id": "I1Vng3sW0fM",
+    "title": "Crowned in the victories of dead men | I Forgot How to Move #cometfall #shorts",
+    "date": "2026-12-04",
+    "short": true
+   },
+   {
+    "id": "KD5ZmS4GX9M",
+    "title": "Cometfall \u2014 I Forgot How to Move (OUT NOW) #shorts",
+    "date": "2026-12-04",
+    "short": true
+   },
+   {
+    "id": "zChCYx25ncQ",
+    "title": "\"I Forgot How to Move\" out now \u2014 album Dec 11 \u2014 Cometfall",
+    "date": "2026-12-03",
+    "short": true
+   },
+   {
+    "id": "9_DAHZDjMJw",
+    "title": "I Forgot How to Move",
+    "date": "2026-12-03",
+    "short": false
+   },
+   {
+    "id": "ztatuaHJ_Fo",
+    "title": "Cometfall \u2014 I Forgot How to Move (glitch jam) | out Dec 4 #shorts",
+    "date": "2026-12-03",
+    "short": true
+   },
+   {
+    "id": "PGHHm64zT6M",
+    "title": "They'd split you head to heel | Keeper of the Light #cometfall #shorts",
+    "date": "2026-12-02",
+    "short": true
+   },
+   {
+    "id": "YYuI7smMVOc",
+    "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 5/5 | Cometfall",
+    "date": "2026-12-02",
+    "short": false
+   },
+   {
+    "id": "u1KxV6xfoOk",
+    "title": "The 2015 demo, in full \u2014 Now It's My Turn (out Dec 11) #cometfall",
+    "date": "2026-12-02",
+    "short": true
+   },
+   {
+    "id": "_W0JmM1HTO8",
+    "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 4/5 | Cometfall",
+    "date": "2026-12-01",
+    "short": false
+   },
+   {
+    "id": "5njo0K-M2TE",
+    "title": "Cometfall \u2014 I Forgot How to Move out Friday Dec 4 #shorts",
+    "date": "2026-12-01",
+    "short": true
+   },
+   {
+    "id": "CJ7nQULGHvY",
+    "title": "The 2012 demo, in full \u2014 Ashes in Blue (out Dec 11) #cometfall",
+    "date": "2026-12-01",
+    "short": true
+   },
+   {
+    "id": "w5V7rdCyhp8",
+    "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 3/5 | Cometfall",
+    "date": "2026-11-30",
+    "short": false
+   },
+   {
+    "id": "LNKXyrKBsNk",
+    "title": "The 2005 demo, in full \u2014 I Forgot How to Move (out Dec 4) #cometfall",
+    "date": "2026-11-30",
+    "short": true
+   },
+   {
+    "id": "6Lsu216jkoM",
+    "title": "\"I Forgot How to Move\" \u2014 Cometfall (sneak peek)",
+    "date": "2026-11-29",
+    "short": true
+   }
+  ],
+  "rotwurm": [
+   {
+    "id": "PZEnShvf-Bk",
+    "title": "Sword or the prayer? | rotwurm - Blood Is the Key (Lyric Video) #blackmetal",
+    "date": "2026-12-04",
+    "short": false
+   },
+   {
+    "id": "n_g0rJQvbcQ",
+    "title": "In the temple of your reflection, you crown the void | The Wound of Existence #blackmetal #shorts",
+    "date": "2026-12-04",
+    "short": true
+   },
+   {
+    "id": "Q5IodXtw6Hc",
+    "title": "Thread by Thread, second half of the riff | rotwurm #blackmetal #shorts",
+    "date": "2026-12-04",
+    "short": true
+   },
+   {
+    "id": "XfiMiYOa1K4",
+    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 5/5 | rotwurm",
+    "date": "2026-12-03",
+    "short": false
+   },
+   {
+    "id": "Pzw-9HKfdn0",
+    "title": "plague-pit dread | Under the Houses #blackmetal #shorts",
+    "date": "2026-12-03",
+    "short": true
+   },
+   {
+    "id": "4iO8GFok6LA",
+    "title": "Warm slime in my eyes | War Slime #doommetal #shorts",
+    "date": "2026-12-02",
+    "short": true
+   },
+   {
+    "id": "nqfVSX-mhb0",
+    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 4/5 | rotwurm",
+    "date": "2026-12-02",
+    "short": false
+   },
+   {
+    "id": "1uq0zb-d0wA",
+    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 3/5 | rotwurm",
+    "date": "2026-12-01",
+    "short": false
+   },
+   {
+    "id": "Zwgnr0p7vH4",
+    "title": "Creation is undoing, undoing is creation | The Wound of Existence #blackmetal #shorts",
+    "date": "2026-12-01",
+    "short": true
+   },
+   {
+    "id": "Iq11jkyKAb8",
+    "title": "Creation is undoing, undoing is creation | The Wound of Existence #blackmetal #shorts",
+    "date": "2026-12-01",
+    "short": true
+   },
+   {
+    "id": "GeL_ZYZqKWo",
+    "title": "Tottele, noita, where the song burns out | rotwurm #blackmetal #shorts",
+    "date": "2026-12-01",
+    "short": true
+   },
+   {
+    "id": "AKixzDDFZjU",
+    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 2/5 | rotwurm",
+    "date": "2026-11-30",
+    "short": false
+   },
+   {
+    "id": "nWhUqlU2Kro",
+    "title": "I see through the filth | War Slime #doommetal #shorts",
+    "date": "2026-11-30",
+    "short": true
+   },
+   {
+    "id": "YaFVZE8tvPc",
+    "title": "Under the Houses | We know there is pain #blackmetal #shorts",
+    "date": "2026-11-30",
+    "short": true
+   },
+   {
+    "id": "nn_s_7XXje0",
+    "title": "unlearn the shape of your name | The Wound of Existence #metal #shorts",
+    "date": "2026-11-29",
+    "short": true
+   }
+  ],
+  "kimmo-ihanus": [
+   {
+    "id": "oRMgu4Szs64",
+    "title": "800mg: the riff from my 2015 home demo #guitar",
+    "date": "2026-12-04",
+    "short": true
+   },
+   {
+    "id": "49qplK-19BY",
+    "title": "Kimmo Ihanus - Vesper (slow synth instrumental)",
+    "date": "2026-12-04",
+    "short": false
+   },
+   {
+    "id": "cgZ_LKo5prE",
+    "title": "Kimmo Ihanus - The Hangman (guitar, filmed 2015)",
+    "date": "2026-12-03",
+    "short": false
+   },
+   {
+    "id": "DV7mILEHsas",
+    "title": "The Invisible Child: written in 2005, played on a real grand by Luca Longoni",
+    "date": "2026-12-02",
+    "short": true
+   },
+   {
+    "id": "xX-nXmVIfvc",
+    "title": "Sunday Bubble, a guitar demo from two decades ago #acousticguitar",
+    "date": "2026-12-01",
+    "short": true
+   },
+   {
+    "id": "Ux61jk7s1nk",
+    "title": "Lullaby for the Worm, a 2015 home recording #acousticguitar",
+    "date": "2026-11-30",
+    "short": true
+   },
+   {
+    "id": "d33wcsN6h8g",
+    "title": "Kimmo Ihanus - The Invisible Child (solo piano, played by Luca Longoni)",
+    "date": "2026-11-29",
+    "short": false
+   },
+   {
+    "id": "Iw2WCKeHhFY",
+    "title": "Kimmo Ihanus - Sunday Bubble (Demo) (acoustic guitar instrumental)",
+    "date": "2026-11-29",
+    "short": false
+   },
+   {
+    "id": "YfVz1MW9XME",
+    "title": "Kimmo Ihanus - Lullaby for the Worm (acoustic guitar instrumental)",
+    "date": "2026-11-29",
+    "short": false
+   }
+  ]
+ },
+ "hero": {
+  "title": "I Forgot How to Move",
+  "src": "/static/media/i-forgot-how-to-move-loop.mp4"
+ }
 }
