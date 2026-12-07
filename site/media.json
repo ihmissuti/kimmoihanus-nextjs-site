@@ -218,6 +218,12 @@
  "videos": {
   "cometfall": [
    {
+    "id": "xg1CizzXYm4",
+    "title": "Cometfall \u2014 I Forgot How to Move | album in 5 days #shorts",
+    "date": "2026-12-06",
+    "short": true
+   },
+   {
     "id": "mKtmF8qg9iw",
     "title": "I forgot how to move \u2014 living-room jam | Cometfall #shorts",
     "date": "2026-12-05",
@@ -300,12 +306,6 @@
     "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 3/5 | Cometfall",
     "date": "2026-11-30",
     "short": false
-   },
-   {
-    "id": "LNKXyrKBsNk",
-    "title": "The 2005 demo, in full \u2014 I Forgot How to Move (out Dec 4) #cometfall",
-    "date": "2026-11-30",
-    "short": true
    }
   ],
   "rotwurm": [
@@ -401,6 +401,12 @@
    }
   ],
   "kimmo-ihanus": [
+   {
+    "id": "QKd7Gfn3d8w",
+    "title": "Sunday Bubble: electric guitar over my 20-year-old acoustic demo #guitar",
+    "date": "2026-12-06",
+    "short": true
+   },
    {
     "id": "GRnkd8vJbCQ",
     "title": "Am I Still Alive: the intro riff, written as guitar tabs in 2005 #guitar",
