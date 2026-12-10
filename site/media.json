@@ -218,6 +218,18 @@
  "videos": {
   "cometfall": [
    {
+    "id": "gLGwC9Tj3WE",
+    "title": "I keep a fire burning for strangers | Keeper of the Light #cometfall #shorts",
+    "date": "2026-12-09",
+    "short": true
+   },
+   {
+    "id": "k03PxMVGjLI",
+    "title": "Cometfall \u2014 Move Me, Great Power in 2 days #shorts",
+    "date": "2026-12-09",
+    "short": true
+   },
+   {
     "id": "I23b8iUNIms",
     "title": "Move me then, great power | I Forgot How to Move \u2014 Cometfall",
     "date": "2026-12-07",
@@ -294,21 +306,33 @@
     "title": "The 2015 demo, in full \u2014 Now It's My Turn (out Dec 11) #cometfall",
     "date": "2026-12-02",
     "short": true
-   },
-   {
-    "id": "_W0JmM1HTO8",
-    "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 4/5 | Cometfall",
-    "date": "2026-12-01",
-    "short": false
-   },
-   {
-    "id": "5njo0K-M2TE",
-    "title": "Cometfall \u2014 I Forgot How to Move out Friday Dec 4 #shorts",
-    "date": "2026-12-01",
-    "short": true
    }
   ],
   "rotwurm": [
+   {
+    "id": "j-We676fTZQ",
+    "title": "what fell becomes the white eruption | The Inverse Tide #blackmetal #shorts",
+    "date": "2026-12-09",
+    "short": true
+   },
+   {
+    "id": "JQP9v9yd1l4",
+    "title": "Every prayer a debt unpaid | Blood Is the Key #blackmetal #shorts",
+    "date": "2026-12-09",
+    "short": true
+   },
+   {
+    "id": "qe7tKZRmT1s",
+    "title": "Prophecy (Pulling Death) | instrumental from Throat of Nothing #blackmetal #shorts",
+    "date": "2026-12-08",
+    "short": true
+   },
+   {
+    "id": "3UA2JI9Z7l0",
+    "title": "Tottele, noita, later in the take | rotwurm #blackmetal #shorts",
+    "date": "2026-12-08",
+    "short": true
+   },
    {
     "id": "O0SDGmiZ66U",
     "title": "indoors' reek, above the disease | Under the Houses #blackmetal #shorts",
@@ -374,33 +398,27 @@
     "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 3/5 | rotwurm",
     "date": "2026-12-01",
     "short": false
-   },
-   {
-    "id": "Zwgnr0p7vH4",
-    "title": "Creation is undoing, undoing is creation | The Wound of Existence #blackmetal #shorts",
-    "date": "2026-12-01",
-    "short": true
-   },
-   {
-    "id": "Iq11jkyKAb8",
-    "title": "Creation is undoing, undoing is creation | The Wound of Existence #blackmetal #shorts",
-    "date": "2026-12-01",
-    "short": true
-   },
-   {
-    "id": "GeL_ZYZqKWo",
-    "title": "Tottele, noita, where the song burns out | rotwurm #blackmetal #shorts",
-    "date": "2026-12-01",
-    "short": true
-   },
-   {
-    "id": "AKixzDDFZjU",
-    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 2/5 | rotwurm",
-    "date": "2026-11-30",
-    "short": false
    }
   ],
   "kimmo-ihanus": [
+   {
+    "id": "My1AoMvUxWA",
+    "title": "Buried Elsewhere: a drop-D riff I first wrote on bass #guitar",
+    "date": "2026-12-09",
+    "short": true
+   },
+   {
+    "id": "_bcvUphTKn0",
+    "title": "Am I Still Alive - Cometfall: the intro riff on electric guitar #guitar",
+    "date": "2026-12-08",
+    "short": true
+   },
+   {
+    "id": "5X4GTX7G6n4",
+    "title": "Sunday Bubble on acoustic guitar, playing along to the record #acousticguitar",
+    "date": "2026-12-08",
+    "short": true
+   },
    {
     "id": "J-aj0_FulV8",
     "title": "Bring the Thunder: a hard rock song in the works #guitar",
@@ -470,12 +488,6 @@
    {
     "id": "Iw2WCKeHhFY",
     "title": "Kimmo Ihanus - Sunday Bubble (Demo) (acoustic guitar instrumental)",
-    "date": "2026-11-29",
-    "short": false
-   },
-   {
-    "id": "YfVz1MW9XME",
-    "title": "Kimmo Ihanus - Lullaby for the Worm (acoustic guitar instrumental)",
     "date": "2026-11-29",
     "short": false
    }
