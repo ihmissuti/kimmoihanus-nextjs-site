@@ -107,6 +107,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
 <footer class="foot">
   <nav aria-label="Elsewhere">
     <a href="https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf">Spotify</a>
+    <a href="https://music.apple.com/artist/kimmo-ihanus/6834946292">Apple Music</a>
     <a href="https://www.youtube.com/@kimmoihanus">YouTube</a>
     <a href="https://www.linkedin.com/in/kimmo-ihanus-8175aa56/">LinkedIn</a>
     <a href="https://github.com/ihmissuti">GitHub</a>
@@ -150,6 +151,12 @@ def yt(video: dict, cls: str = "") -> str:
   </button>
   <figcaption>{e(video['title'])}</figcaption>
 </figure>"""
+
+
+def store_links(r: dict, n: int) -> str:
+    """First n streaming stores (Spotify, Apple Music, ...) as small outbound links."""
+    stores = (r.get("stores") or [{"name": "Spotify", "url": r["spotify"]}])[:n]
+    return " ".join(f'<a href="{s["url"]}">{e(s["name"])} ↗</a>' for s in stores)
 
 
 def spotify_embed(kind: str, sid: str, height: int = 152) -> str:
@@ -297,7 +304,7 @@ def build_music():
         covers = MEDIA["covers"].get(a, [])[:6]
         blocks += f"""<section class="artist-row">
   <div class="artist-head"><h2><a href="/music/{a}/">{e(r['name'])}</a></h2><p>{e(BLURB.get(a,''))}</p>
-  <p class="more"><a href="/music/{a}/">About {e(r['name'])} →</a> <a href="{r['spotify']}">Spotify ↗</a></p></div>
+  <p class="more"><a href="/music/{a}/">About {e(r['name'])} →</a> {store_links(r, 2)}</p></div>
   <div class="covers small">{''.join(cover_tile(c, a) for c in covers)}</div>
 </section>"""
         build_artist(a)
@@ -317,12 +324,16 @@ def build_artist(a: str):
     rel_rows = "".join(f"<tr><td>{e(x['title'])}</td><td>{x['type']}</td><td>{x['date']}</td></tr>" for x in r.get("released", []))
     up = "".join(f"<tr><td>{e(x['title'])}</td><td>{x['type']}</td><td>{x['date']} (upcoming)</td></tr>" for x in r.get("upcoming", []))
     vids = [v for v in MEDIA["videos"].get(a, []) if not v["short"]][:2]
-    listen = "".join(f' · <a href="{u}">{e(host(u))}</a>' for u in r["same_as"][:5] if "spotify" not in u)
+    stores = r.get("stores") or [{"name": "Spotify", "url": r["spotify"]}]
+    listen = " · ".join(f'<a href="{s["url"]}">{e(s["name"])}</a>' for s in stores)
+    store_urls = {s["url"] for s in stores}
+    elsewhere = " · ".join(f'<a href="{u}">{e(host(u))}</a>' for u in r["same_as"] if u not in store_urls)
     body = f"""<article class="prose">
 <p class="kicker">Music</p><h1>{e(r['name'])}</h1>
 <p class="lede">{e(BLURB.get(a, ''))}</p>
 <dl class="facts"><dt>Genres</dt><dd>{e(', '.join(r['genres']))}</dd><dt>From</dt><dd>Helsinki, Finland</dd>
-<dt>Listen</dt><dd><a href="{r['spotify']}">Spotify</a>{listen}</dd>
+<dt>Listen</dt><dd>{listen}</dd>
+{f'<dt>Elsewhere</dt><dd>{elsewhere}</dd>' if elsewhere else ''}
 <dt>Licensing</dt><dd><a href="/licensing/">Film, TV, adverts, games</a></dd></dl>
 {('<div class="videos two">' + ''.join(yt(v) for v in vids) + '</div>') if vids else ''}
 <h2>Discography</h2>
