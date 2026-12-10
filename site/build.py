@@ -28,7 +28,7 @@ ROOT = HERE.parent
 DIST = HERE / "dist"
 SITE = "https://kimmoihanus.com"
 # Google Search Console HTML-tag token for https://kimmoihanus.com/ (ihmissuti@gmail.com); empty = no tag
-GSC_VERIFICATION = ""
+GSC_VERIFICATION = "G5iP6BwrVN_-TxiUCcqFddvv9-GmewU1IYIRLH6TkR4"
 TODAY = date.today().isoformat()
 
 REL = json.loads((ROOT / "data/releases.json").read_text())["artists"]
