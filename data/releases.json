@@ -4,7 +4,10 @@
   "artists": {
     "cometfall": {
       "name": "Cometfall",
-      "genres": ["alternative rock", "psychedelic rock"],
+      "genres": [
+        "alternative rock",
+        "psychedelic rock"
+      ],
       "spotify": "https://open.spotify.com/artist/2HQ9MRr9LEem4ZTzJM8KsN",
       "website": "https://cometfallmusic.com",
       "same_as": [
@@ -177,9 +180,18 @@
     },
     "napalm-cunt": {
       "name": "Napalm Cunt",
-      "genres": ["death metal", "black metal", "gore metal", "goregrind", "industrial metal"],
+      "genres": [
+        "death metal",
+        "black metal",
+        "gore metal",
+        "goregrind",
+        "industrial metal"
+      ],
       "founded": 2005,
-      "founders": ["Jon Korhonen", "Kimmo Ihanus"],
+      "founders": [
+        "Jon Korhonen",
+        "Kimmo Ihanus"
+      ],
       "spotify": "https://open.spotify.com/artist/68HEecYIedPW8gll8KTpJg",
       "website": "https://napalmcunt.com",
       "same_as": [
@@ -290,7 +302,10 @@
     },
     "kimmo-ihanus": {
       "name": "Kimmo Ihanus",
-      "genres": ["Acoustic guitar", "Instrumental"],
+      "genres": [
+        "Acoustic guitar",
+        "Instrumental"
+      ],
       "spotify": "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
       "website": "https://kimmoihanus.com",
       "same_as": [
@@ -339,6 +354,11 @@
           "title": "The Invisible Child",
           "type": "single",
           "date": "2026-12-11"
+        },
+        {
+          "title": "Vesper",
+          "type": "single",
+          "date": "2026-12-18"
         }
       ],
       "scores": [
@@ -350,7 +370,8 @@
           "level": "Advanced",
           "note": "A flowing piece for piano and string quartet in E major (120 bpm, 108 bars, about 3:40). A rocking piano figure sits under a cantabile solo viola and long violin and cello lines. A sketch of mine from 2004, written out for this line-up.",
           "store_links": {
-            "musicnotes": "https://www.musicnotes.com/l/GLRzP"
+            "musicnotes": "https://www.musicnotes.com/l/GLRzP",
+            "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339578/Product.aspx"
           },
           "preview": "/scores/a-hundred-wings.png"
         },
@@ -362,9 +383,22 @@
           "level": "Advanced",
           "note": "A long piece for piano and string quartet in A Dorian (111 bpm, 91 bars, about 5 minutes). A driving piano ostinato runs through it, the strings answer with pizzicato and sixteenth-note stabs, and a solo cello line rises over the piano. A sketch of mine from 2004, written out for this line-up.",
           "store_links": {
-            "musicnotes": "https://www.musicnotes.com/l/xLRzX"
+            "musicnotes": "https://www.musicnotes.com/l/xLRzX",
+            "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339576/Product.aspx"
           },
           "preview": "/scores/after-violet.png"
+        },
+        {
+          "title": "Into the Hollow of a Stone",
+          "slug": "into-the-hollow-of-a-stone",
+          "store_only": true,
+          "instrumentation": "Piano quintet",
+          "level": "Advanced",
+          "note": "A brooding piece for piano and string quartet in B flat minor (120 bpm, 105 bars, about 3:35), with a middle section in E minor. A sketch of mine from 2006, written out for this line-up.",
+          "store_links": {
+            "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339581/Product.aspx"
+          },
+          "preview": "/scores/into-the-hollow-of-a-stone.png"
         },
         {
           "title": "Lumesta",
@@ -374,7 +408,8 @@
           "level": "Advanced",
           "note": "A short, song-like piece for piano and string quartet in E minor (98 bpm, 52 bars, about 2:15). A held E in the piano, a cantabile violin line that climbs to a high G, and a quiet ending. A sketch of mine from 2004, written out for this line-up.",
           "store_links": {
-            "musicnotes": "https://www.musicnotes.com/l/LLRzp"
+            "musicnotes": "https://www.musicnotes.com/l/LLRzp",
+            "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339571/Product.aspx"
           },
           "preview": "/scores/lumesta.png"
         },
@@ -413,7 +448,8 @@
           "level": "Advanced",
           "note": "A dark, driving piece for piano and string quartet in B minor (108 bpm, 66 bars, about 2:30). Running sixteenth notes in the piano, a busy cello and double stops in violin II drive it. A sketch of mine from 2004, written out for this line-up.",
           "store_links": {
-            "musicnotes": "https://www.musicnotes.com/l/fLRz4"
+            "musicnotes": "https://www.musicnotes.com/l/fLRz4",
+            "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339580/Product.aspx"
           },
           "preview": "/scores/the-gathering.png"
         },
@@ -437,7 +473,8 @@
           "youtube_url": "https://youtu.be/49qplK-19BY",
           "store_links": {
             "musescore": "https://musescore.com/user/129626340/scores/41739567",
-            "musicnotes": "https://www.musicnotes.com/l/9LRzJ"
+            "musicnotes": "https://www.musicnotes.com/l/9LRzJ",
+            "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339557/Product.aspx"
           },
           "release_date": "2026-12-18"
         }
