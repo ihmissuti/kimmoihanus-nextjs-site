@@ -472,20 +472,9 @@ def build_posts():
 
 
 def build_legacy_pages():
-    for name, path in [("about", "/about/"), ("cv", "/work/"), ("tools", "/tools/"), ("music", "/music/archive/")]:
+    for name, path in [("about", "/about/"), ("cv", "/work/"), ("music", "/music/archive/")]:
         body, meta = legacy(name)
         title, desc = meta["title"], meta["description"]
-        if name == "tools":
-            title = "Free music tools: key & BPM finder, tap tempo, Camelot wheel - Kimmo Ihanus"
-            desc = "Free music tools that run in your browser: find the key and BPM of a song, tap tempo and metronome, Camelot wheel, chords in every key."
-            body = ('<section class="page-head"><p class="kicker">Tools</p><h1>Free music tools</h1>'
-                    '<p class="lede">Made for players, songwriters and DJs. They run in your browser: no account, no upload.</p></section>'
-                    f'<section class="band" style="border-top:0">{tool_cards()}</section>'
-                    ) + body.replace("<h1", "<h2", 1).replace("</h1>", "</h2>", 1)
-            meta = {**meta, "ld": (meta.get("ld") or []) + [{"@context": "https://schema.org", "@type": "ItemList", "name": "Free music tools",
-                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "url": SITE + u} for i, (u, t, _, _) in enumerate(TOOLS)]}]}
-            page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
-            continue
         if name == "music":
             title, desc = "Music archive: demos, song stories and SoundCloud - Kimmo Ihanus", "Older songs, demos and the stories behind them."
         page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
@@ -794,6 +783,16 @@ def crumbs_ld(path: str) -> dict:
         {"@type": "ListItem", "position": 3, "name": name, "item": SITE + path}]}
 
 
+def build_tools_hub():
+    body = ('<section class="page-head"><p class="kicker">Tools</p><h1>Free music tools</h1>'
+            '<p class="lede">Made for players, songwriters and DJs. They run in your browser: no account, no upload.</p></section>'
+            f'<section class="band" style="border-top:0">{tool_cards()}</section>')
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Free music tools",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "url": SITE + u} for i, (u, t, _, _) in enumerate(TOOLS)]}]
+    page("/tools/", "Free music tools: key & BPM finder, piano co-player, Camelot wheel - Kimmo Ihanus",
+         "Free music tools that run in your browser: find the key and BPM of a song, an AI piano co-player, tap tempo and metronome, Camelot wheel, chords in every key.", body, ld)
+
+
 def tool_links(skip: str) -> str:
     li = "".join(f'<li><a href="{u}">{e(t)}</a> <i>{e(d)}</i></li>' for u, t, d, _ in TOOLS if u != skip)
     return f'<section class="band text"><p class="label">More free music tools</p><ul class="list">{li}</ul></section>'
@@ -1056,6 +1055,7 @@ def main():
     build_camelot()
     build_key_explorer()
     build_co_player()
+    build_tools_hub()
     (DIST / "llms.txt").write_text(LLMS_TXT)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(
