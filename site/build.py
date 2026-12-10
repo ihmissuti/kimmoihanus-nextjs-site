@@ -946,7 +946,7 @@ def build_co_player():
     tonic_opts = '<option value="auto" selected>first note</option>' + "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]))
     body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
 <link rel="stylesheet" href="/static/tools/co-player/coplayer.css">
-{tool_head("/tools/co-player/", "Piano co-player", "Play a few notes and the co-player carries your idea on. It is a small neural network trained on my own song sketches, running in your browser.")}
+{tool_head("/tools/co-player/", "Piano co-player", "Play a few notes and the co-player carries your idea on, the way I would. It is a small neural network that learned only from my own written music, and it runs in your browser.")}
 <section class="cp">
   <div class="cp-bar">
     <label>Answer <select id="cp-mode"><option value="extend" selected>I play, it continues</option><option value="note">one note at a time</option></select></label>
@@ -963,6 +963,10 @@ def build_co_player():
   <p class="cp-status"><span><span id="cp-status" aria-live="polite"></span><b id="cp-chord" hidden></b></span><span class="cp-legend"><i class="you"></i>you <i class="co"></i>co-player</span></p>
   <div class="cp-rollbox"><canvas id="cp-roll"></canvas><p id="cp-roll-empty">Your tune appears here.</p></div>
   <div class="cp-bar"><button type="button" class="btn" id="cp-play">Play the tune</button><button type="button" class="chip" id="cp-midi-file">Download MIDI</button><button type="button" class="chip" id="cp-share">Copy a link to this tune</button><button type="button" class="chip" id="cp-clear">Start over</button><span class="kb-mute" id="cp-count"></span></div>
+</section>
+<section class="band kb-info text">
+<h2>It plays like me</h2>
+<p>The network was trained on the MIDI of about 300 of my own tabs and song sketches: melodies, picked guitar parts, piano parts and bass lines written over many years for Cometfall, Napalm Cunt and loose ideas. It has never heard anyone else's music. So when it continues your melody, it tries to do what I tend to do: the same kinds of melodic turns, rhythms and repeated motifs. If you know my songs, you may hear them in it.</p>
 </section>
 <section class="band kb-info text">
 <h2>How to make a tune with it</h2>
