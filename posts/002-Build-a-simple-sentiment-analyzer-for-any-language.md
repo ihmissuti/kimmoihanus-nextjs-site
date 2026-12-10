@@ -48,4 +48,4 @@ You should see the result of the analysis in the terminal window.
 
 That's it! This method is not perfect or the most sophisticated, but it's a hack that gets the job done quickly and you can tweak it for your purposes.
 
-Here's a [demo](http://sentiment-analyzer-fi.herokuapp.com/) application that I built using the same approach to conduct Finnish sentiment analysis. Check the source code from [Github](https://github.com/ihmissuti/fi-sentiment-analysis).
+I built a demo application with the same approach for Finnish sentiment analysis (it is no longer online). Check the source code from [Github](https://github.com/ihmissuti/fi-sentiment-analysis).

@@ -36,6 +36,10 @@ POSTS_DIR = ROOT / "posts"
 # Main projects shown visually. Others are listed in text on /music/.
 FOCUS = ["cometfall", "rotwurm", "napalm-cunt"]
 OTHER = ["kimmo-ihanus", "amzart", "erizou", "halogeist"]
+# These aliases have no artist.yaml in music-projects, so releases.json carries no Spotify link for them.
+# Halogeist has no releases: it is not listed until it has one.
+OTHER_SPOTIFY = {"amzart": "https://open.spotify.com/artist/2IA9euRzwuly5CuCNEypCJ",
+                 "erizou": "https://open.spotify.com/artist/7GY9sAyIvttsZav3Xtn6v1"}
 
 BLURB = {
     "cometfall": "Cosmic alternative rock from Helsinki. Psychedelic, spacious, and heavier than it first sounds.",
@@ -276,7 +280,8 @@ def build_music():
   <div class="covers small">{''.join(cover_tile(c, a) for c in covers)}</div>
 </section>"""
         build_artist(a)
-    others = "".join(f'<li><a href="{REL[a]["spotify"]}">{e(REL[a]["name"])}</a> <i>{e(" · ".join(REL[a]["genres"][:2]))}</i></li>' for a in OTHER[1:])
+    others = "".join(f'<li><a href="{sp}">{e(REL[a]["name"])}</a>{(" <i>" + e(" · ".join(REL[a]["genres"][:2])) + "</i>") if REL[a].get("genres") else ""}</li>'
+                     for a in OTHER[1:] for sp in [REL[a].get("spotify") or OTHER_SPOTIFY.get(a)] if sp)
     body = f"""<section class="page-head"><p class="kicker">Music</p><h1>Projects &amp; releases</h1>
 <p class="lede">I write songs on guitar, bass or MIDI and release them under a few names.</p></section>
 {blocks}

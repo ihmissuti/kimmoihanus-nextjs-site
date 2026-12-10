@@ -3,7 +3,7 @@ title: 'Simple Analytics - Private Alternative to Web Analytics'
 date: 2020-12-16
 ---
 
-[In my previous post](https://kimmoihanus.com/blog/building-traction-with-mini-projects/), I wrote how we at [Grew](https://grew.dev/) create traction by building small tools. I continue with the same topic by presenting tools that we use in many of our side-projects.
+[In my previous post](/posts/001-3building-traction-with-mini-projects), I wrote how we at [Grew](https://grew.dev/) create traction by building small tools. I continue with the same topic by presenting tools that we use in many of our side-projects.
 
 ## Our requirements for web analytics
 
