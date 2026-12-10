@@ -770,7 +770,9 @@ TOOLS = [("/tools/key-bpm-finder/", "Key & BPM Finder", "find the key and tempo 
          ("/tools/camelot-wheel/", "Camelot wheel", "keys that mix together",
           "Click a key to see which keys mix with it. All 24 keys with Camelot and Open Key codes."),
          ("/tools/key-explorer/", "Chords in every key", "scales, chords and a capo chart",
-          "The scale and chords of every major and minor key, the relative key, a capo chart and transposing.")]
+          "The scale and chords of every major and minor key, the relative key, a capo chart and transposing."),
+         ("/tools/co-player/", "Piano co-player", "you play a note, it plays the next one",
+          "A piano that answers you. Play a note and a small network trained on my song sketches plays the next one.")]
 
 
 def tool_cards(items=None) -> str:
@@ -913,6 +915,56 @@ EXPLORER_FAQ = [
 ]
 
 
+COPLAYER_FAQ = [
+    ("How does the piano co-player work?",
+     "You play a note and it plays the next one. A small neural network looks at the last notes, their rhythm, where you are in the bar and what was played a bar or two ago, and picks a likely next note and length. Then it waits for you again."),
+    ("What was the network trained on?",
+     "On my own song sketches: about 300 PowerTab files of melodies, picked guitar parts, piano parts and bass lines, written over many years for Cometfall, Napalm Cunt and loose ideas. It has not heard anyone else's music, so it answers in my habits."),
+    ("Is it a real AI?",
+     "It is a plain feed-forward neural network (930 inputs, 128 hidden units, 60 outputs) trained with brain.js. On songs it never saw, it guesses the next note right 78% of the time and has it in its top three 86% of the time. It runs in your browser; nothing is sent anywhere."),
+    ("Can I play it with my computer keyboard or a MIDI keyboard?",
+     "Yes. The bottom row Z to M plays the lower octave with S, D, G, H, J as the black keys, and Q to U the middle octave with 2, 3, 5, 6, 7. A MIDI keyboard works in Chrome and Edge: press Connect MIDI."),
+    ("Can I save the tune?",
+     "Download it as a MIDI file for your DAW or notation program, or copy a link that plays the tune back to anyone who opens it. Your notes and the co-player's notes are on separate MIDI channels."),
+    ("What do the settings do?",
+     "Answer: one note after each of yours, a whole bar, or two bars. Mood: safe stays close to what the network thinks most likely, adventurous takes more chances. Style leans towards the melodies of one band or the sketches. Key tells it which note is home; by default it is your first note."),
+]
+
+
+def build_co_player():
+    faq_html, faq_ld = tool_faq(COPLAYER_FAQ)
+    tonic_opts = '<option value="auto" selected>first note</option>' + "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]))
+    body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
+<link rel="stylesheet" href="/static/tools/co-player/coplayer.css">
+{tool_head("/tools/co-player/", "Piano co-player", "Play a note and the co-player plays the next one. Take turns and a short tune appears. It is a small neural network trained on my own song sketches, running in your browser.")}
+<section class="cp">
+  <div class="cp-bar">
+    <label>Answer <select id="cp-mode"><option value="note" selected>one note</option><option value="bar">a bar</option><option value="two">two bars</option></select></label>
+    <label>Mood <input type="range" id="cp-temp" min="0.3" max="1.3" step="0.1" value="0.8"> <output id="cp-temp-out">balanced</output></label>
+    <label>Style <select id="cp-band"><option value="sketch" selected>sketches</option><option value="cometfall">Cometfall</option><option value="napalm-cunt">Napalm Cunt</option><option value="other">other</option></select></label>
+    <label>Key <select id="cp-tonic">{tonic_opts}</select></label>
+    <label>BPM <input type="number" id="cp-bpm" min="40" max="240" value="100"></label>
+    <button type="button" class="chip" id="cp-click">Click</button>
+    <button type="button" class="chip" id="cp-midi">Connect MIDI</button>
+  </div>
+  <div class="cp-keys" id="cp-keys" aria-label="Piano keyboard"></div>
+  <p class="cp-status"><span id="cp-status" aria-live="polite"></span><span class="cp-legend"><i class="you"></i>you <i class="co"></i>co-player</span></p>
+  <div class="cp-rollbox"><canvas id="cp-roll"></canvas><p id="cp-roll-empty">Your tune appears here.</p></div>
+  <div class="cp-bar"><button type="button" class="btn" id="cp-play">Play the tune</button><button type="button" class="chip" id="cp-midi-file">Download MIDI</button><button type="button" class="chip" id="cp-share">Copy a link to this tune</button><button type="button" class="chip" id="cp-clear">Start over</button><span class="kb-mute" id="cp-count"></span></div>
+</section>
+<section class="band kb-info text">
+<h2>How to make a tune with it</h2>
+<ol class="kb-plain"><li>Play a note: click a key, or use the computer keyboard (Z to M and Q to U).</li><li>Listen to the answer, then play your next note. Keep a steady pulse and the co-player picks up your rhythm.</li><li>Set Answer to a bar or two bars to let it continue your phrase for longer.</li><li>Press Play to hear the whole tune, then download it as MIDI or copy a link.</li></ol>
+<p>Want the key of the tune you made? <a href="/tools/key-explorer/">Chords in every key</a> shows the chords that go with it.</p>
+</section>
+{faq_html}
+{tool_links("/tools/co-player/")}
+<script type="module" src="/static/tools/co-player/coplayer.js"></script>"""
+    ld = [crumbs_ld("/tools/co-player/"), tool_app("Piano co-player", "/tools/co-player/", "Free online piano with an AI co-player: you play a note, a neural network trained on one songwriter's sketches plays the next one."), faq_ld]
+    page("/tools/co-player/", "AI piano co-player: play a note, it plays the next one (free)",
+         "A free online piano that plays with you. Play a note and a small neural network answers with the next one. Make a short tune, save it as MIDI or share a link.", body, ld)
+
+
 def build_key_explorer():
     shapes = {"major": [("C", 0), ("D", 2), ("E", 4), ("G", 7), ("A", 9)], "minor": [("Am", 9), ("Em", 4), ("Dm", 2)]}
     tables = []
@@ -960,6 +1012,7 @@ LLMS_TXT = f"""# Kimmo Ihanus
 - [Tap BPM & metronome]({SITE}/tools/tap-bpm/): tap along to count a song's tempo; online metronome.
 - [Camelot wheel]({SITE}/tools/camelot-wheel/): interactive chart for harmonic mixing with Camelot and Open Key codes for all 24 keys.
 - [Chords in every key]({SITE}/tools/key-explorer/): scale, chords, relative key, guitar capo chart and transposing for every major and minor key.
+- [Piano co-player]({SITE}/tools/co-player/): online piano where a small neural network trained on Kimmo Ihanus' song sketches plays the next note after yours; save as MIDI or a share link.
 
 ## Music
 - [Music]({SITE}/music/): Cometfall, rotwurm, Napalm Cunt and instrumentals.
@@ -1002,6 +1055,7 @@ def main():
     build_tap_bpm()
     build_camelot()
     build_key_explorer()
+    build_co_player()
     (DIST / "llms.txt").write_text(LLMS_TXT)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(
