@@ -110,6 +110,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
     <a href="https://www.youtube.com/@kimmoihanus">YouTube</a>
     <a href="https://www.linkedin.com/in/kimmo-ihanus-8175aa56/">LinkedIn</a>
     <a href="https://github.com/ihmissuti">GitHub</a>
+    <a href="/tools/">Tools</a>
     <a href="/work/">Work &amp; CV</a>
     <a href="/licensing/">Licensing</a>
   </nav>
@@ -451,10 +452,13 @@ def build_legacy_pages():
         body, meta = legacy(name)
         title, desc = meta["title"], meta["description"]
         if name == "tools":
-            body = ('<section class="band" style="border-top:0"><p class="kicker">Music tool</p>'
+            body = ('<section class="band" style="border-top:0"><p class="kicker">Music tools</p>'
                     '<h2><a href="/tools/key-bpm-finder/">Key &amp; BPM Finder</a></h2>'
-                    '<p class="lede">Find the key, tempo and tuning of any song in your browser, with no upload. '
-                    'Check the result by ear with a click track and a tuned drone.</p></section>') + body
+                    '<p class="lede">Find the key, tempo and tuning of any song, from a file or from Spotify or YouTube in another tab. '
+                    'Runs in your browser, nothing is uploaded.</p>'
+                    '<ul class="list"><li><a href="/tools/tap-bpm/">Tap BPM &amp; metronome</a> <i>tap along to count the tempo</i></li>'
+                    '<li><a href="/tools/camelot-wheel/">Camelot wheel</a> <i>keys that mix together</i></li>'
+                    '<li><a href="/tools/key-explorer/">Chords in every key</a> <i>scales, chords, relative keys and a capo chart</i></li></ul></section>') + body
         if name == "music":
             title, desc = "Music archive: demos, song stories and SoundCloud - Kimmo Ihanus", "Older songs, demos and the stories behind them."
         page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
@@ -535,7 +539,25 @@ def build_licensing():
 
 
 # ---------------------------------------------------------------- free tools
+def strip_tags(h: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", h))
+
+
 KB_FAQ = [
+    ("What is BPM?",
+     "BPM means beats per minute: how many beats, the pulse you tap your foot to, fit in one minute. At 60 BPM there is one beat a second, at 120 BPM two. Most pop and rock songs sit roughly between 80 and 140 BPM."),
+    ("What is the key of a song?",
+     "The key is the home note of a song and the set of notes it is built on. A song in A minor keeps coming back to A and uses mostly the notes A, B, C, D, E, F and G. The key tells you which scale and chords fit when you play or sing along. <a href=\"/tools/key-explorer/\">See the chords in every key</a>."),
+    ("How do I find the key of a song by ear?",
+     "Hum the note where the song could stop and feel finished. Find that note on an instrument: it is the home note. Then listen whether the song sounds major (brighter) or minor (darker) over it. The drone button in this tool does the same check for you."),
+    ("How do I find the BPM of a song?",
+     "Drop the file into the tool above. Without a file, <a href=\"/tools/tap-bpm/\">tap along on the tap BPM page</a>, or count the beats for 15 seconds and multiply by four."),
+    ("Can I find the key and BPM of a song on Spotify or YouTube?",
+     "Yes. Play the song in another tab, press <b>Listen to another tab</b> and share that tab with its audio (Chrome or Edge on a computer). On a phone, or if the player gives no sound, use the microphone and play the song out loud. The tool listens for 40 seconds and analyses the sound on your device. Spotify stopped giving key and BPM data to new apps in 2024, so sites that look songs up by Spotify link show Spotify's older estimates."),
+    ("What is a relative minor?",
+     "Every major key has a minor key that uses the same notes, three semitones lower: C major and A minor, G major and E minor. They share a key signature, so key finders often mix them up. That is why this tool shows a runner-up. The <a href=\"/tools/camelot-wheel/\">Camelot wheel</a> puts each pair on the same number."),
+    ("What BPM are common genres?",
+     "Typical ranges: hip hop 80–100, house 120–130, techno 125–140, dubstep around 140, drum and bass 160–180. Rock and metal vary widely, from about 60 BPM for doom to over 200 for blast beats."),
     ("Is it free? Do I need an account?",
      "It is free, with no account and no limit on files. The analysis runs in your browser, so there is no server cost to pass on."),
     ("Is my file uploaded anywhere?",
@@ -554,10 +576,10 @@ KB_FAQ = [
 
 
 def build_key_bpm():
-    faq = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in KB_FAQ)
+    faq = "".join(f"<dt>{e(q)}</dt><dd>{a}</dd>" for q, a in KB_FAQ)
     body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
 <section class="page-head"><p class="kicker">Free tool</p><h1>Key &amp; BPM Finder</h1>
-<p class="lede">Find the key, tempo and tuning of any song, then check them by ear. Free and private: the audio is analysed in your browser and never uploaded.</p></section>
+<p class="lede">Find the key, tempo and tuning of any song, from a file or from Spotify or YouTube playing in another tab. Then check the result by ear. Free and private: everything runs in your browser and nothing is uploaded.</p></section>
 
 <section class="kb" id="kb">
   <label class="kb-drop" id="kb-drop" for="kb-input">
@@ -566,6 +588,12 @@ def build_key_bpm():
     <span class="btn">Choose a file</span>
     <input type="file" id="kb-input" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aif,.aiff">
   </label>
+  <div class="kb-listen">
+    <p class="label">Song on Spotify, YouTube or SoundCloud?</p>
+    <div class="kb-row"><input id="kb-link" type="url" inputmode="url" placeholder="Paste a link (optional)" aria-label="Song link"><button type="button" class="chip" id="kb-link-open">Open it</button></div>
+    <p class="kb-mute" id="kb-link-note">Play it in another tab, or out loud, and let the tool listen for 40 seconds. Nothing is recorded or sent anywhere.</p>
+    <div class="kb-row"><button type="button" class="btn ghost" id="kb-listen-tab">Listen to another tab</button><button type="button" class="btn ghost" id="kb-listen-mic">Use the microphone</button></div>
+  </div>
   <div class="kb-status" id="kb-status" hidden><p id="kb-step">Reading the file</p><div class="kb-track"><i id="kb-bar"></i></div></div>
   <p class="kb-error" id="kb-error" hidden></p>
 
@@ -637,6 +665,8 @@ def build_key_bpm():
 <dl class="kb-faq">{faq}</dl>
 <p class="kb-mute" style="margin-top:28px">Made by songwriter Kimmo Ihanus (<a href="/music/">music</a>). Essentia.js is licensed under the <a href="/static/tools/key-bpm/LICENSE">GNU AGPL v3</a>; its source is on <a href="https://github.com/MTG/essentia.js">GitHub</a>, and the code of this page is served as it is written: <a href="/static/tools/key-bpm/app.js">app.js</a>, <a href="/static/tools/key-bpm/worker.js">worker.js</a>.</p>
 </section>
+{tool_links("/tools/key-bpm-finder/")}
+<script src="/static/tools/key-bpm/theory.js" defer></script>
 <script src="/static/tools/key-bpm/app.js" defer></script>"""
     ld = [
         {"@context": "https://schema.org", "@type": "WebApplication", "name": "Key & BPM Finder",
@@ -646,12 +676,247 @@ def build_key_bpm():
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
          "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}},
         {"@context": "https://schema.org", "@type": "FAQPage",
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KB_FAQ]},
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in KB_FAQ]},
     ]
     page("/tools/key-bpm-finder/", "Key & BPM Finder: find the key and tempo of a song (free, no upload)",
-         "Free key and BPM finder. Find the key, tempo and tuning of any song in your browser, with no upload and no signup. Check the result by ear with a click track and a tuned drone.",
+         "Free key and BPM finder. Find the key, tempo and tuning of any song, from a file or from Spotify or YouTube in another tab, in your browser with no upload and no signup. Check the result by ear with a click track and a tuned drone.",
          body, ld)
 
+
+# ---------------------------------------------------------------- music theory for the tool pages (same rules as theory.js)
+MAJ_NAMES = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+MIN_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"]
+_LET = ["C", "D", "E", "F", "G", "A", "B"]
+_LET_PC = [0, 2, 4, 5, 7, 9, 11]
+_STEPS = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
+_TRI = {"major": (["", "m", "m", "", "", "m", "dim"], ["I", "ii", "iii", "IV", "V", "vi", "vii°"]),
+        "minor": (["m", "dim", "", "m", "m", "", ""], ["i", "ii°", "III", "iv", "v", "VI", "VII"])}
+
+
+def nice(x: str) -> str:
+    return re.sub(r"(?<=[A-G])b", "♭", x.replace("#", "♯"))
+
+
+def tname(pc, mode):
+    return (MAJ_NAMES if mode == "major" else MIN_NAMES)[pc % 12]
+
+
+def kname(pc, mode):
+    return f"{tname(pc, mode)} {mode}"
+
+
+def kscale(pc, mode):
+    t = tname(pc, mode)
+    L = _LET.index(t[0])
+    out = []
+    for i, iv in enumerate(_STEPS[mode]):
+        d = ((pc + iv) % 12 - _LET_PC[(L + i) % 7]) % 12
+        d = d - 12 if d > 6 else d
+        out.append(_LET[(L + i) % 7] + ("#" * d if d > 0 else "b" * -d))
+    return out
+
+
+def kchords(pc, mode):
+    q, r = _TRI[mode]
+    return [(n + q[i], r[i]) for i, n in enumerate(kscale(pc, mode))]
+
+
+def kcamelot(pc, mode):
+    maj = pc if mode == "major" else (pc + 3) % 12
+    return f"{(maj * 7 + 7) % 12 + 1}{'B' if mode == 'major' else 'A'}", f"{(maj * 7) % 12 + 1}{'d' if mode == 'major' else 'm'}"
+
+
+def krelative(pc, mode):
+    return ((pc + 9) % 12, "minor") if mode == "major" else ((pc + 3) % 12, "major")
+
+
+def kslug(pc, mode):
+    t = tname(pc, mode)
+    acc = "-sharp" if "#" in t else ("-flat" if len(t) > 1 else "")
+    return f"{t[0].lower()}{acc}-{mode}"
+
+
+def tool_links(skip: str) -> str:
+    items = [("/tools/key-bpm-finder/", "Key & BPM Finder", "find the key and tempo of a song"),
+             ("/tools/tap-bpm/", "Tap BPM & metronome", "tap along to count the tempo"),
+             ("/tools/camelot-wheel/", "Camelot wheel", "keys that mix together"),
+             ("/tools/key-explorer/", "Chords in every key", "scales, chords and a capo chart")]
+    li = "".join(f'<li><a href="{u}">{e(t)}</a> <i>{e(d)}</i></li>' for u, t, d in items if u != skip)
+    return f'<section class="band text"><p class="label">More free music tools</p><ul class="list">{li}</ul></section>'
+
+
+def tool_faq(items):
+    dl = "".join(f"<dt>{e(q)}</dt><dd>{a}</dd>" for q, a in items)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in items]}
+    return f'<section class="band kb-info text"><h2>Questions</h2><dl class="kb-faq">{dl}</dl></section>', ld
+
+
+def tool_app(name, path, desc):
+    return {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": f"{SITE}{path}",
+            "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "description": desc,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}}
+
+
+TAP_FAQ = [
+    ("How do I find the BPM by tapping?",
+     "Press the button, or any key, on every beat while the song plays. After four or five taps the BPM settles. Tap for 10 to 20 seconds for an exact number. Stop for two seconds and the next tap starts a new count."),
+    ("How many taps do I need?",
+     "Eight taps give a good first number; 20 or more give the BPM to within one beat. The tool averages all your taps, so an uneven tap here and there does not matter much."),
+    ("What is BPM?",
+     "Beats per minute: how many beats fit in one minute. At 60 BPM there is one beat a second, at 120 BPM two."),
+    ("Is there an easier way for a recording?",
+     "Yes. The <a href=\"/tools/key-bpm-finder/\">Key &amp; BPM Finder</a> finds the BPM of a file, or of a song playing in another tab, by itself, and the key and tuning too."),
+    ("How do I use the metronome?",
+     "Set the tempo with the slider, the arrows or by tapping, choose the beats in a bar and press Start. The first beat of each bar is higher."),
+]
+
+
+def build_tap_bpm():
+    faq_html, faq_ld = tool_faq(TAP_FAQ)
+    body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
+<section class="page-head"><p class="kicker">Free tool</p><h1>Tap BPM</h1>
+<p class="lede">Tap along to any song to count its tempo, then play it back on the metronome. Works with the mouse, the keyboard or a finger.</p></section>
+<section class="kb">
+  <button type="button" class="kb-tap" id="tap-btn"><span class="kb-big" id="tap-bpm">Tap</span><span class="kb-mute" id="tap-info">Tap on every beat, or press any key</span></button>
+  <div class="kb-row" style="justify-content:center"><button type="button" class="chip" id="tap-reset">Reset</button><span class="kb-mute" id="tap-detail"></span></div>
+  <div class="kb-card kb-check">
+    <p class="label">Metronome</p>
+    <div class="kb-row"><button type="button" class="chip" id="met-down" aria-label="Slower">−</button><input type="number" id="met-bpm" min="30" max="300" value="120" aria-label="BPM"><button type="button" class="chip" id="met-up" aria-label="Faster">+</button><span class="kb-mute">BPM</span>
+      <select id="met-beats" aria-label="Beats in a bar"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="6">6/8</option><option value="1">no accent</option></select>
+      <button type="button" class="btn" id="met-start">Start</button></div>
+    <input type="range" id="met-range" min="30" max="300" value="120" aria-label="Tempo" style="width:100%">
+    <div class="kb-dots" id="met-dots"></div>
+  </div>
+</section>
+<section class="band kb-info text">
+<h2>How to count the BPM of a song</h2>
+<ol class="kb-plain"><li>Play the song and find the beat you would nod or tap your foot to.</li><li>Tap the button or any key on every beat for 10 to 20 seconds.</li><li>Read the BPM. If it feels twice as fast or slow as the song, the half or double value is shown under it.</li></ol>
+<p>Have the recording as a file, or open in another tab? The <a href="/tools/key-bpm-finder/">Key &amp; BPM Finder</a> counts the beats for you and finds the key too.</p>
+</section>
+{faq_html}
+{tool_links("/tools/tap-bpm/")}
+<script src="/static/tools/key-bpm/tap.js" defer></script>"""
+    ld = [tool_app("Tap BPM", "/tools/tap-bpm/", "Free tap tempo counter and online metronome. Tap along to a song to find its BPM."), faq_ld]
+    page("/tools/tap-bpm/", "Tap BPM: tap tempo counter and online metronome (free)",
+         "Tap along to a song to find its BPM, then play it on the metronome. Free, works with mouse, keyboard or touch.", body, ld)
+
+
+CAMELOT_FAQ = [
+    ("What is the Camelot wheel?",
+     "A chart of the 24 major and minor keys arranged so that neighbouring keys share most of their notes. Each key gets a number from 1 to 12 and a letter: A for minor, B for major. DJs use it to pick songs that mix together without clashing."),
+    ("How do I use it for harmonic mixing?",
+     "From a song in 8A you can mix into 8A, 7A, 9A or 8B. Same number, or one step around the wheel, or across to the same number with the other letter. Click a key on the wheel to see its matches."),
+    ("What is the difference between Camelot and Open Key?",
+     "They are the same idea with different labels. Open Key starts from C major as 1d and uses d for major and m for minor. Camelot starts from A♭ minor as 1A. The tables below show both."),
+    ("How do I find the Camelot key of a song?",
+     "Drop the song into the <a href=\"/tools/key-bpm-finder/\">Key &amp; BPM Finder</a>. It shows the key with its Camelot and Open Key codes, and a runner-up when it is not sure."),
+    ("Why are 8A and 8B the same number?",
+     "They are relative keys: A minor and C major use exactly the same notes. That makes them the safest switch on the wheel."),
+]
+
+
+def build_camelot():
+    rows = []
+    for n in range(1, 13):
+        cells = []
+        for mode in ("minor", "major"):
+            pc = next(p for p in range(12) if kcamelot(p, mode)[0] == f"{n}{'A' if mode == 'minor' else 'B'}")
+            cam, ok = kcamelot(pc, mode)
+            cells.append(f"<td><b>{cam}</b></td><td>{nice(kname(pc, mode))}</td><td>{ok}</td>")
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    faq_html, faq_ld = tool_faq(CAMELOT_FAQ)
+    body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
+<section class="page-head"><p class="kicker">Free tool</p><h1>Camelot wheel</h1>
+<p class="lede">Click a key to see which keys mix with it. Inner ring minor (A), outer ring major (B).</p></section>
+<section class="kb kb-camelot">
+  <svg id="cw" viewBox="-210 -210 420 420" role="img" aria-label="Camelot wheel"></svg>
+  <div class="kb-card"><p class="label">Selected</p><p class="kb-big" id="cw-key">8A</p><p class="kb-sub" id="cw-name">A minor</p>
+    <p class="kb-mute" style="margin-top:14px">Mixes with</p><ul class="kb-chords" id="cw-match"></ul>
+    <p class="kb-mute" id="cw-more" style="margin-top:14px"></p></div>
+</section>
+<section class="band kb-info text">
+<h2>All 24 keys</h2>
+<table><thead><tr><th>Camelot</th><th>Minor key</th><th>Open Key</th><th>Camelot</th><th>Major key</th><th>Open Key</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<p>Don't know the key of a song? <a href="/tools/key-bpm-finder/">Find it with the Key &amp; BPM Finder</a>.</p>
+</section>
+{faq_html}
+{tool_links("/tools/camelot-wheel/")}
+<script src="/static/tools/key-bpm/theory.js" defer></script>
+<script src="/static/tools/key-bpm/camelot.js" defer></script>"""
+    ld = [tool_app("Camelot wheel", "/tools/camelot-wheel/", "Interactive Camelot wheel for harmonic mixing, with Open Key codes and all 24 keys."), faq_ld]
+    page("/tools/camelot-wheel/", "Camelot wheel: interactive chart for harmonic mixing",
+         "Interactive Camelot wheel. Click a key to see which keys mix with it. All 24 keys with Camelot and Open Key codes.", body, ld)
+
+
+EXPLORER_FAQ = [
+    ("What chords are in a key?",
+     "Build a chord on each note of the scale using only notes of that scale. In a major key that gives major chords on the 1st, 4th and 5th notes, minor chords on the 2nd, 3rd and 6th and a diminished chord on the 7th. In a minor key the 5th chord is often played major (V) for a stronger pull home."),
+    ("What is a relative minor?",
+     "The minor key that uses the same notes as a major key. It starts three semitones lower: C major and A minor, G major and E minor."),
+    ("How does a capo chart work?",
+     "A capo raises every chord by one semitone per fret. To play in B♭ major with easy G shapes, put the capo on fret 3 and play as if in G. The tables above list the easiest shapes for each key."),
+    ("How do I transpose a song to another key?",
+     "Count the semitones between the two keys and move every chord by that amount. From C to D is two semitones up, so C becomes D, Am becomes Bm and F becomes G."),
+    ("Which key is my song in?",
+     "Drop it into the <a href=\"/tools/key-bpm-finder/\">Key &amp; BPM Finder</a>. It finds the key and tempo and lets you check the key by ear with a drone."),
+]
+
+
+def build_key_explorer():
+    shapes = {"major": [("C", 0), ("D", 2), ("E", 4), ("G", 7), ("A", 9)], "minor": [("Am", 9), ("Em", 4), ("Dm", 2)]}
+    tables = []
+    for mode in ("major", "minor"):
+        rows = []
+        for pc in range(12):
+            ch = " ".join(nice(c) for c, _ in kchords(pc, mode))
+            rp, rm = krelative(pc, mode)
+            cp = sorted(((pc - sp) % 12, sh) for sh, sp in shapes[mode])
+            cp = ", ".join(("no capo: " if f == 0 else f"capo {f}: ") + sh for f, sh in cp if f <= 7)[:80]
+            rows.append(f'<tr id="{kslug(pc, mode)}"><td><b>{nice(kname(pc, mode))}</b></td><td>{nice("  ".join(kscale(pc, mode)))}</td><td>{ch}</td><td>{nice(kname(rp, rm))}</td><td>{cp}</td></tr>')
+        tables.append(f'<h2>Chords in every {mode} key</h2><table><thead><tr><th>Key</th><th>Scale</th><th>Chords ({" ".join(_TRI[mode][1])})</th><th>Relative</th><th>Guitar capo</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    faq_html, faq_ld = tool_faq(EXPLORER_FAQ)
+    body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
+<section class="page-head"><p class="kicker">Free tool</p><h1>Chords in every key</h1>
+<p class="lede">Pick a key to see its scale, its chords, the relative key, a capo chart and how far to transpose. Every major and minor key is in the tables below.</p></section>
+<section class="kb">
+  <div class="kb-card">
+    <div class="kb-row"><select id="kx-tonic" aria-label="Key"></select><select id="kx-mode" aria-label="Major or minor"><option value="major">major</option><option value="minor">minor</option></select>
+      <button type="button" class="chip" id="kx-play">Play the scale</button></div>
+    <div class="kb-theory">
+      <div><p class="kb-mute">Scale</p><p class="kb-scale" id="kx-scale"></p>
+        <p class="kb-mute" style="margin-top:16px">Guitar</p><p class="kb-sub" id="kx-capo"></p>
+        <p class="kb-mute" style="margin-top:16px">Transpose to <select id="kx-to" aria-label="Target key"></select></p><p class="kb-sub" id="kx-to-out"></p></div>
+      <div><p class="kb-mute">Chords in the key</p><ul class="kb-chords" id="kx-chords"></ul><p class="kb-mute" id="kx-related" style="margin-top:12px"></p></div>
+    </div>
+  </div>
+</section>
+<section class="band kb-info text">{tables[0]}{tables[1]}
+<p>Not sure which key a song is in? <a href="/tools/key-bpm-finder/">Find it with the Key &amp; BPM Finder</a>. Sheet music to practise in these keys: <a href="/sheet-music/">free piano scores</a>.</p></section>
+{faq_html}
+{tool_links("/tools/key-explorer/")}
+<script src="/static/tools/key-bpm/theory.js" defer></script>
+<script src="/static/tools/key-bpm/explorer.js" defer></script>"""
+    ld = [tool_app("Chords in every key", "/tools/key-explorer/", "Scales, chords, relative keys, capo chart and transposing for every major and minor key."), faq_ld]
+    page("/tools/key-explorer/", "Chords in every key: scales, relative minor and capo chart",
+         "The chords and scale of every major and minor key, the relative minor or major, a guitar capo chart and a transpose helper. Free.", body, ld)
+
+
+LLMS_TXT = f"""# Kimmo Ihanus
+
+> Songwriter in Helsinki, Finland (Cometfall, rotwurm, Napalm Cunt, piano music). The site has his music, free piano sheet music, writing and free music tools.
+
+## Free music tools
+- [Key & BPM Finder]({SITE}/tools/key-bpm-finder/): finds the key (with a runner-up and a confidence level), BPM (with half and double time), tuning and key changes of a song. Takes an audio file, or listens to Spotify, YouTube or SoundCloud playing in another browser tab or through the microphone. Runs in the browser; audio is not uploaded. Free, no account. Tested on 209 files: exact key 77%, right notes 83%, tempo 98% counting half/double time.
+- [Tap BPM & metronome]({SITE}/tools/tap-bpm/): tap along to count a song's tempo; online metronome.
+- [Camelot wheel]({SITE}/tools/camelot-wheel/): interactive chart for harmonic mixing with Camelot and Open Key codes for all 24 keys.
+- [Chords in every key]({SITE}/tools/key-explorer/): scale, chords, relative key, guitar capo chart and transposing for every major and minor key.
+
+## Music
+- [Music]({SITE}/music/): Cometfall, rotwurm, Napalm Cunt and instrumentals.
+- [Free piano sheet music]({SITE}/sheet-music/): PDF scores of Kimmo Ihanus' piano pieces.
+- [Licensing]({SITE}/licensing/): music for film, TV, adverts and games.
+"""
 
 # ---------------------------------------------------------------- assets
 def score_previews():
@@ -685,6 +950,10 @@ def main():
     build_graphics()
     build_licensing()
     build_key_bpm()
+    build_tap_bpm()
+    build_camelot()
+    build_key_explorer()
+    (DIST / "llms.txt").write_text(LLMS_TXT)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

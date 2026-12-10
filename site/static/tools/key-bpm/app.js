@@ -6,114 +6,24 @@
   const MAX_SECONDS = 15 * 60;
   const $ = (id) => document.getElementById(id);
 
-  // ---------------------------------------------------------------- music theory
-  const PC = {
-    C: 0,
-    'C#': 1,
-    Db: 1,
-    D: 2,
-    'D#': 3,
-    Eb: 3,
-    E: 4,
-    F: 5,
-    'F#': 6,
-    Gb: 6,
-    G: 7,
-    'G#': 8,
-    Ab: 8,
-    A: 9,
-    'A#': 10,
-    Bb: 10,
-    B: 11,
-  };
-  const MAJOR_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-  const MINOR_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
-  const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-  const LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
-  const STEPS = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] };
-  const TRIADS = {
-    major: { q: ['', 'm', 'm', '', '', 'm', 'dim'], r: ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'] },
-    minor: { q: ['m', 'dim', '', 'm', 'm', '', ''], r: ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'] },
-  };
-  const pretty = (s) =>
-    s
-      .replace(/##/g, '𝄪')
-      .replace(/bb/g, '𝄫')
-      .replace(/#/g, '♯')
-      .replace(/(?<=[A-G])b/g, '♭');
-
-  function mk(pc, mode) {
-    return { pc: ((pc % 12) + 12) % 12, mode };
-  }
-  function fromEssentia(k) {
-    return mk(PC[k.key], k.scale === 'minor' ? 'minor' : 'major');
-  }
-  function tonicName(k) {
-    return (k.mode === 'major' ? MAJOR_NAMES : MINOR_NAMES)[k.pc];
-  }
-  function keyName(k) {
-    return `${tonicName(k)} ${k.mode}`;
-  }
-  function relative(k) {
-    return k.mode === 'major' ? mk(k.pc + 9, 'minor') : mk(k.pc + 3, 'major');
-  }
-  function parallel(k) {
-    return mk(k.pc, k.mode === 'major' ? 'minor' : 'major');
-  }
-  function sameKey(a, b) {
-    return a.pc === b.pc && a.mode === b.mode;
-  }
-  function relMajorPc(k) {
-    return k.mode === 'major' ? k.pc : (k.pc + 3) % 12;
-  }
-  function camelot(k) {
-    return ((relMajorPc(k) * 7 + 7) % 12) + 1 + (k.mode === 'major' ? 'B' : 'A');
-  }
-  function openKey(k) {
-    return ((relMajorPc(k) * 7) % 12) + 1 + (k.mode === 'major' ? 'd' : 'm');
-  }
-
-  function scale(k) {
-    const t = tonicName(k);
-    const L = LETTERS.indexOf(t[0]);
-    return STEPS[k.mode].map((iv, i) => {
-      const letter = LETTERS[(L + i) % 7];
-      const target = (k.pc + iv) % 12;
-      let d = (target - LETTER_PC[(L + i) % 7] + 12) % 12;
-      if (d > 6) d -= 12;
-      return letter + (d > 0 ? '#'.repeat(d) : 'b'.repeat(-d));
-    });
-  }
-
-  function chords(k) {
-    const notes = scale(k);
-    const t = TRIADS[k.mode];
-    const list = notes.map((n, i) => ({ roman: t.r[i], name: n + t.q[i] }));
-    if (k.mode === 'minor') list.push({ roman: 'V', name: notes[4], note: 'raised 7th' });
-    return list;
-  }
-
-  function capo(k) {
-    const shapes =
-      k.mode === 'major'
-        ? [
-            ['C', 0],
-            ['D', 2],
-            ['E', 4],
-            ['G', 7],
-            ['A', 9],
-          ]
-        : [
-            ['Am', 9],
-            ['Em', 4],
-            ['Dm', 2],
-          ];
-    return shapes
-      .map(([s, p]) => ({ shape: s, fret: (k.pc - p + 12) % 12 }))
-      .filter((x) => x.fret <= 7)
-      .sort((a, b) => a.fret - b.fret)
-      .slice(0, 3);
-  }
+  const {
+    PC,
+    MAJOR_NAMES,
+    MINOR_NAMES,
+    mk,
+    fromEssentia,
+    tonicName,
+    keyName,
+    relative,
+    parallel,
+    sameKey,
+    camelot,
+    openKey,
+    scale,
+    chords,
+    capo,
+    pretty,
+  } = window.KBTheory;
 
   // ---------------------------------------------------------------- decoding
   async function decode(file) {
@@ -185,31 +95,31 @@
     $('kb-drop').classList.remove('busy');
   }
 
-  async function run(file) {
-    if (!file) return;
+  function startWorker() {
+    if (!worker) {
+      worker = new Worker('/static/tools/key-bpm/worker.js', { type: 'module' });
+      worker.onerror = () =>
+        fail('The analyser could not start in this browser. Try a recent Chrome, Edge, Firefox or Safari.');
+    }
+  }
+
+  function begin(name) {
     stopAll();
     $('kb-error').hidden = true;
     $('kb-result').hidden = true;
     $('kb-drop').classList.add('busy');
-    fileName = file.name;
-    setStatus('Reading the file', 3);
-    let decoded;
-    try {
-      decoded = await decode(file);
-    } catch (e) {
-      return fail('Your browser could not read this file. Try an MP3, WAV, FLAC or M4A file.');
-    }
+    fileName = name;
+  }
+
+  // Send samples (mono, 44.1 kHz) to the worker; audioUrl is what the "check by ear" player plays.
+  function analyse(samples, audioUrl, cut) {
     const audio = $('kb-audio');
     if (audio.dataset.url) URL.revokeObjectURL(audio.dataset.url);
-    audio.dataset.url = URL.createObjectURL(file);
-    audio.src = audio.dataset.url;
+    audio.dataset.url = audioUrl;
+    audio.src = audioUrl;
     setStatus('Loading the analyser', 6);
     try {
-      if (!worker) {
-        worker = new Worker('/static/tools/key-bpm/worker.js', { type: 'module' });
-        worker.onerror = () =>
-          fail('The analyser could not start in this browser. Try a recent Chrome, Edge, Firefox or Safari.');
-      }
+      startWorker();
     } catch (e) {
       return fail('The analyser could not start in this browser. Try a recent Chrome, Edge, Firefox or Safari.');
     }
@@ -221,11 +131,197 @@
         $('kb-status').hidden = true;
         $('kb-drop').classList.remove('busy');
         result = m.result;
-        result.cut = decoded.cut;
+        result.cut = cut;
         show();
       }
     };
-    worker.postMessage({ samples: decoded.samples }, [decoded.samples.buffer]);
+    worker.postMessage({ samples }, [samples.buffer]);
+  }
+
+  async function run(file) {
+    if (!file) return;
+    begin(file.name);
+    setStatus('Reading the file', 3);
+    let decoded;
+    try {
+      decoded = await decode(file);
+    } catch (e) {
+      return fail('Your browser could not read this file. Try an MP3, WAV, FLAC or M4A file.');
+    }
+    analyse(decoded.samples, URL.createObjectURL(file), decoded.cut ? 'first 15 minutes' : '');
+  }
+
+  // ---------------------------------------------------------------- listen mode (another tab or the microphone)
+  const LISTEN_SECONDS = 40;
+  let listening = null;
+
+  function wavUrl(samples) {
+    const n = samples.length,
+      buf = new ArrayBuffer(44 + n * 2),
+      v = new DataView(buf);
+    const w = (o, str) => {
+      for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i));
+    };
+    w(0, 'RIFF');
+    v.setUint32(4, 36 + n * 2, true);
+    w(8, 'WAVE');
+    w(12, 'fmt ');
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
+    v.setUint32(24, SR, true);
+    v.setUint32(28, SR * 2, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    w(36, 'data');
+    v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+
+  async function toMono44k(chunks, rate) {
+    const len = chunks.reduce((a, c) => a + c.length, 0);
+    const all = new Float32Array(len);
+    let o = 0;
+    for (const c of chunks) {
+      all.set(c, o);
+      o += c.length;
+    }
+    if (rate === SR) return all;
+    const off = new OfflineAudioContext(1, Math.ceil((len / rate) * SR), SR);
+    const b = off.createBuffer(1, len, rate);
+    b.copyToChannel(all, 0);
+    const src = off.createBufferSource();
+    src.buffer = b;
+    src.connect(off.destination);
+    src.start();
+    return (await off.startRendering()).getChannelData(0).slice();
+  }
+
+  async function listen(kind) {
+    if (listening) return finishListening();
+    const opts = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+    let stream;
+    try {
+      if (kind === 'tab') {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          return fail(
+            'This browser cannot listen to another tab. Use Chrome or Edge on a computer, or the microphone.'
+          );
+        }
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: opts,
+          selfBrowserSurface: 'exclude',
+          systemAudio: 'include',
+        });
+        if (!stream.getAudioTracks().length) {
+          stream.getTracks().forEach((t) => t.stop());
+          return fail(
+            'No sound came with the shared tab. Share again and switch on "Share tab audio" (Chrome and Edge on a computer).'
+          );
+        }
+      } else {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: opts });
+      }
+    } catch (e) {
+      return fail(
+        kind === 'tab' ? 'Sharing was cancelled.' : 'The microphone is blocked. Allow it for this site and try again.'
+      );
+    }
+    begin(kind === 'tab' ? 'Audio from another tab' : 'Audio from the microphone');
+    $('kb-drop').classList.remove('busy');
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
+    const proc = ctx.createScriptProcessor(4096, 2, 1);
+    const mute = ctx.createGain();
+    mute.gain.value = 0;
+    const chunks = [];
+    let peak = 0;
+    proc.onaudioprocess = (ev) => {
+      const ib = ev.inputBuffer,
+        n = ib.length,
+        out = new Float32Array(n);
+      for (let c = 0; c < ib.numberOfChannels; c++) {
+        const ch = ib.getChannelData(c);
+        for (let i = 0; i < n; i++) out[i] += ch[i] / ib.numberOfChannels;
+      }
+      for (let i = 0; i < n; i += 64) peak = Math.max(peak, Math.abs(out[i]));
+      chunks.push(out);
+    };
+    src.connect(proc);
+    proc.connect(mute);
+    mute.connect(ctx.destination);
+    const t0 = performance.now();
+    listening = { stream, ctx, chunks, kind, rate: ctx.sampleRate, peakRef: () => peak, t0 };
+    stream.getTracks().forEach((t) => (t.onended = () => listening && finishListening()));
+    $('kb-listen-tab').hidden = kind !== 'tab';
+    $('kb-listen-mic').hidden = kind !== 'mic';
+    const btn = kind === 'tab' ? $('kb-listen-tab') : $('kb-listen-mic');
+    btn.classList.add('on');
+    btn.textContent = 'Stop and analyse';
+    listening.timer = setInterval(() => {
+      const sec = (performance.now() - t0) / 1000;
+      if (sec > 5 && listening.peakRef() < 0.001) {
+        const msg =
+          kind === 'tab'
+            ? 'No sound is coming from that tab. Press play there. Some players protect their audio: if it stays silent, use the microphone instead.'
+            : 'The microphone hears nothing. Turn the music up.';
+        setStatus(msg, (sec / LISTEN_SECONDS) * 100);
+      } else {
+        setStatus(
+          `Listening… ${Math.max(
+            0,
+            Math.ceil(LISTEN_SECONDS - sec)
+          )} s left. Play the song from a part with the full band.`,
+          (sec / LISTEN_SECONDS) * 100
+        );
+      }
+      if (sec >= LISTEN_SECONDS) finishListening();
+    }, 250);
+  }
+
+  async function finishListening() {
+    const l = listening;
+    if (!l) return;
+    listening = null;
+    clearInterval(l.timer);
+    l.stream.getTracks().forEach((t) => t.stop());
+    l.ctx.close();
+    ['kb-listen-tab', 'kb-listen-mic'].forEach((id) => {
+      $(id).hidden = false;
+      $(id).classList.remove('on');
+    });
+    $('kb-listen-tab').textContent = 'Listen to another tab';
+    $('kb-listen-mic').textContent = 'Use the microphone';
+    const secs = (performance.now() - l.t0) / 1000;
+    if (secs < 12 || l.peakRef() < 0.001) {
+      return fail(
+        secs < 12
+          ? 'That was too short. Let it listen for at least 15 seconds.'
+          : 'No sound was recorded, so there is nothing to analyse.'
+      );
+    }
+    $('kb-drop').classList.add('busy');
+    setStatus('Preparing the recording', 3);
+    const samples = await toMono44k(l.chunks, l.rate);
+    analyse(samples, wavUrl(samples), '');
+  }
+
+  function openLink() {
+    const u = $('kb-link').value.trim();
+    if (
+      !/^https?:\/\/(open\.spotify\.com|(www\.|m\.|music\.)?youtube\.com|youtu\.be|soundcloud\.com|music\.apple\.com|[\w-]+\.bandcamp\.com|(www\.)?deezer\.com|tidal\.com)\//i.test(
+        u
+      )
+    ) {
+      $('kb-link-note').textContent =
+        'Paste a link from Spotify, YouTube, SoundCloud, Apple Music, Bandcamp, Deezer or Tidal.';
+      return;
+    }
+    window.open(u, '_blank', 'noopener');
+    $('kb-link-note').textContent =
+      'Start the song in the new tab, come back here and press "Listen to another tab". Pick that tab and switch on "Share tab audio".';
   }
 
   // ---------------------------------------------------------------- results
@@ -249,7 +345,7 @@
     shownKey = k;
     clickMul = 1;
 
-    $('kb-file').textContent = fileName + (r.cut ? ' (first 15 minutes)' : '');
+    $('kb-file').textContent = fileName + (r.cut ? ` (${r.cut})` : '');
     $('kb-key').textContent = pretty(keyName(k));
     $('kb-codes').textContent = `Camelot ${camelot(k)} · Open Key ${openKey(k)}`;
     const [level, why] = confidenceText(r.agree);
@@ -634,6 +730,18 @@
       if (f) run(f);
     });
     $('kb-click').addEventListener('click', toggleClick);
+    $('kb-listen-tab').addEventListener('click', () => listen('tab'));
+    $('kb-listen-mic').addEventListener('click', () => listen('mic'));
+    $('kb-link-open').addEventListener('click', openLink);
+    $('kb-link').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openLink();
+    });
+    if (
+      !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) ||
+      /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
+    ) {
+      $('kb-listen-tab').hidden = true;
+    }
     $('kb-drone').addEventListener('click', toggleDrone);
     $('kb-copy').addEventListener('click', copyResult);
     $('kb-again').addEventListener('click', () => {
