@@ -164,8 +164,9 @@ function buildLine(evts, lastIoi) {
   return line;
 }
 
-function reply() {
+function reply(bars) {
   if (!NET || !events.length) return;
+  const ext = bars > 0; // continue mode: you play a phrase, it carries on for whole bars
   const last = events[events.length - 1];
   // When to answer: the gap the network itself expects after your last note.
   const before = buildLine(events.slice(0, -1), 0);
@@ -174,17 +175,33 @@ function reply() {
     const h = predict(before);
     gap = IOIS[h[2].indexOf(Math.max(...h[2]))];
   }
-  gap = Math.max(6, Math.min(S.mode === 'note' ? 24 : 48, gap));
+  gap = Math.max(6, Math.min(S.mode === 'note' && !ext ? 24 : 48, gap));
   const line = buildLine(events, gap);
-  const total = S.mode === 'note' ? 1 : S.mode === 'bar' ? 96 : 192; // notes, or grid steps
-  let t = last.t + gap * step(),
+  const mode = ext ? 'ext' : S.mode;
+  // grid steps to fill; in continue mode it finishes the open bar first, so the tune ends on a barline
+  const at = Math.round((last.t - events[0].t) / step()) + gap;
+  const total = ext ? bars * 96 + ((96 - (at % 96)) % 96) : mode === 'note' ? 1 : mode === 'bar' ? 96 : 192;
+  let t = Math.max(last.t + gap * step(), now() + 0.08), // never in the past (Continue pressed mid-phrase)
     used = 0,
     n = 0;
+  // keep to your rhythm: no notes faster than the quickest note you played yourself (at least a 16th)
+  const yours = events.filter((e) => e.who === 'you');
+  let fastest = 24;
+  for (let i = 1; i < yours.length; i++) {
+    const g = Math.round((yours[i].t - yours[i - 1].t) / step());
+    if (g >= 3) fastest = Math.min(fastest, g);
+  }
+  const minIoi = Math.max(6, fastest * 0.75);
   const notes = [];
-  while (S.mode === 'note' ? n < 1 : used < total) {
+  while (mode === 'note' ? n < 1 : used < total) {
     const h = predict(line);
+    h[2] = h[2].map((p, i) => (IOIS[i] >= minIoi ? p : 0));
+    // a piano melody, not a guitar pedal riff: the same note again gets less likely each time it repeats
+    let same = 0;
+    for (let i = line.toks.length - 1; i >= 0 && line.toks[i][0] === 12; i--) same++;
+    if (same) h[0][12] *= Math.pow(0.4, same);
     let ioi = IOIS[pick(h[2], S.temp)];
-    if (S.mode !== 'note' && used + ioi > total) ioi = Math.max(1, total - used);
+    if (mode !== 'note' && used + ioi > total) ioi = Math.max(1, total - used);
     const r = Math.min(RESTS[pick(h[3], S.temp)], ioi - 1);
     const b = line.last + pick(h[0], S.temp) - 12;
     const sh = NET.vocab.shapes[pick(h[1], Math.min(S.temp, 0.6))];
@@ -229,6 +246,10 @@ function userNote(midi) {
   drawRoll();
   setStatus(`You: ${name(midi)}`);
   // In phrase modes wait for you to stop: a new note cancels and restarts this.
+  if (S.mode === 'extend') {
+    setStatus(`You: ${name(midi)}. Play more, then press Continue (or Enter).`);
+    return;
+  }
   replyTimer = setTimeout(reply, S.mode === 'note' ? 0 : 60);
 }
 
@@ -459,8 +480,31 @@ function loadLink() {
 }
 
 // ---------------------------------------------------------------- wiring
+function continueTune() {
+  if (!NET) return;
+  if (!events.length) {
+    setStatus('Play a few notes first, then press Continue.');
+    return;
+  }
+  cancelPlans();
+  reply(+$('cp-len').value);
+  setStatus('The co-player continues…');
+}
+function showMode() {
+  const ext = S.mode === 'extend';
+  $('cp-ext').hidden = !ext;
+  $('cp-hint').textContent = ext
+    ? 'Play a phrase at your own pace (Click helps keep it in time), then press Continue. Press it again to let it go on.'
+    : '';
+}
+
 document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  if (e.key === 'Enter' && S.mode === 'extend' && !e.target.closest('button')) {
+    e.preventDefault();
+    continueTune();
+    return;
+  }
   const m = KEYMAP[e.key.toLowerCase()];
   if (m !== undefined) {
     e.preventDefault();
@@ -487,7 +531,13 @@ async function midiIn() {
 
 async function init() {
   buildKeyboard();
-  $('cp-mode').addEventListener('change', (e) => (S.mode = e.target.value));
+  $('cp-mode').addEventListener('change', (e) => {
+    S.mode = e.target.value;
+    cancelPlans();
+    showMode();
+  });
+  $('cp-continue').addEventListener('click', continueTune);
+  showMode();
   $('cp-band').addEventListener('change', (e) => (S.band = e.target.value));
   $('cp-tonic').addEventListener('change', (e) => (S.tonic = e.target.value));
   $('cp-temp').addEventListener('input', (e) => {

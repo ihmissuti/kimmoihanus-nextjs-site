@@ -23,3 +23,4 @@
 @media (max-width: 640px) { .cp-keys { height: 150px; } .cp-keys button span { display: none; } .cp-legend { display: none; } }
 #cp-roll-empty[hidden] { display: none; }
 .cp input[type=range] { accent-color: var(--accent); }
+.cp-ext[hidden] { display: none; }
