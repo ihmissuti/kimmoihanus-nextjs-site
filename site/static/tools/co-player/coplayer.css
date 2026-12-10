@@ -24,3 +24,7 @@
 #cp-roll-empty[hidden] { display: none; }
 .cp input[type=range] { accent-color: var(--accent); }
 .cp-ext[hidden] { display: none; }
+.cp-keys .ch { background: #9fd6ca !important; }
+.cp-keys .cp-b.ch { background: #3f8a7c !important; }
+.cp-legend .ch { background: rgba(95,179,161,.8); }
+#cp-chord { color: #7fc9b8; font-weight: 600; margin-left: 8px; }

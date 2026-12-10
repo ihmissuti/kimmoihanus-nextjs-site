@@ -2,6 +2,7 @@
 // The network was trained with brain.js (930 inputs, 128 hidden, 60 outputs, sigmoid). Its weights are in
 // next-note.json; the forward pass below gives the same answers as brain.js (checked by export-web.mjs).
 import { Line, heads, IOIS, RESTS } from './model.js';
+import { features as chordFeatures, decode as chordDecode } from './chords-model.js';
 
 const $ = (id) => document.getElementById(id);
 const LOW = 48,
@@ -64,8 +65,67 @@ function predict(line) {
   return h;
 }
 
+// ---------------------------------------------------------------- the chord network
+// A second brain.js network (87-48-24) trained on the tabs where a melody moves over held notes or chords.
+// It hears the melody of each half bar (and the bars before) and picks the chord to hold under it.
+let CH = null;
+async function loadChords() {
+  CH = await (await fetch('/static/tools/co-player/chords.json')).json();
+}
+function runChords(x) {
+  const h = CH.W1.map((row, j) => 1 / (1 + Math.exp(-(CH.b1[j] + row.reduce((a, w, i) => a + w * x[i], 0)))));
+  return CH.W2.map((row, k) => 1 / (1 + Math.exp(-(CH.b2[k] + row.reduce((a, w, j) => a + w * h[j], 0)))));
+}
+const CS = { origin: null, half: -1, mel: [], hist: [], cur: null, key: new Array(12).fill(0) };
+function resetChords() {
+  Object.assign(CS, { origin: null, half: -1, mel: [], hist: [], cur: null, key: new Array(12).fill(0) });
+  $('cp-chord').textContent = '';
+}
+// every melody note (yours or the co-player's) goes through here; a chord starts with the first note of each half bar
+function chordFor(midi, t) {
+  if (!S.chords || !CH) return;
+  const H = (2 * 60) / S.bpm;
+  if (CS.origin === null) CS.origin = t;
+  const idx = Math.floor((t - CS.origin) / H + 0.03);
+  const at = Math.max(0, Math.round((t - CS.origin - idx * H) / step()));
+  if (idx !== CS.half) {
+    if (CS.mel.length) CS.hist.unshift(CS.mel);
+    if (idx > CS.half + 2) CS.hist = []; // a long silence: start fresh
+    CS.hist = CS.hist.slice(0, 8);
+    CS.half = idx;
+    CS.mel = [];
+  }
+  CS.mel.push([midi % 12, 12, at]);
+  CS.key[midi % 12]++;
+  if (CS.mel.length > 1) return; // the chord holds for the rest of the half bar
+  const heard = CS.key.reduce((a, v) => a + v, 0);
+  const g = chordDecode(
+    runChords(chordFeatures({ mel: CS.mel, hist: CS.hist, prevHeld: null, prevBass: null, half: idx % 2 })),
+    {
+      full: true,
+      key: heard >= 2 ? CS.key : null,
+    }
+  );
+  const bass = 36 + g.bass;
+  const upper = g.pcs.filter((p) => p !== g.bass || g.pcs.length === 1).map((p) => 48 + p);
+  const end = CS.origin + (idx + 1) * H;
+  const ev = {
+    who: 'chord',
+    b: bass,
+    sh: upper.map((m) => m - bass).join('.'),
+    t,
+    d: Math.max(0.2, end - t),
+    name: g.name,
+  };
+  CS.cur = ev;
+  events.push(ev);
+  [bass, ...upper].forEach((m) => tone(m, Math.max(now(), t), ev.d, 'chord'));
+  upper.forEach((m) => flash(m, 'chord', ev.d * 0.9));
+  $('cp-chord').textContent = 'Chord: ' + g.name;
+}
+
 // ---------------------------------------------------------------- settings
-const S = { bpm: 100, temp: 0.8, mode: 'note', band: 'sketch', tonic: 'auto', click: false };
+const S = { bpm: 100, temp: 0.8, mode: 'note', band: 'sketch', tonic: 'auto', click: false, chords: false };
 const step = () => 60 / S.bpm / 24; // seconds per grid step (24 per quarter note)
 
 // ---------------------------------------------------------------- sound
@@ -88,11 +148,12 @@ function tone(midi, when, dur, who) {
   lp.type = 'lowpass';
   lp.frequency.setValueAtTime(Math.min(9000, f * 9), when);
   lp.frequency.exponentialRampToValueAtTime(Math.max(300, f * 2), when + 1.2);
-  const end = when + Math.max(0.25, Math.min(2.5, dur + 0.35));
-  const level = who === 'co' ? 0.2 : 0.24;
+  const pad = who === 'chord';
+  const end = when + Math.max(0.25, Math.min(pad ? 8 : 2.5, dur + 0.35));
+  const level = pad ? 0.075 : who === 'co' ? 0.2 : 0.24;
   g.gain.setValueAtTime(0.0001, when);
-  g.gain.exponentialRampToValueAtTime(level, when + 0.006);
-  g.gain.exponentialRampToValueAtTime(level * 0.45, when + 0.25);
+  g.gain.exponentialRampToValueAtTime(level, when + (pad ? 0.03 : 0.006));
+  g.gain.exponentialRampToValueAtTime(level * (pad ? 0.7 : 0.45), when + (pad ? 0.6 : 0.25));
   g.gain.setTargetAtTime(0.0001, when + dur, 0.18);
   g.gain.exponentialRampToValueAtTime(0.0001, end);
   for (const [mul, type, lv, det] of [
@@ -150,7 +211,8 @@ function cancelPlans() {
 
 function tonicPc() {
   if (S.tonic !== 'auto') return +S.tonic;
-  return events.length ? events[0].b % 12 : 4;
+  const m = events.find((e) => e.who !== 'chord');
+  return m ? m.b % 12 : 4;
 }
 
 // The history as the network sees it: every strike with its quantised gap to the next one.
@@ -164,7 +226,12 @@ function buildLine(evts, lastIoi) {
   return line;
 }
 
+function allEvents() {
+  return events;
+}
 function reply(bars) {
+  const all = allEvents();
+  const events = all.filter((e) => e.who !== 'chord'); // the melody network only hears the melody
   if (!NET || !events.length) return;
   const ext = bars > 0; // continue mode: you play a phrase, it carries on for whole bars
   const last = events[events.length - 1];
@@ -221,7 +288,8 @@ function reply(bars) {
         );
         chord.forEach((m) => tone(m, Math.max(now(), nt.t), nt.d, 'co'));
         chord.forEach((m) => flash(m, 'co', nt.d));
-        events.push(nt);
+        all.push(nt);
+        chordFor(nt.b, nt.t);
         drawRoll();
         setStatus(`Co-player: ${chord.map(name).join(' + ')}`);
       }, ms)
@@ -243,8 +311,10 @@ function userNote(midi) {
   tone(midi, t, 0.5, 'you');
   flash(midi, 'you', 0.3);
   events.push({ b: midi, t, d: 0.4, who: 'you', sh: '' });
+  chordFor(midi, t);
   drawRoll();
   setStatus(`You: ${name(midi)}`);
+  if (S.mode === 'none') return; // chords only: the co-player keeps out of the melody
   // In phrase modes wait for you to stop: a new note cancels and restarts this.
   if (S.mode === 'extend') {
     setStatus(`You: ${name(midi)}. Play more, then press Continue (or Enter).`);
@@ -315,8 +385,9 @@ function buildKeyboard() {
 function flash(m, who, dur) {
   const k = document.querySelector(`[data-m="${m}"]`);
   if (!k) return;
-  k.classList.add(who === 'co' ? 'co' : 'you');
-  setTimeout(() => k.classList.remove('co', 'you'), Math.max(180, dur * 1000));
+  const cls = who === 'co' ? 'co' : who === 'chord' ? 'ch' : 'you';
+  k.classList.add(cls);
+  setTimeout(() => k.classList.remove(cls), Math.max(180, dur * 1000));
 }
 function setStatus(t) {
   $('cp-status').textContent = t;
@@ -337,14 +408,17 @@ function drawRoll() {
   $('cp-count').textContent = events.length
     ? `${events.filter((e) => e.who === 'you').length} yours, ${
         events.filter((e) => e.who === 'co').length
-      } by the co-player`
+      } by the co-player${
+        events.some((e) => e.who === 'chord') ? `, ${events.filter((e) => e.who === 'chord').length} chords` : ''
+      }`
     : '';
   if (!events.length) return;
   const start = events[0].t,
     end = Math.max(...events.map((e) => e.t + e.d)),
     span = Math.max(4, end - start);
   const x = (t) => 8 + ((t - start) / span) * (W - 16);
-  const y = (m) => H - 8 - ((m - LOW) / (HIGH - LOW)) * (H - 16);
+  const lo = events.some((e) => e.who === 'chord') ? 36 : LOW;
+  const y = (m) => H - 8 - ((m - lo) / (HIGH - lo)) * (H - 16);
   g.strokeStyle = '#1e1e1e';
   for (let s = 0; (s * 60) / S.bpm < span; s += 4) {
     const xx = x(start + (s * 60) / S.bpm);
@@ -354,7 +428,7 @@ function drawRoll() {
     g.stroke();
   }
   for (const e of events) {
-    g.fillStyle = e.who === 'co' ? '#e8622c' : '#d9d9d9';
+    g.fillStyle = e.who === 'co' ? '#e8622c' : e.who === 'chord' ? 'rgba(95,179,161,.55)' : '#d9d9d9';
     const ms = [e.b, ...(e.sh ? e.sh.split('.').map((v) => e.b + +v) : [])];
     for (const m of ms) g.fillRect(x(e.t), y(m) - 3, Math.max(4, x(e.t + e.d) - x(e.t)), 6);
   }
@@ -383,6 +457,7 @@ function clearAll() {
   stopPlayback();
   events = [];
   t0 = null;
+  resetChords();
   drawRoll();
   setStatus('');
   history.replaceState(null, '', location.pathname);
@@ -397,9 +472,9 @@ function midiFile() {
     const ms = [e.b, ...(e.sh ? e.sh.split('.').map((v) => e.b + +v) : [])];
     const on = Math.round(((e.t - start) / spb) * tpq),
       off = on + Math.max(30, Math.round((e.d / spb) * tpq));
-    const ch = e.who === 'co' ? 1 : 0;
+    const ch = e.who === 'co' ? 1 : e.who === 'chord' ? 2 : 0;
     ms.forEach((m) => {
-      evs.push([on, 0x90 | ch, m, e.who === 'co' ? 80 : 96]);
+      evs.push([on, 0x90 | ch, m, e.who === 'co' ? 80 : e.who === 'chord' ? 64 : 96]);
       evs.push([off, 0x80 | ch, m, 0]);
     });
   }
@@ -410,7 +485,7 @@ function midiFile() {
     return b;
   };
   const us = Math.round(spb * 1e6);
-  let tr = [0, 0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255, 0, 0xc0, 0, 0, 0xc1, 0];
+  let tr = [0, 0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255, 0, 0xc0, 0, 0, 0xc1, 0, 0, 0xc2, 0];
   let last = 0;
   for (const [t, st, m, v] of evs) {
     tr.push(...vlq(t - last), st, m, v);
@@ -443,9 +518,10 @@ function shareLink() {
     sx = 60 / S.bpm / 4;
   const parts = events.map(
     (e) =>
-      `${e.who === 'co' ? 'c' : 'y'}${e.b}@${Math.round((e.t - start) / sx)}-${Math.max(1, Math.round(e.d / sx))}${
-        e.sh ? '~' + e.sh.replace(/\./g, '_') : ''
-      }`
+      `${e.who === 'co' ? 'c' : e.who === 'chord' ? 'h' : 'y'}${e.b}@${Math.round((e.t - start) / sx)}-${Math.max(
+        1,
+        Math.round(e.d / sx)
+      )}${e.sh ? '~' + e.sh.replace(/\./g, '_') : ''}`
   );
   const url = `${location.origin}${location.pathname}#t=${S.bpm}.${parts.join(',')}`;
   history.replaceState(null, '', url);
@@ -462,10 +538,10 @@ function loadLink() {
   const sx = 60 / S.bpm / 4;
   events = m[2]
     .split(',')
-    .map((p) => /^([yc])(\d+)@(\d+)-(\d+)(?:~([\d_]+))?$/.exec(p))
+    .map((p) => /^([ych])(\d+)@(\d+)-(\d+)(?:~([\d_]+))?$/.exec(p))
     .filter(Boolean)
     .map((x) => ({
-      who: x[1] === 'c' ? 'co' : 'you',
+      who: x[1] === 'c' ? 'co' : x[1] === 'h' ? 'chord' : 'you',
       b: +x[2],
       t: +x[3] * sx,
       d: +x[4] * sx,
@@ -534,9 +610,16 @@ async function init() {
   $('cp-mode').addEventListener('change', (e) => {
     S.mode = e.target.value;
     cancelPlans();
+    if (S.mode === 'none' && !S.chords) $('cp-chords').click(); // chords only needs the chords on
     showMode();
   });
   $('cp-continue').addEventListener('click', continueTune);
+  $('cp-chords').addEventListener('click', async () => {
+    S.chords = !S.chords;
+    $('cp-chords').classList.toggle('on', S.chords);
+    if (S.chords && !CH) await loadChords().catch(() => setStatus('The chord player could not load.'));
+    resetChords();
+  });
   showMode();
   $('cp-band').addEventListener('change', (e) => (S.band = e.target.value));
   $('cp-tonic').addEventListener('change', (e) => (S.tonic = e.target.value));

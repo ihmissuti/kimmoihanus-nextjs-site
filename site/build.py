@@ -932,6 +932,8 @@ COPLAYER_FAQ = [
      "On my own song sketches: about 300 PowerTab files of melodies, picked guitar parts, piano parts and bass lines, written over many years for Cometfall, Napalm Cunt and loose ideas. It has not heard anyone else's music, so it answers in my habits."),
     ("Is it a real AI?",
      "It is a plain feed-forward neural network (930 inputs, 128 hidden units, 60 outputs) trained with brain.js. On songs it never saw, it guesses the next note right 78% of the time and has it in its top three 86% of the time. It runs in your browser; nothing is sent anywhere."),
+    ("Can it play chords under my melody?",
+     "Yes. Press Chords. A second small network listens to the melody of each half bar and the bars before it, and holds a chord or a bass note under it until the next half bar. It was trained on the parts of my tabs where a melody moves over longer held notes, with the distorted and fast riff parts left out. Set Answer to nothing (chords only) and it only accompanies you."),
     ("Can I play it with my computer keyboard or a MIDI keyboard?",
      "Yes. The bottom row Z to M plays the lower octave with S, D, G, H, J as the black keys, and Q to U the middle octave with 2, 3, 5, 6, 7. A MIDI keyboard works in Chrome and Edge: press Connect MIDI."),
     ("Can I save the tune?",
@@ -949,11 +951,12 @@ def build_co_player():
 {tool_head("/tools/co-player/", "Piano co-player", "Play a note and the co-player plays the next one. Take turns and a short tune appears. It is a small neural network trained on my own song sketches, running in your browser.")}
 <section class="cp">
   <div class="cp-bar">
-    <label>Answer <select id="cp-mode"><option value="note" selected>one note</option><option value="bar">a bar</option><option value="two">two bars</option><option value="extend">I play, it continues</option></select></label>
+    <label>Answer <select id="cp-mode"><option value="note" selected>one note</option><option value="bar">a bar</option><option value="two">two bars</option><option value="extend">I play, it continues</option><option value="none">nothing (chords only)</option></select></label>
     <label>Mood <input type="range" id="cp-temp" min="0.3" max="1.3" step="0.1" value="0.8"> <output id="cp-temp-out">balanced</output></label>
     <label>Style <select id="cp-band"><option value="sketch" selected>sketches</option><option value="cometfall">Cometfall</option><option value="napalm-cunt">Napalm Cunt</option><option value="other">other</option></select></label>
     <label>Key <select id="cp-tonic">{tonic_opts}</select></label>
     <label>BPM <input type="number" id="cp-bpm" min="40" max="240" value="100"></label>
+    <button type="button" class="chip" id="cp-chords" title="Hold chords under the melody">Chords</button>
     <button type="button" class="chip" id="cp-click">Click</button>
     <button type="button" class="chip" id="cp-midi">Connect MIDI</button>
   </div>
@@ -961,13 +964,13 @@ def build_co_player():
     <label>for <select id="cp-len"><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option></select></label>
     <span class="kb-mute" id="cp-hint"></span></div>
   <div class="cp-keys" id="cp-keys" aria-label="Piano keyboard"></div>
-  <p class="cp-status"><span id="cp-status" aria-live="polite"></span><span class="cp-legend"><i class="you"></i>you <i class="co"></i>co-player</span></p>
+  <p class="cp-status"><span><span id="cp-status" aria-live="polite"></span> <b id="cp-chord"></b></span><span class="cp-legend"><i class="you"></i>you <i class="co"></i>co-player <i class="ch"></i>chords</span></p>
   <div class="cp-rollbox"><canvas id="cp-roll"></canvas><p id="cp-roll-empty">Your tune appears here.</p></div>
   <div class="cp-bar"><button type="button" class="btn" id="cp-play">Play the tune</button><button type="button" class="chip" id="cp-midi-file">Download MIDI</button><button type="button" class="chip" id="cp-share">Copy a link to this tune</button><button type="button" class="chip" id="cp-clear">Start over</button><span class="kb-mute" id="cp-count"></span></div>
 </section>
 <section class="band kb-info text">
 <h2>How to make a tune with it</h2>
-<ol class="kb-plain"><li>Play a note: click a key, or use the computer keyboard (Z to M and Q to U).</li><li>Listen to the answer, then play your next note. Keep a steady pulse and the co-player picks up your rhythm.</li><li>Set Answer to a bar or two bars to let it continue your phrase for longer.</li><li>Or set Answer to <b>I play, it continues</b>: play a whole phrase, press Continue (or Enter), and it carries the idea on for 2, 4 or 8 bars, ending on a barline. Press Continue again to keep going.</li><li>Press Play to hear the whole tune, then download it as MIDI or copy a link.</li></ol>
+<ol class="kb-plain"><li>Play a note: click a key, or use the computer keyboard (Z to M and Q to U).</li><li>Listen to the answer, then play your next note. Keep a steady pulse and the co-player picks up your rhythm.</li><li>Set Answer to a bar or two bars to let it continue your phrase for longer.</li><li>Or set Answer to <b>I play, it continues</b>: play a whole phrase, press Continue (or Enter), and it carries the idea on for 2, 4 or 8 bars, ending on a barline. Press Continue again to keep going.</li><li>Press <b>Chords</b> and a second network holds chords under the melody, a new one every half bar, the way I hold longer notes under a picked melody in my tabs. Set Answer to <b>nothing (chords only)</b> to play the melody yourself and let it accompany you. Keep a steady pulse at the BPM you set; Click helps.</li><li>Press Play to hear the whole tune, then download it as MIDI or copy a link.</li></ol>
 <p>Want the key of the tune you made? <a href="/tools/key-explorer/">Chords in every key</a> shows the chords that go with it.</p>
 </section>
 {faq_html}
