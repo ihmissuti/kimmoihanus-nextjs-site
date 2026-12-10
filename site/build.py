@@ -27,6 +27,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DIST = HERE / "dist"
 SITE = "https://kimmoihanus.com"
+# Google Search Console HTML-tag token for https://kimmoihanus.com/ (cometfallmusic@gmail.com); empty = no tag
+GSC_VERIFICATION = ""
 TODAY = date.today().isoformat()
 
 REL = json.loads((ROOT / "data/releases.json").read_text())["artists"]
@@ -78,6 +80,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
         f'<a href="{href}"{" aria-current=page" if path.startswith(href) and href != "/" else ""}>{label}</a>'
         for href, label in [("/music/", "Music"), ("/sheet-music/", "Sheet music"), ("/posts/", "Writing"), ("/about/", "About")]
     )
+    gsc_meta = f'<meta name="google-site-verification" content="{e(GSC_VERIFICATION)}">\n' if GSC_VERIFICATION else ""
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -93,7 +96,8 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/rss+xml" title="Kimmo Ihanus - writing" href="/rss-feed.xml">
 <script src="/static/site.js" defer></script>
-{''.join(jsonld(x) for x in (ld or []))}
+<script src="/_vercel/insights/script.js" defer></script>
+{gsc_meta}{''.join(jsonld(x) for x in (ld or []))}
 </head>
 <body class="{'dark' if dark else 'light'}">
 <header class="top"><a class="name" href="/">Kimmo Ihanus</a><nav>{nav}</nav></header>
