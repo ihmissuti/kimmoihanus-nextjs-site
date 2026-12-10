@@ -6,14 +6,14 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.kimmoihanus.com"
         }
       ],
-      "destination": "https://kimmoihanus.com/:path*",
+      "destination": "https://kimmoihanus.com/$1",
       "permanent": true
     },
     {
