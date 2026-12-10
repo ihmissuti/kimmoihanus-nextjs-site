@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DIST = HERE / "dist"
 SITE = "https://kimmoihanus.com"
-# Google Search Console HTML-tag token for https://kimmoihanus.com/ (cometfallmusic@gmail.com); empty = no tag
+# Google Search Console HTML-tag token for https://kimmoihanus.com/ (ihmissuti@gmail.com); empty = no tag
 GSC_VERIFICATION = ""
 TODAY = date.today().isoformat()
 
