@@ -450,6 +450,11 @@ def build_legacy_pages():
     for name, path in [("about", "/about/"), ("cv", "/work/"), ("tools", "/tools/"), ("music", "/music/archive/")]:
         body, meta = legacy(name)
         title, desc = meta["title"], meta["description"]
+        if name == "tools":
+            body = ('<section class="band" style="border-top:0"><p class="kicker">Music tool</p>'
+                    '<h2><a href="/tools/key-bpm-finder/">Key &amp; BPM Finder</a></h2>'
+                    '<p class="lede">Find the key, tempo and tuning of any song in your browser, with no upload. '
+                    'Check the result by ear with a click track and a tuned drone.</p></section>') + body
         if name == "music":
             title, desc = "Music archive: demos, song stories and SoundCloud - Kimmo Ihanus", "Older songs, demos and the stories behind them."
         page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
@@ -529,6 +534,125 @@ def build_licensing():
          "License recordings and songs by Kimmo Ihanus, Cometfall, rotwurm and Napalm Cunt for film, TV, adverts, trailers, games and online video.", body, ld)
 
 
+# ---------------------------------------------------------------- free tools
+KB_FAQ = [
+    ("Is it free? Do I need an account?",
+     "It is free, with no account and no limit on files. The analysis runs in your browser, so there is no server cost to pass on."),
+    ("Is my file uploaded anywhere?",
+     "No. Your browser decodes the file and analyses it on your own device. The audio is never sent to a server, so you can check unreleased songs."),
+    ("Why does it show half and double time?",
+     "A song at 140 BPM can feel like 70, and a slow song can be counted twice as fast. Both readings are right in a way, so the tool shows all three. Pick the one you would tap your foot to."),
+    ("Why is there a runner-up key?",
+     "Most key mistakes are not about the notes but about the home note: A minor and C major use the same notes, and a song in E minor with a lot of D sharp can look like B major. In our test the right key was the first answer in 77% of songs and in the first two in 86%. Play the drone on each and keep the one that sounds like home."),
+    ("What does the tuning mean?",
+     "Most music is tuned to A = 440 Hz, but many recordings are a little higher or lower. Of the 99 finished songs we tested, about half were more than 12 cents flat. If you play along, tune your instrument to the number shown."),
+    ("What is the Camelot code?",
+     "A DJ shorthand for keys. Songs with the same code, or a code one step away (8A to 9A, or 8A to 8B), mix together without clashing."),
+    ("Which files work?",
+     "Anything your browser can play: MP3, WAV, FLAC, M4A and OGG. The first 15 minutes are analysed."),
+]
+
+
+def build_key_bpm():
+    faq = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in KB_FAQ)
+    body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
+<section class="page-head"><p class="kicker">Free tool</p><h1>Key &amp; BPM Finder</h1>
+<p class="lede">Find the key, tempo and tuning of any song, then check them by ear. Free and private: the audio is analysed in your browser and never uploaded.</p></section>
+
+<section class="kb" id="kb">
+  <label class="kb-drop" id="kb-drop" for="kb-input">
+    <b>Drop a song here</b>
+    <small>MP3, WAV, FLAC, M4A or OGG. It stays on your device.</small>
+    <span class="btn">Choose a file</span>
+    <input type="file" id="kb-input" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aif,.aiff">
+  </label>
+  <div class="kb-status" id="kb-status" hidden><p id="kb-step">Reading the file</p><div class="kb-track"><i id="kb-bar"></i></div></div>
+  <p class="kb-error" id="kb-error" hidden></p>
+
+  <div id="kb-result" hidden>
+    <p class="kb-file" id="kb-file"></p>
+    <div class="kb-cards">
+      <div class="kb-card"><p class="label">Key</p><p class="kb-big" id="kb-key"></p><p class="kb-sub" id="kb-codes"></p>
+        <div class="kb-conf" id="kb-conf" aria-hidden="true"></div><p class="kb-mute" id="kb-conf-text"></p><p class="kb-sub" id="kb-runner" style="margin-top:10px"></p></div>
+      <div class="kb-card"><p class="label">Tempo (BPM)</p><p class="kb-big" id="kb-bpm"></p><p class="kb-sub" id="kb-bpm-alt"></p><p class="kb-mute" id="kb-bpm-stab"></p></div>
+      <div class="kb-card"><p class="label">Tuning</p><p class="kb-big" style="font-size:clamp(28px,4vw,40px)" id="kb-tuning"></p><p class="kb-mute" id="kb-cents"></p></div>
+    </div>
+
+    <div class="kb-card kb-check">
+      <p class="label">Check it by ear</p>
+      <audio id="kb-audio" controls preload="auto"></audio>
+      <div class="kb-row">
+        <button type="button" class="chip" id="kb-click" aria-pressed="false">Click</button>
+        <span class="kb-mute">Beat:</span>
+        <button type="button" class="chip" data-mul="0.5">½×</button><button type="button" class="chip on" data-mul="1">1×</button><button type="button" class="chip" data-mul="2">2×</button>
+        <button type="button" class="chip" id="kb-drone" aria-pressed="false">Drone</button>
+      </div>
+      <p class="kb-mute">The click follows the beats found in the song. The drone plays the home note of the key, tuned to the song. If the key is right, the drone sounds like it belongs under the whole song.</p>
+      <div id="kb-timeline-wrap" hidden><p class="label" style="margin-top:22px">Key changes</p><div class="kb-tl" id="kb-timeline"></div><p class="kb-mute" id="kb-timeline-note" style="margin-top:8px"></p></div>
+      <div id="kb-curve-wrap" hidden><p class="label" style="margin-top:22px">Tempo through the song</p><canvas class="kb-curve" id="kb-curve"></canvas></div>
+    </div>
+
+    <div class="kb-card kb-check">
+      <p class="label">Playing in <span id="kb-theory-title"></span></p>
+      <div class="kb-row" id="kb-keys"></div>
+      <div class="kb-theory">
+        <div><p class="kb-mute">Scale</p><p class="kb-scale" id="kb-scale"></p>
+          <p class="kb-mute" style="margin-top:16px">Guitar</p><p class="kb-sub" id="kb-capo"></p>
+          <p class="kb-mute" style="margin-top:16px">Transpose to <select id="kb-transpose" aria-label="Target key"></select></p><p class="kb-sub" id="kb-transpose-out"></p></div>
+        <div><p class="kb-mute">Chords in the key</p><ul class="kb-chords" id="kb-chords"></ul><p class="kb-mute" id="kb-related" style="margin-top:12px"></p></div>
+      </div>
+    </div>
+    <div class="kb-actions"><button type="button" class="btn" id="kb-again">Analyse another song</button><button type="button" class="btn ghost" id="kb-copy">Copy the result</button></div>
+  </div>
+</section>
+
+<section class="band kb-info text">
+<h2>How it works</h2>
+<p>Your browser decodes the file. A small analysis engine (<a href="https://mtg.github.io/essentia.js/">Essentia.js</a>, built at Universitat Pompeu Fabra) then runs on your device:</p>
+<ul class="kb-plain">
+<li><b>Key:</b> it measures how much of each of the 12 notes the song uses and compares that with key profiles. Five profiles vote, and the dots show how many agree with the answer.</li>
+<li><b>Tempo:</b> it finds the beats and the BPM, and how much the tempo moves during the song.</li>
+<li><b>Tuning:</b> it measures how far the song is from A = 440 Hz and corrects for it before reading the key.</li>
+<li><b>Key changes:</b> it reads the key again in 30-second windows to show where the song moves to a new key.</li>
+</ul>
+</section>
+
+<section class="band kb-info text">
+<h2>How accurate is it?</h2>
+<p>Most key finders give one answer and no numbers. We tested this one on 209 files from our own catalogue: piano and string quintet scores, rock, black metal and death metal. The table shows how often it was right.</p>
+<table>
+<thead><tr><th>Test</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Key, songs with one clear key (64)</td><td>Exact key 77%; right notes (the key or its relative) 83%; exact key in the first two answers 86%</td></tr>
+<tr><td>Key, when all 5 profiles agree</td><td>Right 87% of the time</td></tr>
+<tr><td>Key, modal songs and songs that change key</td><td>About 50%. Use the key timeline and the drone.</td></tr>
+<tr><td>Tempo, songs with one tempo (81)</td><td>Within 4%: 81%. Counting half and double time: 98%</td></tr>
+<tr><td>Tempo, songs that change tempo</td><td>34–55% against the opening tempo. The tempo curve shows the rest.</td></tr>
+</tbody></table>
+<p>The truth came from the written scores, so we knew the right answer exactly. Need sheet music for a piece in the key you found? <a href="/sheet-music/">Free piano scores</a>.</p>
+</section>
+
+<section class="band kb-info text">
+<h2>Questions</h2>
+<dl class="kb-faq">{faq}</dl>
+<p class="kb-mute" style="margin-top:28px">Made by songwriter Kimmo Ihanus (<a href="/music/">music</a>). Essentia.js is licensed under the <a href="/static/tools/key-bpm/LICENSE">GNU AGPL v3</a>; its source is on <a href="https://github.com/MTG/essentia.js">GitHub</a>, and the code of this page is served as it is written: <a href="/static/tools/key-bpm/app.js">app.js</a>, <a href="/static/tools/key-bpm/worker.js">worker.js</a>.</p>
+</section>
+<script src="/static/tools/key-bpm/app.js" defer></script>"""
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebApplication", "name": "Key & BPM Finder",
+         "url": f"{SITE}/tools/key-bpm-finder/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)",
+         "browserRequirements": "Requires a modern browser with WebAssembly",
+         "description": "Free key, BPM and tuning finder that runs in the browser. The audio is not uploaded. Shows a runner-up key, a confidence level, half and double tempo, key changes, a click track and a tuned drone to check the result by ear.",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+         "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KB_FAQ]},
+    ]
+    page("/tools/key-bpm-finder/", "Key & BPM Finder: find the key and tempo of a song (free, no upload)",
+         "Free key and BPM finder. Find the key, tempo and tuning of any song in your browser, with no upload and no signup. Check the result by ear with a click track and a tuned drone.",
+         body, ld)
+
+
 # ---------------------------------------------------------------- assets
 def score_previews():
     import fitz  # PyMuPDF
@@ -560,6 +684,7 @@ def main():
     build_legacy_pages()
     build_graphics()
     build_licensing()
+    build_key_bpm()
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
