@@ -193,8 +193,18 @@ def build_home():
     latest = cf["latest"]
     cf_cover = next((c for c in MEDIA["covers"]["cometfall"] if c["title"].lower() == latest["title"].lower()), MEDIA["covers"]["cometfall"][0])
     nxt = cf.get("next") or {}
-    # Hero = the latest release's own clip (media.py cuts it); no clip yet -> its cover.
-    hero = MEDIA.get("hero") or {}
+    # Hero = site/pinned.json (a track chosen by hand, Kimmo 2026-12-10); no pin -> the latest
+    # release's own clip (media.py cuts it); no clip yet -> its cover.
+    pin_file = HERE / "pinned.json"
+    if pin_file.exists():
+        pin = json.loads(pin_file.read_text())
+        latest = {"title": pin["title"], "date": pin["date"]}
+        cf_cover = {"img": pin["cover"], "id": pin["spotify_album_id"]}
+        hero = {"title": pin["title"], "src": pin.get("loop")}
+        kicker_artist = pin.get("artist", "Cometfall")
+    else:
+        hero = MEDIA.get("hero") or {}
+        kicker_artist = "Cometfall"
     if hero.get("src") and hero.get("title", "").lower() == latest["title"].lower():
         hero_media = (f'<video src="{e(hero["src"])}" poster="{cf_cover["img"]}" autoplay muted loop playsinline '
                       f'aria-label="Clip from {e(latest["title"])}"></video>')
@@ -227,7 +237,7 @@ def build_home():
     {hero_media}
   </div>
   <div class="hero-text">
-    <p class="kicker">New from Cometfall · {fmt_date(latest['date'])}</p>
+    <p class="kicker">{e(kicker_artist)} · {fmt_date(latest['date'])}</p>
     <h1>{e(latest['title'])}</h1>
     {spotify_embed('album', cf_cover['id'])}
     <p class="next">Next: <b>{e(nxt.get('title',''))}</b> · {nxt.get('type','')} · {fmt_date(nxt.get('date',''))}</p>
