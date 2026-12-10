@@ -78,7 +78,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
     canonical = SITE + quote(path)
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if path.startswith(href) and href != "/" else ""}>{label}</a>'
-        for href, label in [("/music/", "Music"), ("/sheet-music/", "Sheet music"), ("/posts/", "Writing"), ("/about/", "About")]
+        for href, label in [("/music/", "Music"), ("/sheet-music/", "Sheet music"), ("/tools/", "Tools"), ("/posts/", "Writing"), ("/about/", "About")]
     )
     gsc_meta = f'<meta name="google-site-verification" content="{e(GSC_VERIFICATION)}">\n' if GSC_VERIFICATION else ""
     doc = f"""<!doctype html>
@@ -271,6 +271,12 @@ def build_home():
   <p class="more"><a href="/sheet-music/">All scores →</a></p>
 </section>
 
+<section class="band">
+  <h2 class="label">Free music tools</h2>
+  {tool_cards()}
+  <p class="more"><a href="/tools/">All tools →</a></p>
+</section>
+
 <section class="band text">
   <h2 class="label">Writing</h2>
   <ul class="list">{''.join(f'<li><a href="/posts/{quote(p["slug"])}">{e(p["title"])}</a><time>{p["date"]}</time></li>' for p in posts(3))}</ul>
@@ -331,7 +337,8 @@ def build_sheet_music():
     scores = sorted(REL["kimmo-ihanus"].get("scores", []), key=lambda x: (bool(x.get("store_only")), x["title"]))   # free piano scores first
     body = f"""<section class="page-head"><p class="kicker">Scores</p><h1>Sheet music</h1>
 <p class="lede">Piano scores of my own pieces are free: download, practise, play them your way. The piano quintets are sold as score and parts.</p></section>
-<section class="band"><div class="scores big">{''.join(score_card(s) for s in scores)}</div></section>
+<section class="band"><div class="scores big">{''.join(score_card(s) for s in scores)}</div>
+<p class="more"><span>Practise with:</span> <a href="/tools/tap-bpm/">Metronome</a> <a href="/tools/key-explorer/">Chords in every key</a> <a href="/tools/key-bpm-finder/">Find the key of a recording</a></p></section>
 <section class="band text"><h2 class="label">All scores</h2>
 <table class="disco"><thead><tr><th>Title</th><th>Instrumentation</th><th>Level</th><th>Files</th></tr></thead><tbody>
 {''.join(f'<tr><td><a href="/sheet-music/{score_slug(s)}/">{e(s["title"])}</a></td><td>{e(s.get("instrumentation") or "Solo piano")}</td><td>{e(s.get("level") or ("Intermediate" if "ntermediate" in (s.get("note") or "") else "-"))}</td><td>{"Score and parts (stores)" if s.get("store_only") else "PDF" + (" · MIDI" if s.get("midi") else "")}</td></tr>' for s in scores)}
@@ -341,6 +348,23 @@ def build_sheet_music():
     page("/sheet-music/", "Free piano sheet music (PDF) - Kimmo Ihanus", "Free piano sheet music PDFs of Kimmo Ihanus's original pieces, and piano quintets as score and parts.", body, ld)
     for s in scores:
         build_score(s)
+
+
+def score_facts(s: dict) -> str:
+    """Key and tempo from the score note, linked to the tools."""
+    n = s.get("note") or ""
+    out = ""
+    m = re.search(r"\b([A-G])(?:\s*(flat|sharp)|([b#♭♯]))?\s+(major|minor)\b", n)
+    if m:
+        acc = m.group(2) or {"b": "flat", "♭": "flat", "#": "sharp", "♯": "sharp"}.get(m.group(3) or "", "")
+        pc = ({"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[m.group(1)] + (1 if acc == "sharp" else -1 if acc == "flat" else 0)) % 12
+        mode = m.group(4)
+        out += (f'<dt>Key</dt><dd>{nice(kname(pc, mode))} · <a href="/tools/key-explorer/#{kslug(pc, mode)}">scale and chords in '
+                f'{nice(kname(pc, mode))}</a></dd>')
+    b = re.search(r"(\d{2,3})\s*bpm", n, re.I)
+    if b:
+        out += f'<dt>Tempo</dt><dd>{b.group(1)} BPM · <a href="/tools/tap-bpm/">practise with the metronome</a></dd>'
+    return out
 
 
 def build_score(s: dict):
@@ -366,7 +390,7 @@ def build_score(s: dict):
     <h1>{e(s['title'])}</h1>
     <p class="lede">{e(s.get('note') or '')}</p>
     <p class="actions">{' '.join(links)}</p>
-    <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>Solo piano</dd>
+    <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>Solo piano</dd>{score_facts(s)}
     <dt>Licence</dt><dd>Free for personal use and practice</dd><dt>Recording and sync</dt><dd><a href="/licensing/">Licensing for film, TV, adverts, games</a></dd>{f'<dt>Recording</dt><dd>{fmt_date(s["release_date"])}</dd>' if s.get('release_date') else ''}</dl>
     {yt({'id': vid, 'title': s['title'] + ' (performance)'}) if vid else ''}
     {spotify_embed('track', sp) if sp else ''}
@@ -452,13 +476,16 @@ def build_legacy_pages():
         body, meta = legacy(name)
         title, desc = meta["title"], meta["description"]
         if name == "tools":
-            body = ('<section class="band" style="border-top:0"><p class="kicker">Music tools</p>'
-                    '<h2><a href="/tools/key-bpm-finder/">Key &amp; BPM Finder</a></h2>'
-                    '<p class="lede">Find the key, tempo and tuning of any song, from a file or from Spotify or YouTube in another tab. '
-                    'Runs in your browser, nothing is uploaded.</p>'
-                    '<ul class="list"><li><a href="/tools/tap-bpm/">Tap BPM &amp; metronome</a> <i>tap along to count the tempo</i></li>'
-                    '<li><a href="/tools/camelot-wheel/">Camelot wheel</a> <i>keys that mix together</i></li>'
-                    '<li><a href="/tools/key-explorer/">Chords in every key</a> <i>scales, chords, relative keys and a capo chart</i></li></ul></section>') + body
+            title = "Free music tools: key & BPM finder, tap tempo, Camelot wheel - Kimmo Ihanus"
+            desc = "Free music tools that run in your browser: find the key and BPM of a song, tap tempo and metronome, Camelot wheel, chords in every key."
+            body = ('<section class="page-head"><p class="kicker">Tools</p><h1>Free music tools</h1>'
+                    '<p class="lede">Made for players, songwriters and DJs. They run in your browser: no account, no upload.</p></section>'
+                    f'<section class="band" style="border-top:0">{tool_cards()}</section>'
+                    ) + body.replace("<h1", "<h2", 1).replace("</h1>", "</h2>", 1)
+            meta = {**meta, "ld": (meta.get("ld") or []) + [{"@context": "https://schema.org", "@type": "ItemList", "name": "Free music tools",
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "url": SITE + u} for i, (u, t, _, _) in enumerate(TOOLS)]}]}
+            page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
+            continue
         if name == "music":
             title, desc = "Music archive: demos, song stories and SoundCloud - Kimmo Ihanus", "Older songs, demos and the stories behind them."
         page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
@@ -488,7 +515,7 @@ def build_sold_score(s: dict):
     <p class="kicker">Sheet music</p>
     <h1>{e(s['title'])}</h1>
     <p class="lede">{e(s.get('note') or '')}</p>
-    <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>{e(s['instrumentation'])} (two violins, viola, cello, piano)</dd>
+    <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>{e(s['instrumentation'])} (two violins, viola, cello, piano)</dd>{score_facts(s)}
     {f'<dt>Level</dt><dd>{e(s["level"])}</dd>' if s.get('level') else ''}<dt>Edition</dt><dd>Full score and all five parts, one PDF</dd>
     <dt>Performance and recording</dt><dd><a href="/licensing/">Licensing</a></dd></dl>
     <h2>Buy the score and parts</h2><ul class="list">{stores}</ul>
@@ -578,8 +605,7 @@ KB_FAQ = [
 def build_key_bpm():
     faq = "".join(f"<dt>{e(q)}</dt><dd>{a}</dd>" for q, a in KB_FAQ)
     body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
-<section class="page-head"><p class="kicker">Free tool</p><h1>Key &amp; BPM Finder</h1>
-<p class="lede">Find the key, tempo and tuning of any song, from a file or from Spotify or YouTube playing in another tab. Then check the result by ear. Free and private: everything runs in your browser and nothing is uploaded.</p></section>
+{tool_head("/tools/key-bpm-finder/", "Key &amp; BPM Finder", "Find the key, tempo and tuning of any song, from a file or from Spotify or YouTube playing in another tab. Then check the result by ear. Free and private: everything runs in your browser and nothing is uploaded.")}
 
 <section class="kb" id="kb">
   <label class="kb-drop" id="kb-drop" for="kb-input">
@@ -669,6 +695,7 @@ def build_key_bpm():
 <script src="/static/tools/key-bpm/theory.js" defer></script>
 <script src="/static/tools/key-bpm/app.js" defer></script>"""
     ld = [
+        crumbs_ld("/tools/key-bpm-finder/"),
         {"@context": "https://schema.org", "@type": "WebApplication", "name": "Key & BPM Finder",
          "url": f"{SITE}/tools/key-bpm-finder/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)",
          "browserRequirements": "Requires a modern browser with WebAssembly",
@@ -736,12 +763,37 @@ def kslug(pc, mode):
     return f"{t[0].lower()}{acc}-{mode}"
 
 
+TOOLS = [("/tools/key-bpm-finder/", "Key & BPM Finder", "find the key and tempo of a song",
+          "Drop a file or play a song in another tab. Key with a runner-up, BPM, tuning and key changes, checked by ear."),
+         ("/tools/tap-bpm/", "Tap BPM & metronome", "tap along to count the tempo",
+          "Tap along to any song to count its tempo, then practise with the metronome."),
+         ("/tools/camelot-wheel/", "Camelot wheel", "keys that mix together",
+          "Click a key to see which keys mix with it. All 24 keys with Camelot and Open Key codes."),
+         ("/tools/key-explorer/", "Chords in every key", "scales, chords and a capo chart",
+          "The scale and chords of every major and minor key, the relative key, a capo chart and transposing.")]
+
+
+def tool_cards(items=None) -> str:
+    cards = "".join(f'<a class="tool-card" href="{u}"><b>{e(t)}</b><span>{e(long)}</span></a>' for u, t, _, long in (items or TOOLS))
+    return f'<div class="tool-cards">{cards}</div>'
+
+
+def tool_head(path: str, title_html: str, lede: str) -> str:
+    name = next((t for u, t, _, _ in TOOLS if u == path), "")
+    return (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Tools</a> / <span>{e(name)}</span></nav>'
+            f'<section class="page-head"><p class="kicker">Free music tool</p><h1>{title_html}</h1><p class="lede">{lede}</p></section>')
+
+
+def crumbs_ld(path: str) -> dict:
+    name = next((t for u, t, _, _ in TOOLS if u == path), "")
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": SITE + "/tools/"},
+        {"@type": "ListItem", "position": 3, "name": name, "item": SITE + path}]}
+
+
 def tool_links(skip: str) -> str:
-    items = [("/tools/key-bpm-finder/", "Key & BPM Finder", "find the key and tempo of a song"),
-             ("/tools/tap-bpm/", "Tap BPM & metronome", "tap along to count the tempo"),
-             ("/tools/camelot-wheel/", "Camelot wheel", "keys that mix together"),
-             ("/tools/key-explorer/", "Chords in every key", "scales, chords and a capo chart")]
-    li = "".join(f'<li><a href="{u}">{e(t)}</a> <i>{e(d)}</i></li>' for u, t, d in items if u != skip)
+    li = "".join(f'<li><a href="{u}">{e(t)}</a> <i>{e(d)}</i></li>' for u, t, d, _ in TOOLS if u != skip)
     return f'<section class="band text"><p class="label">More free music tools</p><ul class="list">{li}</ul></section>'
 
 
@@ -775,8 +827,7 @@ TAP_FAQ = [
 def build_tap_bpm():
     faq_html, faq_ld = tool_faq(TAP_FAQ)
     body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
-<section class="page-head"><p class="kicker">Free tool</p><h1>Tap BPM</h1>
-<p class="lede">Tap along to any song to count its tempo, then play it back on the metronome. Works with the mouse, the keyboard or a finger.</p></section>
+{tool_head("/tools/tap-bpm/", "Tap BPM", "Tap along to any song to count its tempo, then play it back on the metronome. Works with the mouse, the keyboard or a finger.")}
 <section class="kb">
   <button type="button" class="kb-tap" id="tap-btn"><span class="kb-big" id="tap-bpm">Tap</span><span class="kb-mute" id="tap-info">Tap on every beat, or press any key</span></button>
   <div class="kb-row" style="justify-content:center"><button type="button" class="chip" id="tap-reset">Reset</button><span class="kb-mute" id="tap-detail"></span></div>
@@ -797,7 +848,7 @@ def build_tap_bpm():
 {faq_html}
 {tool_links("/tools/tap-bpm/")}
 <script src="/static/tools/key-bpm/tap.js" defer></script>"""
-    ld = [tool_app("Tap BPM", "/tools/tap-bpm/", "Free tap tempo counter and online metronome. Tap along to a song to find its BPM."), faq_ld]
+    ld = [crumbs_ld("/tools/tap-bpm/"), tool_app("Tap BPM", "/tools/tap-bpm/", "Free tap tempo counter and online metronome. Tap along to a song to find its BPM."), faq_ld]
     page("/tools/tap-bpm/", "Tap BPM: tap tempo counter and online metronome (free)",
          "Tap along to a song to find its BPM, then play it on the metronome. Free, works with mouse, keyboard or touch.", body, ld)
 
@@ -827,8 +878,7 @@ def build_camelot():
         rows.append("<tr>" + "".join(cells) + "</tr>")
     faq_html, faq_ld = tool_faq(CAMELOT_FAQ)
     body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
-<section class="page-head"><p class="kicker">Free tool</p><h1>Camelot wheel</h1>
-<p class="lede">Click a key to see which keys mix with it. Inner ring minor (A), outer ring major (B).</p></section>
+{tool_head("/tools/camelot-wheel/", "Camelot wheel", "Click a key to see which keys mix with it. Inner ring minor (A), outer ring major (B).")}
 <section class="kb kb-camelot">
   <svg id="cw" viewBox="-210 -210 420 420" role="img" aria-label="Camelot wheel"></svg>
   <div class="kb-card"><p class="label">Selected</p><p class="kb-big" id="cw-key">8A</p><p class="kb-sub" id="cw-name">A minor</p>
@@ -844,7 +894,7 @@ def build_camelot():
 {tool_links("/tools/camelot-wheel/")}
 <script src="/static/tools/key-bpm/theory.js" defer></script>
 <script src="/static/tools/key-bpm/camelot.js" defer></script>"""
-    ld = [tool_app("Camelot wheel", "/tools/camelot-wheel/", "Interactive Camelot wheel for harmonic mixing, with Open Key codes and all 24 keys."), faq_ld]
+    ld = [crumbs_ld("/tools/camelot-wheel/"), tool_app("Camelot wheel", "/tools/camelot-wheel/", "Interactive Camelot wheel for harmonic mixing, with Open Key codes and all 24 keys."), faq_ld]
     page("/tools/camelot-wheel/", "Camelot wheel: interactive chart for harmonic mixing",
          "Interactive Camelot wheel. Click a key to see which keys mix with it. All 24 keys with Camelot and Open Key codes.", body, ld)
 
@@ -877,8 +927,7 @@ def build_key_explorer():
         tables.append(f'<h2>Chords in every {mode} key</h2><table><thead><tr><th>Key</th><th>Scale</th><th>Chords ({" ".join(_TRI[mode][1])})</th><th>Relative</th><th>Guitar capo</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
     faq_html, faq_ld = tool_faq(EXPLORER_FAQ)
     body = f"""<link rel="stylesheet" href="/static/tools/key-bpm/tool.css">
-<section class="page-head"><p class="kicker">Free tool</p><h1>Chords in every key</h1>
-<p class="lede">Pick a key to see its scale, its chords, the relative key, a capo chart and how far to transpose. Every major and minor key is in the tables below.</p></section>
+{tool_head("/tools/key-explorer/", "Chords in every key", "Pick a key to see its scale, its chords, the relative key, a capo chart and how far to transpose. Every major and minor key is in the tables below.")}
 <section class="kb">
   <div class="kb-card">
     <div class="kb-row"><select id="kx-tonic" aria-label="Key"></select><select id="kx-mode" aria-label="Major or minor"><option value="major">major</option><option value="minor">minor</option></select>
@@ -897,7 +946,7 @@ def build_key_explorer():
 {tool_links("/tools/key-explorer/")}
 <script src="/static/tools/key-bpm/theory.js" defer></script>
 <script src="/static/tools/key-bpm/explorer.js" defer></script>"""
-    ld = [tool_app("Chords in every key", "/tools/key-explorer/", "Scales, chords, relative keys, capo chart and transposing for every major and minor key."), faq_ld]
+    ld = [crumbs_ld("/tools/key-explorer/"), tool_app("Chords in every key", "/tools/key-explorer/", "Scales, chords, relative keys, capo chart and transposing for every major and minor key."), faq_ld]
     page("/tools/key-explorer/", "Chords in every key: scales, relative minor and capo chart",
          "The chords and scale of every major and minor key, the relative minor or major, a guitar capo chart and a transpose helper. Free.", body, ld)
 
