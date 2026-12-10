@@ -156,14 +156,18 @@ def cover_tile(c: dict, artist: str) -> str:
 
 
 def score_slug(s: dict) -> str:
-    return Path(s["pdf"]).stem
+    return s.get("slug") or Path(s["pdf"]).stem
+
+
+def score_kind(s: dict) -> str:
+    return f'{s.get("instrumentation") or "Solo piano"} · {"score and parts" if s.get("store_only") else "free PDF"}'
 
 
 def score_card(s: dict) -> str:
     slug = score_slug(s)
     return f"""<a class="score" href="/sheet-music/{slug}/">
-  <img src="/static/scores/previews/{slug}.png" alt="First page of the {e(s['title'])} piano score" loading="lazy" width="600" height="776">
-  <span class="cap"><b>{e(s['title'])}</b><i>Solo piano · free PDF</i></span>
+  <img src="/static/scores/previews/{slug}.png" alt="First page of the {e(s['title'])} score" loading="lazy" width="600" height="776">
+  <span class="cap"><b>{e(s['title'])}</b><i>{e(score_kind(s))}</i></span>
 </a>"""
 
 
@@ -204,7 +208,7 @@ def build_home():
     for a in ["cometfall", "kimmo-ihanus", "rotwurm"]:
         videos += [v for v in MEDIA["videos"].get(a, []) if not v["short"]][:1]
 
-    scores = REL["kimmo-ihanus"].get("scores", [])
+    scores = sorted(REL["kimmo-ihanus"].get("scores", []), key=lambda x: (bool(x.get("store_only")), x["title"]))   # free piano scores first
     tiles = ""
     for a in FOCUS:
         img = MEDIA["artist_images"].get(a) or (MEDIA["covers"][a][0]["img"] if MEDIA["covers"].get(a) else "")
@@ -245,7 +249,7 @@ def build_home():
 <section class="band">
   <h2 class="label">Sheet music</h2>
   <div class="scores">{''.join(score_card(s) for s in scores)}</div>
-  <p class="more"><a href="/sheet-music/">Free scores →</a></p>
+  <p class="more"><a href="/sheet-music/">All scores →</a></p>
 </section>
 
 <section class="band text">
@@ -304,22 +308,24 @@ def build_artist(a: str):
 
 
 def build_sheet_music():
-    scores = REL["kimmo-ihanus"].get("scores", [])
-    body = f"""<section class="page-head"><p class="kicker">Free to play</p><h1>Sheet music</h1>
-<p class="lede">Free piano scores of my own pieces. Download, practise, play them your way.</p></section>
+    scores = sorted(REL["kimmo-ihanus"].get("scores", []), key=lambda x: (bool(x.get("store_only")), x["title"]))   # free piano scores first
+    body = f"""<section class="page-head"><p class="kicker">Scores</p><h1>Sheet music</h1>
+<p class="lede">Piano scores of my own pieces are free: download, practise, play them your way. The piano quintets are sold as score and parts.</p></section>
 <section class="band"><div class="scores big">{''.join(score_card(s) for s in scores)}</div></section>
 <section class="band text"><h2 class="label">All scores</h2>
 <table class="disco"><thead><tr><th>Title</th><th>Instrumentation</th><th>Level</th><th>Files</th></tr></thead><tbody>
-{''.join(f'<tr><td><a href="/sheet-music/{score_slug(s)}/">{e(s["title"])}</a></td><td>Solo piano</td><td>{"Intermediate" if "ntermediate" in (s.get("note") or "") else "-"}</td><td>PDF{" · MIDI" if s.get("midi") else ""}</td></tr>' for s in scores)}
+{''.join(f'<tr><td><a href="/sheet-music/{score_slug(s)}/">{e(s["title"])}</a></td><td>{e(s.get("instrumentation") or "Solo piano")}</td><td>{e(s.get("level") or ("Intermediate" if "ntermediate" in (s.get("note") or "") else "-"))}</td><td>{"Score and parts (stores)" if s.get("store_only") else "PDF" + (" · MIDI" if s.get("midi") else "")}</td></tr>' for s in scores)}
 </tbody></table></section>"""
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free piano sheet music by Kimmo Ihanus",
            "hasPart": [{"@type": "MusicComposition", "name": s["title"], "url": f"{SITE}/sheet-music/{score_slug(s)}/"} for s in scores]}]
-    page("/sheet-music/", "Free piano sheet music (PDF) - Kimmo Ihanus", "Free piano sheet music PDFs of Kimmo Ihanus's original pieces, with recordings and MIDI.", body, ld)
+    page("/sheet-music/", "Free piano sheet music (PDF) - Kimmo Ihanus", "Free piano sheet music PDFs of Kimmo Ihanus's original pieces, and piano quintets as score and parts.", body, ld)
     for s in scores:
         build_score(s)
 
 
 def build_score(s: dict):
+    if s.get("store_only"):
+        return build_sold_score(s)
     slug = score_slug(s)
     vid = None
     if s.get("youtube_url"):
@@ -441,6 +447,30 @@ def build_graphics():
              f'<article class="prose"><p class="kicker">Graphics · {fmt_date(fm.get("date",""))}</p><h1>{e(f.stem.capitalize())}</h1>{media}{md(txt)}<p class="more"><a href="/graphics/">All graphics →</a></p></article>')
 
 
+def build_sold_score(s: dict):
+    """Sold scores (piano quintets): preview and store links, no download."""
+    slug = score_slug(s)
+    names = {"musicnotes": "Musicnotes", "arrangeme": "Sheet Music Direct"}
+    stores = "".join(f'<li><a href="{u}">{names.get(k, k)}</a></li>' for k, u in s["store_links"].items())
+    body = f"""<article class="score-page">
+  <div class="score-preview"><img src="/static/scores/previews/{slug}.png" alt="First page of the {e(s['title'])} score" width="600" height="776"></div>
+  <div class="prose">
+    <p class="kicker">Sheet music</p>
+    <h1>{e(s['title'])}</h1>
+    <p class="lede">{e(s.get('note') or '')}</p>
+    <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>{e(s['instrumentation'])} (two violins, viola, cello, piano)</dd>
+    {f'<dt>Level</dt><dd>{e(s["level"])}</dd>' if s.get('level') else ''}<dt>Edition</dt><dd>Full score and all five parts, one PDF</dd>
+    <dt>Performance and recording</dt><dd><a href="/licensing/">Licensing</a></dd></dl>
+    <h2>Buy the score and parts</h2><ul class="list">{stores}</ul>
+  </div>
+</article>"""
+    ld = [{"@context": "https://schema.org", "@type": "MusicComposition", "name": s["title"],
+           "composer": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE},
+           "url": f"{SITE}/sheet-music/{slug}/", "description": s.get("note"), "isAccessibleForFree": False}]
+    page(f"/sheet-music/{slug}/", f"{s['title']} - piano quintet sheet music (score and parts) - Kimmo Ihanus",
+         f"{s['title']} for piano quintet by Kimmo Ihanus: full score and parts.", body, ld)
+
+
 # ---------------------------------------------------------------- licensing (2026-12-10)
 LICENSE_MAIL = "kimmo@superlines.io"
 LICENSE_PIECES = [
@@ -489,6 +519,8 @@ def score_previews():
         doc = fitz.open(pdf)
         pix = doc[0].get_pixmap(matrix=fitz.Matrix(1.0, 1.0))  # ~612x792 at 72 dpi
         pix.save(png)
+    for prev in (ROOT / "public/scores").glob("*.png"):   # store-only scores: preview made by export.py
+        shutil.copy(prev, out / prev.name)
     for mid in (ROOT / "public/scores").glob("*.mid"):
         shutil.copy(mid, DIST / "static/scores" / mid.name)
 

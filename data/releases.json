@@ -4,10 +4,7 @@
   "artists": {
     "cometfall": {
       "name": "Cometfall",
-      "genres": [
-        "alternative rock",
-        "psychedelic rock"
-      ],
+      "genres": ["alternative rock", "psychedelic rock"],
       "spotify": "https://open.spotify.com/artist/2HQ9MRr9LEem4ZTzJM8KsN",
       "website": "https://cometfallmusic.com",
       "same_as": [
@@ -180,18 +177,9 @@
     },
     "napalm-cunt": {
       "name": "Napalm Cunt",
-      "genres": [
-        "death metal",
-        "black metal",
-        "gore metal",
-        "goregrind",
-        "industrial metal"
-      ],
+      "genres": ["death metal", "black metal", "gore metal", "goregrind", "industrial metal"],
       "founded": 2005,
-      "founders": [
-        "Jon Korhonen",
-        "Kimmo Ihanus"
-      ],
+      "founders": ["Jon Korhonen", "Kimmo Ihanus"],
       "spotify": "https://open.spotify.com/artist/68HEecYIedPW8gll8KTpJg",
       "website": "https://napalmcunt.com",
       "same_as": [
@@ -302,10 +290,7 @@
     },
     "kimmo-ihanus": {
       "name": "Kimmo Ihanus",
-      "genres": [
-        "Acoustic guitar",
-        "Instrumental"
-      ],
+      "genres": ["Acoustic guitar", "Instrumental"],
       "spotify": "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
       "website": "https://kimmoihanus.com",
       "same_as": [
@@ -358,6 +343,54 @@
       ],
       "scores": [
         {
+          "title": "A Hundred Wings",
+          "slug": "a-hundred-wings",
+          "store_only": true,
+          "instrumentation": "Piano quintet",
+          "level": "Advanced",
+          "note": "A flowing piece for piano and string quartet in E major (120 bpm, 108 bars, about 3:40). A rocking piano figure sits under a cantabile solo viola and long violin and cello lines. A sketch of mine from 2004, written out for this line-up.",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/GLRzP"
+          },
+          "preview": "/scores/a-hundred-wings.png"
+        },
+        {
+          "title": "After Violet",
+          "slug": "after-violet",
+          "store_only": true,
+          "instrumentation": "Piano quintet",
+          "level": "Advanced",
+          "note": "A long piece for piano and string quartet in A Dorian (111 bpm, 91 bars, about 5 minutes). A driving piano ostinato runs through it, the strings answer with pizzicato and sixteenth-note stabs, and a solo cello line rises over the piano. A sketch of mine from 2004, written out for this line-up.",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/xLRzX"
+          },
+          "preview": "/scores/after-violet.png"
+        },
+        {
+          "title": "Lumesta",
+          "slug": "lumesta",
+          "store_only": true,
+          "instrumentation": "Piano quintet",
+          "level": "Advanced",
+          "note": "A short, song-like piece for piano and string quartet in E minor (98 bpm, 52 bars, about 2:15). A held E in the piano, a cantabile violin line that climbs to a high G, and a quiet ending. A sketch of mine from 2004, written out for this line-up.",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/LLRzp"
+          },
+          "preview": "/scores/lumesta.png"
+        },
+        {
+          "title": "No Dominion",
+          "slug": "no-dominion",
+          "store_only": true,
+          "instrumentation": "Piano quintet",
+          "level": "Intermediate",
+          "note": "A piece for piano and string quartet (two violins, viola, cello) at a steady 125 bpm, 97 bars, about 3:25, ending in B minor. A piano ostinato carries it, the violins are sparse, and the strings add pizzicato. A sketch of mine from 2004, written out for this line-up.",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/cLRzw"
+          },
+          "preview": "/scores/no-dominion.png"
+        },
+        {
           "title": "Orbit",
           "pdf": "/scores/orbit.pdf",
           "label": "Free piano score (PDF)",
@@ -372,6 +405,18 @@
           "release_date": "2026-12-04"
         },
         {
+          "title": "The Gathering",
+          "slug": "the-gathering",
+          "store_only": true,
+          "instrumentation": "Piano quintet",
+          "level": "Advanced",
+          "note": "A dark, driving piece for piano and string quartet in B minor (108 bpm, 66 bars, about 2:30). Running sixteenth notes in the piano, a busy cello and double stops in violin II drive it. A sketch of mine from 2004, written out for this line-up.",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/fLRz4"
+          },
+          "preview": "/scores/the-gathering.png"
+        },
+        {
           "title": "The Invisible Child",
           "pdf": "/scores/the-invisible-child.pdf",
           "label": "Free piano score (PDF)",
@@ -381,6 +426,17 @@
             "arrangeme": "https://www.sheetmusicdirect.com/en-US/se/ID_No/2327550/Product.aspx"
           },
           "release_date": "2026-12-11"
+        },
+        {
+          "title": "Vesper",
+          "pdf": "/scores/vesper.pdf",
+          "label": "Free piano score (PDF)",
+          "note": "A slow solo piano piece in E major. It opens with a low held note, then a flowing theme gradually opens up over a steady left-hand figure. I wrote it in 2008; this is my own piano score of it.",
+          "youtube_url": "https://youtu.be/49qplK-19BY",
+          "store_links": {
+            "musicnotes": "https://www.musicnotes.com/l/9LRzJ"
+          },
+          "release_date": "2026-12-18"
         }
       ]
     }
