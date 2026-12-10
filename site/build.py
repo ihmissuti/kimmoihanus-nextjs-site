@@ -103,6 +103,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
     <a href="https://www.linkedin.com/in/kimmo-ihanus-8175aa56/">LinkedIn</a>
     <a href="https://github.com/ihmissuti">GitHub</a>
     <a href="/work/">Work &amp; CV</a>
+    <a href="/licensing/">Licensing</a>
   </nav>
   <p>Songwriter in Helsinki, Finland.</p>
 </footer>
@@ -291,7 +292,8 @@ def build_artist(a: str):
 <p class="kicker">Music</p><h1>{e(r['name'])}</h1>
 <p class="lede">{e(BLURB.get(a, ''))}</p>
 <dl class="facts"><dt>Genres</dt><dd>{e(', '.join(r['genres']))}</dd><dt>From</dt><dd>Helsinki, Finland</dd>
-<dt>Listen</dt><dd><a href="{r['spotify']}">Spotify</a>{listen}</dd></dl>
+<dt>Listen</dt><dd><a href="{r['spotify']}">Spotify</a>{listen}</dd>
+<dt>Licensing</dt><dd><a href="/licensing/">Film, TV, adverts, games</a></dd></dl>
 {('<div class="videos two">' + ''.join(yt(v) for v in vids) + '</div>') if vids else ''}
 <h2>Discography</h2>
 <table class="disco"><thead><tr><th>Title</th><th>Type</th><th>Released</th></tr></thead><tbody>{up}{rel_rows}</tbody></table>
@@ -337,7 +339,7 @@ def build_score(s: dict):
     <p class="lede">{e(s.get('note') or '')}</p>
     <p class="actions">{' '.join(links)}</p>
     <dl class="facts"><dt>Composer</dt><dd>Kimmo Ihanus</dd><dt>Instrumentation</dt><dd>Solo piano</dd>
-    <dt>Licence</dt><dd>Free for personal use and practice</dd>{f'<dt>Recording</dt><dd>{fmt_date(s["release_date"])}</dd>' if s.get('release_date') else ''}</dl>
+    <dt>Licence</dt><dd>Free for personal use and practice</dd><dt>Recording and sync</dt><dd><a href="/licensing/">Licensing for film, TV, adverts, games</a></dd>{f'<dt>Recording</dt><dd>{fmt_date(s["release_date"])}</dd>' if s.get('release_date') else ''}</dl>
     {yt({'id': vid, 'title': s['title'] + ' (performance)'}) if vid else ''}
     {spotify_embed('track', sp) if sp else ''}
     {f'<h2>Support the work</h2><ul class="list">{stores}</ul>' if stores else ''}
@@ -439,6 +441,43 @@ def build_graphics():
              f'<article class="prose"><p class="kicker">Graphics · {fmt_date(fm.get("date",""))}</p><h1>{e(f.stem.capitalize())}</h1>{media}{md(txt)}<p class="more"><a href="/graphics/">All graphics →</a></p></article>')
 
 
+# ---------------------------------------------------------------- licensing (2026-12-10)
+LICENSE_MAIL = "kimmo@superlines.io"
+LICENSE_PIECES = [
+    # title, what it is, length, listen link
+    ("The Invisible Child", "Solo grand piano, played by Luca Longoni. Calm, flowing, slowly opening up.", "3:00", "https://youtu.be/d33wcsN6h8g"),
+    ("Orbit", "Two steel-string acoustic guitars, played by me. Warm, wistful, unhurried.", "1:54", "https://open.spotify.com/track/0do3zPBiDCDGZqDWtBhKJi"),
+    ("Vesper", "Slow synth instrumental: electric piano, glass, strings and soft drums. Night-time, still. Out 18 Dec 2026.", "3:11", "https://youtu.be/49qplK-19BY"),
+]
+
+
+def build_licensing():
+    mail = f'<a href="mailto:{LICENSE_MAIL}?subject=Licensing">{LICENSE_MAIL}</a>'
+    rows = "".join(f'<tr><td><a href="{u}">{e(t)}</a></td><td>{e(d)}</td><td>{l}</td></tr>' for t, d, l, u in LICENSE_PIECES)
+    bands = "".join(f'<li><a href="/music/{a}/">{e(REL[a]["name"])}</a> <i>{e(BLURB[a])}</i></li>' for a in FOCUS)
+    body = f"""<article class="prose">
+<p class="kicker">Licensing</p><h1>Music for film, TV, adverts and games</h1>
+<p class="lede">My recordings and compositions can be licensed for film, TV, documentaries, adverts, trailers, games and online video. I wrote the music and I clear it directly, so one email covers both the recording and the composition.</p>
+<h2>Instrumentals</h2>
+<table class="disco"><thead><tr><th>Piece</th><th>What it is</th><th>Length</th></tr></thead><tbody>{rows}</tbody></table>
+<p>More piano pieces are being recorded with session musicians. The scores are on <a href="/sheet-music/">Sheet music</a>.</p>
+<h2>Songs</h2>
+<ul class="list">{bands}</ul>
+<p>Every released song of these three can be licensed. Napalm Cunt songs are written with Jon Korhonen, and he is part of any deal for them.</p>
+<h2>How it works</h2>
+<ul class="list">
+<li>Write to {mail} with the project, where it will be shown, the song and the length of the excerpt, the territory and the term, and your budget if you know it.</li>
+<li>You get a written licence and full-quality WAV files. Edits and cut-downs on request.</li>
+<li>I am a member of Teosto, the Finnish performing rights society. The sync fee is agreed directly with me; performance royalties from broadcast are collected by Teosto as usual.</li>
+<li>Making a YouTube video, a stream or a small game? Cometfall and rotwurm songs are free to use with a credit: <a href="https://cometfallmusic.com/free-use/">Cometfall free use</a>, <a href="https://rotwurm.com/free-use/">rotwurm free use</a>.</li>
+</ul>
+</article>"""
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": "Music licensing - Kimmo Ihanus", "url": f"{SITE}/licensing/",
+           "about": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE, "email": LICENSE_MAIL}}]
+    page("/licensing/", "Music licensing for film, TV, adverts and games - Kimmo Ihanus",
+         "License recordings and songs by Kimmo Ihanus, Cometfall, rotwurm and Napalm Cunt for film, TV, adverts, trailers, games and online video.", body, ld)
+
+
 # ---------------------------------------------------------------- assets
 def score_previews():
     import fitz  # PyMuPDF
@@ -467,6 +506,7 @@ def main():
     build_posts()
     build_legacy_pages()
     build_graphics()
+    build_licensing()
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
