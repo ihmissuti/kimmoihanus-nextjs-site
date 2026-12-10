@@ -125,7 +125,7 @@ function chordFor(midi, t) {
 }
 
 // ---------------------------------------------------------------- settings
-const S = { bpm: 100, temp: 0.8, mode: 'note', band: 'sketch', tonic: 'auto', click: false, chords: false };
+const S = { bpm: 100, temp: 0.8, mode: 'extend', band: 'sketch', tonic: 'auto', click: false, chords: false };
 const step = () => 60 / S.bpm / 24; // seconds per grid step (24 per quarter note)
 
 // ---------------------------------------------------------------- sound
@@ -610,18 +610,17 @@ async function init() {
   $('cp-mode').addEventListener('change', (e) => {
     S.mode = e.target.value;
     cancelPlans();
-    if (S.mode === 'none' && !S.chords) $('cp-chords').click(); // chords only needs the chords on
+    if (S.mode === 'none' && !S.chords) $('cp-chords')?.click(); // chords only needs the chords on
     showMode();
   });
   $('cp-continue').addEventListener('click', continueTune);
-  $('cp-chords').addEventListener('click', async () => {
+  $('cp-chords')?.addEventListener('click', async () => {
     S.chords = !S.chords;
     $('cp-chords').classList.toggle('on', S.chords);
     if (S.chords && !CH) await loadChords().catch(() => setStatus('The chord player could not load.'));
     resetChords();
   });
   showMode();
-  $('cp-band').addEventListener('change', (e) => (S.band = e.target.value));
   $('cp-tonic').addEventListener('change', (e) => (S.tonic = e.target.value));
   $('cp-temp').addEventListener('input', (e) => {
     S.temp = +e.target.value;
@@ -646,7 +645,7 @@ async function init() {
     setStatus('The co-player could not load. Reload the page.');
     return;
   }
-  if (!loadLink()) setStatus('Play a note: click a key or use your computer keyboard.');
+  if (!loadLink()) setStatus('Play a few notes: click the keys or use your computer keyboard. Then press Continue.');
   drawRoll();
 }
 init();
