@@ -335,7 +335,9 @@ def build_score(s: dict):
     links = [f'<a class="btn" href="/static/scores/{slug}.pdf" download>Download PDF</a>']
     if s.get("midi"):
         links.append(f'<a class="btn ghost" href="/static/scores/{slug}.mid" download>MIDI</a>')
-    stores = "".join(f'<li><a href="{u}">{n}</a></li>' for k, u in (s.get("store_links") or {}).items()
+    if (s.get("store_links") or {}).get("musescore"):
+        links.append(f'<a class="btn ghost" href="{s["store_links"]["musescore"]}">View on MuseScore</a>')
+    stores = "".join(f'<li><a href="{u}">{n}</a></li>' for k, u in (s.get("store_links") or {}).items() if k != "musescore"
                      for n in [{"musicnotes": "Musicnotes", "arrangeme": "Sheet Music Direct"}.get(k, k)])
     body = f"""<article class="score-page">
   <div class="score-preview"><a href="/static/scores/{slug}.pdf"><img src="/static/scores/previews/{slug}.png" alt="First page of the {e(s['title'])} piano score" width="600" height="776"></a></div>
