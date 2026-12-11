@@ -2,6 +2,14 @@
  "covers": {
   "cometfall": [
    {
+    "title": "Move Me, Great Power",
+    "type": "album",
+    "date": "2026-12-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b2736458af5794c2afadd95233fd",
+    "url": "https://open.spotify.com/album/2BovNpYBE8qWUtWvkdO7eR",
+    "id": "2BovNpYBE8qWUtWvkdO7eR"
+   },
+   {
     "title": "Paper and Hope",
     "type": "album",
     "date": "2026-10-16",
@@ -72,17 +80,17 @@
     "img": "https://i.scdn.co/image/ab67616d0000b2732cd7908f6f7e7bb24ce892f3",
     "url": "https://open.spotify.com/album/2V2RtjCJogOxEIOmyhbXMI",
     "id": "2V2RtjCJogOxEIOmyhbXMI"
-   },
-   {
-    "title": "The Orange Jang",
-    "type": "single",
-    "date": "2026-07-24",
-    "img": "https://i.scdn.co/image/ab67616d0000b27360d2f36f2478d0f8fdc9012f",
-    "url": "https://open.spotify.com/album/5PF7iF1pRArBIyOKM1qg2V",
-    "id": "5PF7iF1pRArBIyOKM1qg2V"
    }
   ],
   "rotwurm": [
+   {
+    "title": "The Inverse Tide",
+    "type": "single",
+    "date": "2026-12-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b2736f2165c24a16073b8321f0d9",
+    "url": "https://open.spotify.com/album/0HvWJBwdbXAQeGtBvFhrtX",
+    "id": "0HvWJBwdbXAQeGtBvFhrtX"
+   },
    {
     "title": "The Wound of Existence",
     "type": "single",
@@ -154,17 +162,17 @@
     "img": "https://i.scdn.co/image/ab67616d0000b273b53e6fa7003c15c250ef60dc",
     "url": "https://open.spotify.com/album/5EtpakaMdrp1sHhsuUBih1",
     "id": "5EtpakaMdrp1sHhsuUBih1"
-   },
-   {
-    "title": "Black Star",
-    "type": "single",
-    "date": "2026-08-28",
-    "img": "https://i.scdn.co/image/ab67616d0000b2733ada12842ea8e84b8002f7ed",
-    "url": "https://open.spotify.com/album/0pJ9lVUtgICS22aTzdYpqE",
-    "id": "0pJ9lVUtgICS22aTzdYpqE"
    }
   ],
   "napalm-cunt": [
+   {
+    "title": "Brutal Ways to Pursue Inspiration",
+    "type": "single",
+    "date": "2026-12-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b273e2d9eb14ba933204d68dcffe",
+    "url": "https://open.spotify.com/album/7g78MxzfH2352tVLC1Hfeb",
+    "id": "7g78MxzfH2352tVLC1Hfeb"
+   },
    {
     "title": "Cadaverial Face Implant",
     "type": "single",
@@ -183,6 +191,22 @@
    }
   ],
   "kimmo-ihanus": [
+   {
+    "title": "800mg (Demo)",
+    "type": "single",
+    "date": "2026-12-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b273d00914643c6315f1ef3cfd9b",
+    "url": "https://open.spotify.com/album/1BAsoT4rXurngO5cZRlcRv",
+    "id": "1BAsoT4rXurngO5cZRlcRv"
+   },
+   {
+    "title": "The Invisible Child",
+    "type": "single",
+    "date": "2026-12-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b2732a94763b6d42fccb5381704b",
+    "url": "https://open.spotify.com/album/5oypLhJgULPU7L0XhFSI7Q",
+    "id": "5oypLhJgULPU7L0XhFSI7Q"
+   },
    {
     "title": "Orbit",
     "type": "single",
@@ -217,6 +241,24 @@
  },
  "videos": {
   "cometfall": [
+   {
+    "id": "W-CJRKmAwdc",
+    "title": "\"Move Me, Great Power\" album by Cometfall out now #albumrelease #alternativerock #newmusic",
+    "date": "2026-12-10",
+    "short": true
+   },
+   {
+    "id": "DSf0klbjUVE",
+    "title": "I Forgot How to Move: the intro riff, living-room jam #cometfall #shorts",
+    "date": "2026-12-10",
+    "short": true
+   },
+   {
+    "id": "6hfwzISpAdQ",
+    "title": "Cometfall - Cosmic Silence (Lyric Video)",
+    "date": "2026-12-10",
+    "short": false
+   },
    {
     "id": "gLGwC9Tj3WE",
     "title": "I keep a fire burning for strangers | Keeper of the Light #cometfall #shorts",
@@ -288,27 +330,15 @@
     "title": "Cometfall \u2014 I Forgot How to Move (glitch jam) | out Dec 4 #shorts",
     "date": "2026-12-03",
     "short": true
-   },
-   {
-    "id": "PGHHm64zT6M",
-    "title": "They'd split you head to heel | Keeper of the Light #cometfall #shorts",
-    "date": "2026-12-02",
-    "short": true
-   },
-   {
-    "id": "YYuI7smMVOc",
-    "title": "Night Drive Rock - Heavy Psych Alt Rock Mix, Part 5/5 | Cometfall",
-    "date": "2026-12-02",
-    "short": false
-   },
-   {
-    "id": "u1KxV6xfoOk",
-    "title": "The 2015 demo, in full \u2014 Now It's My Turn (out Dec 11) #cometfall",
-    "date": "2026-12-02",
-    "short": true
    }
   ],
   "rotwurm": [
+   {
+    "id": "xmoqj5mU3Go",
+    "title": "Snow came early, eighteen-sixty-six | rotwurm - Great Hunger (Lyric Video) #blackmetal",
+    "date": "2026-12-10",
+    "short": false
+   },
    {
     "id": "j-We676fTZQ",
     "title": "what fell becomes the white eruption | The Inverse Tide #blackmetal #shorts",
@@ -392,15 +422,15 @@
     "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 4/5 | rotwurm",
     "date": "2026-12-02",
     "short": false
-   },
-   {
-    "id": "1uq0zb-d0wA",
-    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 3/5 | rotwurm",
-    "date": "2026-12-01",
-    "short": false
    }
   ],
   "kimmo-ihanus": [
+   {
+    "id": "2pFx6J7yI_o",
+    "title": "Cosmic Silence: a song from a dream, back on acoustic guitar #acousticguitar",
+    "date": "2026-12-10",
+    "short": true
+   },
    {
     "id": "My1AoMvUxWA",
     "title": "Buried Elsewhere: a drop-D riff I first wrote on bass #guitar",
@@ -482,12 +512,6 @@
    {
     "id": "d33wcsN6h8g",
     "title": "Kimmo Ihanus - The Invisible Child (solo piano, played by Luca Longoni)",
-    "date": "2026-11-29",
-    "short": false
-   },
-   {
-    "id": "Iw2WCKeHhFY",
-    "title": "Kimmo Ihanus - Sunday Bubble (Demo) (acoustic guitar instrumental)",
     "date": "2026-11-29",
     "short": false
    }

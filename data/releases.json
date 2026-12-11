@@ -1,10 +1,13 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
       "name": "Cometfall",
-      "genres": ["alternative rock", "psychedelic rock"],
+      "genres": [
+        "alternative rock",
+        "psychedelic rock"
+      ],
       "spotify": "https://open.spotify.com/artist/2HQ9MRr9LEem4ZTzJM8KsN",
       "website": "https://cometfallmusic.com",
       "same_as": [
@@ -45,16 +48,17 @@
         }
       ],
       "latest": {
-        "title": "I Forgot How to Move",
-        "type": "single",
-        "date": "2026-12-04"
-      },
-      "next": {
         "title": "Move Me, Great Power",
         "type": "album",
         "date": "2026-12-11"
       },
+      "next": null,
       "released": [
+        {
+          "title": "Move Me, Great Power",
+          "type": "album",
+          "date": "2026-12-11"
+        },
         {
           "title": "I Forgot How to Move",
           "type": "single",
@@ -79,21 +83,9 @@
           "title": "Held Under Light",
           "type": "single",
           "date": "2026-11-06"
-        },
-        {
-          "title": "Paper and Hope",
-          "type": "album",
-          "date": "2026-10-16",
-          "spotify_url": "https://open.spotify.com/album/3y9iOO9TnB2Eqo8YSUgSIT"
         }
       ],
-      "upcoming": [
-        {
-          "title": "Move Me, Great Power",
-          "type": "album",
-          "date": "2026-12-11"
-        }
-      ]
+      "upcoming": []
     },
     "rotwurm": {
       "name": "rotwurm",
@@ -129,16 +121,21 @@
         }
       ],
       "latest": {
-        "title": "The Wound of Existence",
-        "type": "single",
-        "date": "2026-12-04"
-      },
-      "next": {
         "title": "The Inverse Tide",
         "type": "single",
         "date": "2026-12-11"
       },
+      "next": {
+        "title": "Throat of Nothing",
+        "type": "album",
+        "date": "2026-12-18"
+      },
       "released": [
+        {
+          "title": "The Inverse Tide",
+          "type": "single",
+          "date": "2026-12-11"
+        },
         {
           "title": "The Wound of Existence",
           "type": "single",
@@ -163,19 +160,9 @@
           "title": "Passenger",
           "type": "single",
           "date": "2026-10-30"
-        },
-        {
-          "title": "She Grinds",
-          "type": "single",
-          "date": "2026-10-16"
         }
       ],
       "upcoming": [
-        {
-          "title": "The Inverse Tide",
-          "type": "single",
-          "date": "2026-12-11"
-        },
         {
           "title": "Throat of Nothing",
           "type": "album",
@@ -210,9 +197,18 @@
     },
     "napalm-cunt": {
       "name": "Napalm Cunt",
-      "genres": ["death metal", "black metal", "gore metal", "goregrind", "industrial metal"],
+      "genres": [
+        "death metal",
+        "black metal",
+        "gore metal",
+        "goregrind",
+        "industrial metal"
+      ],
       "founded": 2005,
-      "founders": ["Jon Korhonen", "Kimmo Ihanus"],
+      "founders": [
+        "Jon Korhonen",
+        "Kimmo Ihanus"
+      ],
       "spotify": "https://open.spotify.com/artist/68HEecYIedPW8gll8KTpJg",
       "website": "https://napalmcunt.com",
       "same_as": [
@@ -237,17 +233,23 @@
         }
       ],
       "latest": {
-        "title": "Cadaverial Face Implant",
-        "type": "single",
-        "date": "2026-11-20"
-      },
-      "next": {
         "title": "Brutal Ways to Pursue Inspiration",
         "type": "album",
         "date": "2026-12-11",
         "label": "EP"
       },
+      "next": {
+        "title": "Scalpel Psalm",
+        "type": "single",
+        "date": "2027-01-15"
+      },
       "released": [
+        {
+          "title": "Brutal Ways to Pursue Inspiration",
+          "type": "album",
+          "date": "2026-12-11",
+          "label": "EP"
+        },
         {
           "title": "Cadaverial Face Implant",
           "type": "single",
@@ -260,12 +262,6 @@
         }
       ],
       "upcoming": [
-        {
-          "title": "Brutal Ways to Pursue Inspiration",
-          "type": "album",
-          "date": "2026-12-11",
-          "label": "EP"
-        },
         {
           "title": "Scalpel Psalm",
           "type": "single",
@@ -336,7 +332,10 @@
     },
     "kimmo-ihanus": {
       "name": "Kimmo Ihanus",
-      "genres": ["Acoustic guitar", "Instrumental"],
+      "genres": [
+        "Acoustic guitar",
+        "Instrumental"
+      ],
       "spotify": "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
       "website": "https://kimmoihanus.com",
       "same_as": [
@@ -356,17 +355,23 @@
         }
       ],
       "latest": {
-        "title": "Orbit",
-        "type": "single",
-        "date": "2026-12-04",
-        "spotify_url": "https://open.spotify.com/track/0do3zPBiDCDGZqDWtBhKJi"
-      },
-      "next": {
         "title": "The Invisible Child",
         "type": "single",
-        "date": "2026-12-11"
+        "date": "2026-12-11",
+        "spotify_url": "https://open.spotify.com/track/4yb2kqixRvfWagS1aZAuMT"
+      },
+      "next": {
+        "title": "Vesper",
+        "type": "single",
+        "date": "2026-12-18"
       },
       "released": [
+        {
+          "title": "The Invisible Child",
+          "type": "single",
+          "date": "2026-12-11",
+          "spotify_url": "https://open.spotify.com/track/4yb2kqixRvfWagS1aZAuMT"
+        },
         {
           "title": "Orbit",
           "type": "single",
@@ -392,11 +397,6 @@
         }
       ],
       "upcoming": [
-        {
-          "title": "The Invisible Child",
-          "type": "single",
-          "date": "2026-12-11"
-        },
         {
           "title": "Vesper",
           "type": "single",
@@ -505,6 +505,7 @@
             "musicnotes": "https://www.musicnotes.com/l/NNzzX",
             "arrangeme": "https://www.sheetmusicdirect.com/en-US/se/ID_No/2327550/Product.aspx"
           },
+          "spotify_url": "https://open.spotify.com/track/4yb2kqixRvfWagS1aZAuMT",
           "release_date": "2026-12-11"
         },
         {
