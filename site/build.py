@@ -87,6 +87,8 @@ PERSON_PROFILES = [   # his own non-music profiles
     "https://x.com/ihmissuti",
     "https://www.superlines.io/about/",
     "https://soundcloud.com/ihmissuti",
+    "https://www.sheetmusicdirect.com/artist/kimmo-ihanus",   # his composer pages in the score stores
+    "https://www.musicnotes.com/artists/kimmo-ihanus",
 ]
 
 
