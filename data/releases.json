@@ -4,10 +4,7 @@
   "artists": {
     "cometfall": {
       "name": "Cometfall",
-      "genres": [
-        "alternative rock",
-        "psychedelic rock"
-      ],
+      "genres": ["alternative rock", "psychedelic rock"],
       "spotify": "https://open.spotify.com/artist/2HQ9MRr9LEem4ZTzJM8KsN",
       "website": "https://cometfallmusic.com",
       "same_as": [
@@ -197,18 +194,9 @@
     },
     "napalm-cunt": {
       "name": "Napalm Cunt",
-      "genres": [
-        "death metal",
-        "black metal",
-        "gore metal",
-        "goregrind",
-        "industrial metal"
-      ],
+      "genres": ["death metal", "black metal", "gore metal", "goregrind", "industrial metal"],
       "founded": 2005,
-      "founders": [
-        "Jon Korhonen",
-        "Kimmo Ihanus"
-      ],
+      "founders": ["Jon Korhonen", "Kimmo Ihanus"],
       "spotify": "https://open.spotify.com/artist/68HEecYIedPW8gll8KTpJg",
       "website": "https://napalmcunt.com",
       "same_as": [
@@ -332,17 +320,15 @@
     },
     "kimmo-ihanus": {
       "name": "Kimmo Ihanus",
-      "genres": [
-        "Acoustic guitar",
-        "Instrumental"
-      ],
+      "genres": ["Acoustic guitar", "Instrumental"],
       "spotify": "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
       "website": "https://kimmoihanus.com",
       "same_as": [
         "https://kimmoihanus.com",
         "https://open.spotify.com/artist/7jbBgUvcbRDUEcDH3BQ8Lf",
         "https://music.apple.com/artist/kimmo-ihanus/6834946292",
-        "https://www.youtube.com/@kimmoihanus"
+        "https://www.youtube.com/@kimmoihanus",
+        "https://www.wikidata.org/wiki/Q142532353"
       ],
       "stores": [
         {
