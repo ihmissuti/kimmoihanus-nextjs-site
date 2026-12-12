@@ -74,6 +74,60 @@ def jsonld(obj) -> str:
     return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
 
 
+# ---------------------------------------------------------------- one Person entity (2026-12-12)
+# Every page points at the same @id, so Google joins the founder (LinkedIn, Superlines, GitHub)
+# and the musician (Spotify, YouTube, the bands) into one person. Person sameAs lists only his own
+# profiles; band profiles go on the MusicGroups in memberOf. Built from releases.json, so new
+# profile links (Wikidata, MusicBrainz, Apple Music) show up without editing this file.
+PERSON_ID = SITE + "/#person"
+PERSON_REF = {"@type": "Person", "@id": PERSON_ID, "name": "Kimmo Ihanus", "url": SITE + "/"}
+PERSON_PROFILES = [   # his own non-music profiles
+    "https://www.linkedin.com/in/kimmo-ihanus-8175aa56/",
+    "https://github.com/ihmissuti",
+    "https://x.com/ihmissuti",
+    "https://www.superlines.io/about/",
+    "https://soundcloud.com/ihmissuti",
+]
+
+
+def person_same_as() -> list:
+    own = [u for u in REL["kimmo-ihanus"].get("same_as", []) if host(u) != host(SITE)]
+    return list(dict.fromkeys(PERSON_PROFILES + own))
+
+
+def music_groups() -> list:
+    groups = []
+    for a in FOCUS + [x for x in OTHER if x != "kimmo-ihanus"]:
+        r = REL.get(a) or {}
+        same = list(r.get("same_as") or [])
+        if not same and OTHER_SPOTIFY.get(a):
+            same = [OTHER_SPOTIFY[a]]
+        if not same:      # no public profile yet (halogeist): not listed
+            continue
+        g = {"@type": "MusicGroup", "name": r.get("name") or a, "sameAs": same,
+             "foundingLocation": {"@type": "Place", "name": "Helsinki, Finland"}}
+        if r.get("website"):
+            g["url"] = r["website"]
+        if r.get("genres"):
+            g["genre"] = r["genres"]
+        founders = [{"@id": PERSON_ID}]
+        for f in r.get("founders") or []:
+            if "ihanus" not in str(f).lower():
+                founders.insert(0, {"@type": "Person", "name": f if isinstance(f, str) else f.get("name")})
+        if r.get("founded"):
+            g["foundingDate"] = str(r["founded"])
+        g["founder"] = founders if len(founders) > 1 else founders[0]
+        groups.append(g)
+    return groups
+
+
+def person_ld(extra: dict | None = None) -> dict:
+    d = {"@context": "https://schema.org", "@type": "Person", "@id": PERSON_ID, "name": "Kimmo Ihanus", "url": SITE + "/",
+         "sameAs": person_same_as()}
+    d.update(extra or {})
+    return d
+
+
 def page(path: str, title: str, desc: str, body: str, ld: list | None = None, dark: bool = True, as_file: bool = False, in_sitemap: bool = True) -> None:
     canonical = SITE + quote(path)
     nav = "".join(
@@ -290,9 +344,8 @@ def build_home():
 </section>
 """
     ld = [{
-        "@context": "https://schema.org", "@type": "Person", "name": "Kimmo Ihanus", "url": SITE,
-        "jobTitle": "Songwriter", "homeLocation": {"@type": "Place", "name": "Helsinki, Finland"},
-        "sameAs": REL["kimmo-ihanus"]["same_as"],
+        **person_ld({"jobTitle": ["Songwriter", "Composer", "Co-Founder and CTO"],
+                     "homeLocation": {"@type": "Place", "name": "Helsinki, Finland"}}),
     }]
     page("/", "Kimmo Ihanus - songwriter, Helsinki", "Songwriter in Helsinki. Cometfall, rotwurm, Napalm Cunt, instrumentals and free piano sheet music.", body, ld)
 
@@ -408,7 +461,7 @@ def build_score(s: dict):
     {f'<h2>Support the work</h2><ul class="list">{stores}</ul>' if stores else ''}
   </div>
 </article>"""
-    ld = [{"@context": "https://schema.org", "@type": "MusicComposition", "name": s["title"], "composer": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE},
+    ld = [{"@context": "https://schema.org", "@type": "MusicComposition", "name": s["title"], "composer": PERSON_REF,
            "url": f"{SITE}/sheet-music/{slug}/", "musicalKey": None, "description": s.get("note"),
            "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{SITE}/static/scores/{slug}.pdf", "encodingFormat": "application/pdf"},
            "isAccessibleForFree": True}]
@@ -475,7 +528,7 @@ def build_posts():
 <p class="more"><a href="/posts/">All posts →</a></p>
 </article>"""
         ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p.get("date"),
-               "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}, "url": f"{SITE}/posts/{quote(p['slug'])}",
+               "author": PERSON_REF, "url": f"{SITE}/posts/{quote(p['slug'])}",
                **({"description": p["description"]} if p.get("description") else {})}]
         page(f"/posts/{p['slug']}", p["title"] + " - Kimmo Ihanus", p.get("description") or p["title"], body, ld, as_file=True, in_sitemap=not is_hidden(p))
     items = "".join(f"""<item><title>{e(p['title'])}</title><link>{SITE}/posts/{quote(p['slug'])}</link><guid>{SITE}/posts/{quote(p['slug'])}</guid><pubDate>{p.get('date','')}</pubDate>{f"<description>{e(p['description'])}</description>" if p.get('description') else ''}</item>""" for p in shown)
@@ -486,6 +539,9 @@ def build_legacy_pages():
     for name, path in [("about", "/about/"), ("cv", "/work/"), ("music", "/music/archive/")]:
         body, meta = legacy(name)
         title, desc = meta["title"], meta["description"]
+        if name == "about":   # profile links and bands come from releases.json (person_ld), the rest from about.meta.json
+            meta["ld"] = [person_ld({k: v for k, v in x.items() if k not in ("@context", "@type", "@id", "name", "url", "sameAs", "memberOf")})
+                          | {"memberOf": music_groups()} if x.get("@type") == "Person" else x for x in meta.get("ld", [])]
         if name == "music":
             title, desc = "Music archive: demos, song stories and SoundCloud - Kimmo Ihanus", "Older songs, demos and the stories behind them."
         page(path, title, desc, f'<div class="legacy">{body}</div>', meta.get("ld"))
@@ -522,7 +578,7 @@ def build_sold_score(s: dict):
   </div>
 </article>"""
     ld = [{"@context": "https://schema.org", "@type": "MusicComposition", "name": s["title"],
-           "composer": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE},
+           "composer": PERSON_REF,
            "url": f"{SITE}/sheet-music/{slug}/", "description": s.get("note"), "isAccessibleForFree": False}]
     page(f"/sheet-music/{slug}/", f"{s['title']} - piano quintet sheet music (score and parts) - Kimmo Ihanus",
          f"{s['title']} for piano quintet by Kimmo Ihanus: full score and parts.", body, ld)
@@ -701,7 +757,7 @@ def build_key_bpm():
          "browserRequirements": "Requires a modern browser with WebAssembly",
          "description": "Free key, BPM and tuning finder that runs in the browser. The audio is not uploaded. Shows a runner-up key, a confidence level, half and double tempo, key changes, a click track and a tuned drone to check the result by ear.",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-         "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}},
+         "author": PERSON_REF},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in KB_FAQ]},
     ]
@@ -819,7 +875,7 @@ def tool_faq(items):
 def tool_app(name, path, desc):
     return {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": f"{SITE}{path}",
             "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "description": desc,
-            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Kimmo Ihanus", "url": SITE}}
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": PERSON_REF}
 
 
 TAP_FAQ = [
