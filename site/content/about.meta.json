@@ -1,6 +1,6 @@
 {
   "title": "About Kimmo Ihanus",
-  "description": "Kimmo Ihanus — Helsinki songwriter behind Cometfall and rotwurm, and co-founder & CTO of Superlines.",
+  "description": "Kimmo Ihanus: Helsinki-based tech entrepreneur, growth marketer and songwriter. Co-founder of Superlines; Cometfall, rotwurm, Napalm Cunt and classical sheet music.",
   "ld": [
     {
       "@context": "https://schema.org",
@@ -9,14 +9,21 @@
       "name": "Kimmo Ihanus",
       "url": "https://kimmoihanus.com/about",
       "image": "https://kimmoihanus.com/emo.png",
-      "description": "Co-founder at Superlines (AI Search Intelligence Platform) and AI Native Growth at F-Secure. Songwriting since 2005; main projects Cometfall and rotwurm.",
-      "jobTitle": ["Co-Founder", "AI Native Growth", "Songwriter"],
+      "description": "Helsinki-based tech entrepreneur, growth marketer and songwriter. Co-founder and CTO of Superlines (AI search intelligence platform), AI-native growth engineering at F-Secure. Music as Cometfall, rotwurm, Napalm Cunt and classical sheet music under his own name.",
+      "jobTitle": ["Co-Founder and CTO", "AI-Native Growth Engineering", "Songwriter", "Composer"],
       "email": "kimmo@superlines.io",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Superlines",
-        "url": "https://www.superlines.io"
-      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Superlines",
+          "url": "https://www.superlines.io"
+        },
+        {
+          "@type": "Organization",
+          "name": "F-Secure",
+          "url": "https://www.f-secure.com"
+        }
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Helsinki",
@@ -185,7 +192,7 @@
           "name": "Who is Kimmo Ihanus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kimmo Ihanus is a Helsinki songwriter and technical founder. He is the songwriter behind Cometfall and rotwurm, also releases as Amzart, Napalm Cunt, erizou and halogeist, and is co-founder and CTO of Superlines."
+            "text": "Kimmo Ihanus is a Helsinki-based tech entrepreneur, growth marketer and songwriter. He co-founded Superlines, an AI search intelligence platform, works on AI-native growth engineering at F-Secure, and releases music as Cometfall, rotwurm, Napalm Cunt (with Jon Korhonen) and classical sheet music under his own name."
           }
         },
         {
