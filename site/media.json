@@ -242,6 +242,42 @@
  "videos": {
   "cometfall": [
    {
+    "id": "wdm5MTl9gx8",
+    "title": "'Now It's My Turn' - my turn to be given  to, my turn to be given up.",
+    "date": "2026-12-12",
+    "short": true
+   },
+   {
+    "id": "dHr7nS9j3lM",
+    "title": "Now it's my turn | Move Me, Great Power out today \u2014 Cometfall #shorts",
+    "date": "2026-12-11",
+    "short": true
+   },
+   {
+    "id": "I_fZP0aC8Xo",
+    "title": "Cometfall \u2014 Move Me, Great Power (OUT NOW) | I Forgot How to Move #shorts",
+    "date": "2026-12-11",
+    "short": true
+   },
+   {
+    "id": "ZYhxu-oxKvk",
+    "title": "Cometfall - Move Me, Great Power (full album, part 3 of 3)",
+    "date": "2026-12-11",
+    "short": false
+   },
+   {
+    "id": "L70FTjgtLPQ",
+    "title": "Cometfall - Move Me, Great Power (full album, part 2 of 3)",
+    "date": "2026-12-11",
+    "short": false
+   },
+   {
+    "id": "r-Yxv4YHoLw",
+    "title": "Cometfall - Move Me, Great Power (full album, part 1 of 3)",
+    "date": "2026-12-11",
+    "short": false
+   },
+   {
     "id": "W-CJRKmAwdc",
     "title": "\"Move Me, Great Power\" album by Cometfall out now #albumrelease #alternativerock #newmusic",
     "date": "2026-12-10",
@@ -294,45 +330,27 @@
     "title": "I forgot how to move \u2014 living-room jam | Cometfall #shorts",
     "date": "2026-12-05",
     "short": true
-   },
-   {
-    "id": "mib7AENJMzA",
-    "title": "Cometfall - Held Under Light (Lyric Visualizer)",
-    "date": "2026-12-04",
-    "short": false
-   },
-   {
-    "id": "I1Vng3sW0fM",
-    "title": "Crowned in the victories of dead men | I Forgot How to Move #cometfall #shorts",
-    "date": "2026-12-04",
-    "short": true
-   },
-   {
-    "id": "KD5ZmS4GX9M",
-    "title": "Cometfall \u2014 I Forgot How to Move (OUT NOW) #shorts",
-    "date": "2026-12-04",
-    "short": true
-   },
-   {
-    "id": "zChCYx25ncQ",
-    "title": "\"I Forgot How to Move\" out now \u2014 album Dec 11 \u2014 Cometfall",
-    "date": "2026-12-03",
-    "short": true
-   },
-   {
-    "id": "9_DAHZDjMJw",
-    "title": "I Forgot How to Move",
-    "date": "2026-12-03",
-    "short": false
-   },
-   {
-    "id": "ztatuaHJ_Fo",
-    "title": "Cometfall \u2014 I Forgot How to Move (glitch jam) | out Dec 4 #shorts",
-    "date": "2026-12-03",
-    "short": true
    }
   ],
   "rotwurm": [
+   {
+    "id": "bTP89EEi-GA",
+    "title": "What fell becomes the white eruption | rotwurm - The Inverse Tide #deathmetal #shorts",
+    "date": "2026-12-11",
+    "short": true
+   },
+   {
+    "id": "te465OL6Y3E",
+    "title": "Time bends into the throat of nothing | rotwurm - The Inverse Tide (Music Video) #deathmetal",
+    "date": "2026-12-11",
+    "short": false
+   },
+   {
+    "id": "Br0CLPHVuBM",
+    "title": "Tottele, noita. Olen herrasi | rotwurm #blackmetal #shorts",
+    "date": "2026-12-11",
+    "short": true
+   },
    {
     "id": "xmoqj5mU3Go",
     "title": "Snow came early, eighteen-sixty-six | rotwurm - Great Hunger (Lyric Video) #blackmetal",
@@ -404,27 +422,15 @@
     "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 5/5 | rotwurm",
     "date": "2026-12-03",
     "short": false
-   },
-   {
-    "id": "Pzw-9HKfdn0",
-    "title": "plague-pit dread | Under the Houses #blackmetal #shorts",
-    "date": "2026-12-03",
-    "short": true
-   },
-   {
-    "id": "4iO8GFok6LA",
-    "title": "Warm slime in my eyes | War Slime #doommetal #shorts",
-    "date": "2026-12-02",
-    "short": true
-   },
-   {
-    "id": "nqfVSX-mhb0",
-    "title": "Finnish Black Metal - Pagan Black Metal Mix, Part 4/5 | rotwurm",
-    "date": "2026-12-02",
-    "short": false
    }
   ],
   "kimmo-ihanus": [
+   {
+    "id": "Cp7eoBzI3kE",
+    "title": "Force Feed the Cat: jamming over my 2014 demo #guitar",
+    "date": "2026-12-11",
+    "short": true
+   },
    {
     "id": "2pFx6J7yI_o",
     "title": "Cosmic Silence: a song from a dream, back on acoustic guitar #acousticguitar",
@@ -508,12 +514,6 @@
     "title": "Lullaby for the Worm, a 2015 home recording #acousticguitar",
     "date": "2026-11-30",
     "short": true
-   },
-   {
-    "id": "d33wcsN6h8g",
-    "title": "Kimmo Ihanus - The Invisible Child (solo piano, played by Luca Longoni)",
-    "date": "2026-11-29",
-    "short": false
    }
   ]
  },
