@@ -187,6 +187,7 @@ def page(path: str, title: str, desc: str, body: str, ld: list | None = None, da
 # Same tracking the Next.js site had (pages/_document.js): Simple Analytics,
 # console-chat and the AI Search Index pixel.
 TRACKING = """<script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "857e1bd3ce42421c89f5ada106fe0e41"}'></script>
 <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade"></noscript>
 <script src="https://cdn.jsdelivr.net/gh/ihmissuti/console-chat/scripts/dist/console-chat-min.js"></script>
 <script>(function(){var img=new Image(1,1);var params="tid=sl_bt_oayse5b51usyrtcp1rt06e648s6a9zgi&url="+encodeURIComponent(window.location.href);if(document.referrer)params+="&ref="+encodeURIComponent(document.referrer);img.src="https://api.aisearchindex.com/api/pixel?"+params;img.style.cssText="position:absolute;left:-9999px;visibility:hidden";img.alt="";document.body.appendChild(img);})();</script>

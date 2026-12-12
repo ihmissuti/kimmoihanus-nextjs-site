@@ -40,3 +40,7 @@ public/sitemap.xml
 .vercel
 site/dist/
 .pylib/
+
+# private/local files that must never be published
+*.xlsx
+.playwright-cli/
