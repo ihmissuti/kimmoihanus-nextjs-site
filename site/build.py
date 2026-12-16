@@ -590,7 +590,7 @@ def build_sold_score(s: dict):
 # ---------------------------------------------------------------- licensing (2026-12-10)
 LICENSE_MAIL = "kimmo@superlines.io"
 LICENSE_PIECES = [
-    # title, what it is, length, listen link
+    # title, what it is, length, listen link until the piece is on Spotify (then build_licensing uses the Spotify link)
     ("The Invisible Child", "Solo grand piano, played by Luca Longoni. Calm, flowing, slowly opening up.", "3:00", "https://youtu.be/d33wcsN6h8g"),
     ("Orbit", "Two steel-string acoustic guitars, played by me. Warm, wistful, unhurried.", "1:54", "https://open.spotify.com/track/0do3zPBiDCDGZqDWtBhKJi"),
     ("Vesper", "Slow synth instrumental: electric piano, glass, strings and soft drums. Night-time, still. Out 18 Dec 2026.", "3:11", "https://youtu.be/49qplK-19BY"),
@@ -599,7 +599,8 @@ LICENSE_PIECES = [
 
 def build_licensing():
     mail = f'<a href="mailto:{LICENSE_MAIL}?subject=Licensing">{LICENSE_MAIL}</a>'
-    rows = "".join(f'<tr><td><a href="{u}">{e(t)}</a></td><td>{e(d)}</td><td>{l}</td></tr>' for t, d, l, u in LICENSE_PIECES)
+    spotify = {r["title"]: r["spotify_url"] for r in REL["kimmo-ihanus"]["released"] if r.get("spotify_url")}
+    rows = "".join(f'<tr><td><a href="{spotify.get(t, u)}">{e(t)}</a></td><td>{e(d)}</td><td>{l}</td></tr>' for t, d, l, u in LICENSE_PIECES)
     bands = "".join(f'<li><a href="/music/{a}/">{e(REL[a]["name"])}</a> <i>{e(BLURB[a])}</i></li>' for a in FOCUS)
     body = f"""<article class="prose">
 <p class="kicker">Licensing</p><h1>Music for film, TV, adverts and games</h1>
