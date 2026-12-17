@@ -258,40 +258,50 @@ def posts(limit=None):
 
 # ---------------------------------------------------------------- pages
 def build_home():
-    cf = REL["cometfall"]
-    latest = cf["latest"]
-    cf_cover = next((c for c in MEDIA["covers"]["cometfall"] if c["title"].lower() == latest["title"].lower()), MEDIA["covers"]["cometfall"][0])
-    nxt = cf.get("next") or {}
-    # Hero = site/pinned.json (a track chosen by hand, Kimmo 2026-12-10); no pin -> the latest
-    # release's own clip (media.py cuts it); no clip yet -> its cover.
+    # Front page leads with Kimmo's own name: his latest piece, then the sheet music (Kimmo 2026-12-17,
+    # after Cometfall and rotwurm were paused: "it's just the matter of what we put front"). The band
+    # projects moved down the page. site/pinned.json, when present, still overrides the hero by hand.
+    me = REL["kimmo-ihanus"]
+    latest = me["latest"]
+    my_covers = MEDIA["covers"].get("kimmo-ihanus", [])
+    cf_cover = next((c for c in my_covers if c["title"].lower() == latest["title"].lower()), my_covers[0])
+    nxt = me.get("next") or {}
+    kicker_artist = "Kimmo Ihanus"
+    hero = MEDIA.get("hero") or {}
     pin_file = HERE / "pinned.json"
     if pin_file.exists():
         pin = json.loads(pin_file.read_text())
         latest = {"title": pin["title"], "date": pin["date"]}
         cf_cover = {"img": pin["cover"], "id": pin["spotify_album_id"]}
         hero = {"title": pin["title"], "src": pin.get("loop")}
-        kicker_artist = pin.get("artist", "Cometfall")
-    else:
-        hero = MEDIA.get("hero") or {}
-        kicker_artist = "Cometfall"
+        kicker_artist = pin.get("artist", "Kimmo Ihanus")
     if hero.get("src") and hero.get("title", "").lower() == latest["title"].lower():
         hero_media = (f'<video src="{e(hero["src"])}" poster="{cf_cover["img"]}" autoplay muted loop playsinline '
                       f'aria-label="Clip from {e(latest["title"])}"></video>')
     else:
         hero_media = f'<img src="{cf_cover["img"]}" alt="{e(latest["title"])} cover" class="hero-cover">'
 
-    # newest covers across the focus projects + instrumentals
-    covers = []
-    for a in FOCUS + ["kimmo-ihanus"]:
-        for c in MEDIA["covers"].get(a, [])[:4]:
-            covers.append((c, a))
-    covers.sort(key=lambda x: x[0]["date"], reverse=True)
+    scores = sorted(me.get("scores", []), key=lambda x: (bool(x.get("store_only")), x["title"]))   # free piano scores first
+    # the hero piece's own score, when there is one
+    hero_score = next((sc for sc in scores if sc["title"].lower() == latest["title"].lower()), None)
+    score_line = (f'<p class="next"><a href="/sheet-music/{score_slug(hero_score)}/">'
+                  f'{"Sheet music" if hero_score.get("store_only") else "Free piano score"} for this piece →</a></p>') if hero_score else ""
+    next_line = (f'<p class="next">Next: <b>{e(nxt.get("title",""))}</b> · {nxt.get("type","")} · {fmt_date(nxt.get("date",""))}</p>'
+                 if nxt.get("title") else "")
+
+    # newest covers: his own releases first, then the band projects
+    covers = [(c, "kimmo-ihanus") for c in my_covers[:4]]
+    band = []
+    for a in FOCUS:
+        for c in MEDIA["covers"].get(a, [])[:2]:
+            band.append((c, a))
+    band.sort(key=lambda x: x[0]["date"], reverse=True)
+    covers += band
 
     videos = []
-    for a in ["cometfall", "kimmo-ihanus", "rotwurm"]:
+    for a in ["kimmo-ihanus", "cometfall", "rotwurm"]:
         videos += [v for v in MEDIA["videos"].get(a, []) if not v["short"]][:1]
 
-    scores = sorted(REL["kimmo-ihanus"].get("scores", []), key=lambda x: (bool(x.get("store_only")), x["title"]))   # free piano scores first
     tiles = ""
     for a in FOCUS:
         img = MEDIA["artist_images"].get(a) or (MEDIA["covers"][a][0]["img"] if MEDIA["covers"].get(a) else "")
@@ -309,24 +319,9 @@ def build_home():
     <p class="kicker">{e(kicker_artist)} · {fmt_date(latest['date'])}</p>
     <h1>{e(latest['title'])}</h1>
     {spotify_embed('album', cf_cover['id'])}
-    <p class="next">Next: <b>{e(nxt.get('title',''))}</b> · {nxt.get('type','')} · {fmt_date(nxt.get('date',''))}</p>
+    {score_line}
+    {next_line}
   </div>
-</section>
-
-<section class="band">
-  <h2 class="label">Projects</h2>
-  <div class="projects">{tiles}</div>
-  <p class="more"><a href="/music/">All projects and releases →</a></p>
-</section>
-
-<section class="band">
-  <h2 class="label">Latest releases</h2>
-  <div class="covers">{''.join(cover_tile(c, a) for c, a in covers[:8])}</div>
-</section>
-
-<section class="band">
-  <h2 class="label">Watch</h2>
-  <div class="videos">{''.join(yt(v) for v in videos)}</div>
 </section>
 
 <section class="band">
@@ -336,9 +331,25 @@ def build_home():
 </section>
 
 <section class="band">
+  <h2 class="label">Latest releases</h2>
+  <div class="covers">{''.join(cover_tile(c, a) for c, a in covers[:8])}</div>
+</section>
+
+<section class="band">
   <h2 class="label">Free music tools</h2>
   {tool_cards()}
   <p class="more"><a href="/tools/">All tools →</a></p>
+</section>
+
+<section class="band">
+  <h2 class="label">Watch</h2>
+  <div class="videos">{''.join(yt(v) for v in videos)}</div>
+</section>
+
+<section class="band">
+  <h2 class="label">Band projects</h2>
+  <div class="projects">{tiles}</div>
+  <p class="more"><a href="/music/">All projects and releases →</a></p>
 </section>
 
 <section class="band text">
@@ -350,7 +361,7 @@ def build_home():
         **person_ld({"jobTitle": ["Songwriter", "Composer", "Co-Founder and CTO"],
                      "homeLocation": {"@type": "Place", "name": "Helsinki, Finland"}}),
     }]
-    page("/", "Kimmo Ihanus - songwriter, Helsinki", "Songwriter in Helsinki. Cometfall, rotwurm, Napalm Cunt, instrumentals and free piano sheet music.", body, ld)
+    page("/", "Kimmo Ihanus - songwriter and composer, Helsinki", "Songwriter and composer in Helsinki. Piano pieces and instrumentals, free piano sheet music, piano quintet scores and free music tools.", body, ld)
 
 
 def build_music():
