@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-19",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
@@ -121,16 +121,21 @@
         }
       ],
       "latest": {
-        "title": "The Inverse Tide",
-        "type": "single",
-        "date": "2026-12-11"
-      },
-      "next": {
         "title": "Throat of Nothing",
         "type": "album",
         "date": "2026-12-18"
       },
+      "next": {
+        "title": "Rooms of Light",
+        "type": "single",
+        "date": "2027-01-15"
+      },
       "released": [
+        {
+          "title": "Throat of Nothing",
+          "type": "album",
+          "date": "2026-12-18"
+        },
         {
           "title": "The Inverse Tide",
           "type": "single",
@@ -155,19 +160,9 @@
           "title": "Great Hunger",
           "type": "single",
           "date": "2026-11-06"
-        },
-        {
-          "title": "Passenger",
-          "type": "single",
-          "date": "2026-10-30"
         }
       ],
       "upcoming": [
-        {
-          "title": "Throat of Nothing",
-          "type": "album",
-          "date": "2026-12-18"
-        },
         {
           "title": "Rooms of Light",
           "type": "single",
@@ -356,17 +351,19 @@
         }
       ],
       "latest": {
-        "title": "The Invisible Child",
-        "type": "single",
-        "date": "2026-12-11",
-        "spotify_url": "https://open.spotify.com/track/4yb2kqixRvfWagS1aZAuMT"
-      },
-      "next": {
         "title": "Vesper",
         "type": "single",
-        "date": "2026-12-18"
+        "date": "2026-12-18",
+        "spotify_url": "https://open.spotify.com/track/0YJMdEpJoxVh9zYFpCRFVZ"
       },
+      "next": null,
       "released": [
+        {
+          "title": "Vesper",
+          "type": "single",
+          "date": "2026-12-18",
+          "spotify_url": "https://open.spotify.com/track/0YJMdEpJoxVh9zYFpCRFVZ"
+        },
         {
           "title": "The Invisible Child",
           "type": "single",
@@ -397,13 +394,7 @@
           "spotify_url": "https://open.spotify.com/track/7yOyuX15JP7lkhPloHBj14"
         }
       ],
-      "upcoming": [
-        {
-          "title": "Vesper",
-          "type": "single",
-          "date": "2026-12-18"
-        }
-      ],
+      "upcoming": [],
       "scores": [
         {
           "title": "A Hundred Wings",
@@ -521,6 +512,7 @@
             "musicnotes": "https://www.musicnotes.com/l/9LRzJ",
             "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339557/Product.aspx"
           },
+          "spotify_url": "https://open.spotify.com/track/0YJMdEpJoxVh9zYFpCRFVZ",
           "release_date": "2026-12-18"
         }
       ]
