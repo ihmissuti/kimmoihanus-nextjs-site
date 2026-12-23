@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
@@ -365,12 +365,6 @@
           "spotify_url": "https://open.spotify.com/track/0YJMdEpJoxVh9zYFpCRFVZ"
         },
         {
-          "title": "The Invisible Child",
-          "type": "single",
-          "date": "2026-12-11",
-          "spotify_url": "https://open.spotify.com/track/4yb2kqixRvfWagS1aZAuMT"
-        },
-        {
           "title": "Orbit",
           "type": "single",
           "date": "2026-12-04",
@@ -487,19 +481,6 @@
             "arrangeme": "https://www.sheetmusicdirect.com/se/ID_No/2339580/Product.aspx"
           },
           "preview": "/scores/the-gathering.png"
-        },
-        {
-          "title": "The Invisible Child",
-          "pdf": "/scores/the-invisible-child.pdf",
-          "label": "Free piano score (PDF)",
-          "youtube_url": "https://youtu.be/d33wcsN6h8g",
-          "store_links": {
-            "musescore": "https://musescore.com/user/129626340/scores/41739522",
-            "musicnotes": "https://www.musicnotes.com/l/NNzzX",
-            "arrangeme": "https://www.sheetmusicdirect.com/en-US/se/ID_No/2327550/Product.aspx"
-          },
-          "spotify_url": "https://open.spotify.com/track/4yb2kqixRvfWagS1aZAuMT",
-          "release_date": "2026-12-11"
         },
         {
           "title": "Vesper",
