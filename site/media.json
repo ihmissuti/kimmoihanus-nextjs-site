@@ -1,5 +1,87 @@
 {
  "covers": {
+  "cometfall": [
+   {
+    "title": "Move Me, Great Power",
+    "type": "album",
+    "date": "2026-12-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b2736458af5794c2afadd95233fd",
+    "url": "https://open.spotify.com/album/2BovNpYBE8qWUtWvkdO7eR",
+    "id": "2BovNpYBE8qWUtWvkdO7eR"
+   },
+   {
+    "title": "Paper and Hope",
+    "type": "album",
+    "date": "2026-10-16",
+    "img": "https://i.scdn.co/image/ab67616d0000b273accb136230bcd1873dd9b601",
+    "url": "https://open.spotify.com/album/3y9iOO9TnB2Eqo8YSUgSIT",
+    "id": "3y9iOO9TnB2Eqo8YSUgSIT"
+   },
+   {
+    "title": "Buried Elsewhere",
+    "type": "album",
+    "date": "2026-08-14",
+    "img": "https://i.scdn.co/image/ab67616d0000b2739e70c19f0ba689150592f940",
+    "url": "https://open.spotify.com/album/0zScQnw0u7RhedWRQIa3Yo",
+    "id": "0zScQnw0u7RhedWRQIa3Yo"
+   },
+   {
+    "title": "I Forgot How to Move",
+    "type": "single",
+    "date": "2026-12-04",
+    "img": "https://i.scdn.co/image/ab67616d0000b27333cd73e73725cb004c0bf90f",
+    "url": "https://open.spotify.com/album/4Lw2fuaQPYRYMS0joTNnRn",
+    "id": "4Lw2fuaQPYRYMS0joTNnRn"
+   },
+   {
+    "title": "Ashes in Blue",
+    "type": "single",
+    "date": "2026-11-27",
+    "img": "https://i.scdn.co/image/ab67616d0000b273e19d8638fbe9a6a758d2227c",
+    "url": "https://open.spotify.com/album/2yfpf5up40u4YfdZ0jXADl",
+    "id": "2yfpf5up40u4YfdZ0jXADl"
+   },
+   {
+    "title": "Wild Tommy Rain",
+    "type": "single",
+    "date": "2026-11-20",
+    "img": "https://i.scdn.co/image/ab67616d0000b2733c0335123b409303d35cdfbe",
+    "url": "https://open.spotify.com/album/7v7EXjWWVsRbxvLjgrp5WQ",
+    "id": "7v7EXjWWVsRbxvLjgrp5WQ"
+   },
+   {
+    "title": "Machinery of Stars",
+    "type": "single",
+    "date": "2026-11-13",
+    "img": "https://i.scdn.co/image/ab67616d0000b273c52d38c7e7dbe74259e99626",
+    "url": "https://open.spotify.com/album/2LVl4CKovkFDj8OsC0O8Ey",
+    "id": "2LVl4CKovkFDj8OsC0O8Ey"
+   },
+   {
+    "title": "Held Under Light",
+    "type": "single",
+    "date": "2026-11-06",
+    "img": "https://i.scdn.co/image/ab67616d0000b2731f80933aa1be5a63c891f08f",
+    "url": "https://open.spotify.com/album/7zu1HOJp0QPGnddKDtO838",
+    "id": "7zu1HOJp0QPGnddKDtO838"
+   },
+   {
+    "title": "Undertow",
+    "type": "single",
+    "date": "2026-09-25",
+    "img": "https://i.scdn.co/image/ab67616d0000b2739e35ac3212a98e5777effa1b",
+    "url": "https://open.spotify.com/album/7CDd9gb1ZoFsVNa8wo6ORN",
+    "id": "7CDd9gb1ZoFsVNa8wo6ORN"
+   },
+   {
+    "title": "Paper Radio",
+    "type": "single",
+    "date": "2026-09-11",
+    "img": "https://i.scdn.co/image/ab67616d0000b2732cd7908f6f7e7bb24ce892f3",
+    "url": "https://open.spotify.com/album/2V2RtjCJogOxEIOmyhbXMI",
+    "id": "2V2RtjCJogOxEIOmyhbXMI"
+   }
+  ],
   "rotwurm": [
    {
     "title": "Throat of Nothing",
@@ -157,88 +239,6 @@
     "url": "https://open.spotify.com/album/3I0EKS4epqxkR4pKA0OXxa",
     "id": "3I0EKS4epqxkR4pKA0OXxa"
    }
-  ],
-  "cometfall": [
-   {
-    "title": "Move Me, Great Power",
-    "type": "album",
-    "date": "2026-12-11",
-    "img": "https://i.scdn.co/image/ab67616d0000b2736458af5794c2afadd95233fd",
-    "url": "https://open.spotify.com/album/2BovNpYBE8qWUtWvkdO7eR",
-    "id": "2BovNpYBE8qWUtWvkdO7eR"
-   },
-   {
-    "title": "Paper and Hope",
-    "type": "album",
-    "date": "2026-10-16",
-    "img": "https://i.scdn.co/image/ab67616d0000b273accb136230bcd1873dd9b601",
-    "url": "https://open.spotify.com/album/3y9iOO9TnB2Eqo8YSUgSIT",
-    "id": "3y9iOO9TnB2Eqo8YSUgSIT"
-   },
-   {
-    "title": "Buried Elsewhere",
-    "type": "album",
-    "date": "2026-08-14",
-    "img": "https://i.scdn.co/image/ab67616d0000b2739e70c19f0ba689150592f940",
-    "url": "https://open.spotify.com/album/0zScQnw0u7RhedWRQIa3Yo",
-    "id": "0zScQnw0u7RhedWRQIa3Yo"
-   },
-   {
-    "title": "I Forgot How to Move",
-    "type": "single",
-    "date": "2026-12-04",
-    "img": "https://i.scdn.co/image/ab67616d0000b27333cd73e73725cb004c0bf90f",
-    "url": "https://open.spotify.com/album/4Lw2fuaQPYRYMS0joTNnRn",
-    "id": "4Lw2fuaQPYRYMS0joTNnRn"
-   },
-   {
-    "title": "Ashes in Blue",
-    "type": "single",
-    "date": "2026-11-27",
-    "img": "https://i.scdn.co/image/ab67616d0000b273e19d8638fbe9a6a758d2227c",
-    "url": "https://open.spotify.com/album/2yfpf5up40u4YfdZ0jXADl",
-    "id": "2yfpf5up40u4YfdZ0jXADl"
-   },
-   {
-    "title": "Wild Tommy Rain",
-    "type": "single",
-    "date": "2026-11-20",
-    "img": "https://i.scdn.co/image/ab67616d0000b2733c0335123b409303d35cdfbe",
-    "url": "https://open.spotify.com/album/7v7EXjWWVsRbxvLjgrp5WQ",
-    "id": "7v7EXjWWVsRbxvLjgrp5WQ"
-   },
-   {
-    "title": "Machinery of Stars",
-    "type": "single",
-    "date": "2026-11-13",
-    "img": "https://i.scdn.co/image/ab67616d0000b273c52d38c7e7dbe74259e99626",
-    "url": "https://open.spotify.com/album/2LVl4CKovkFDj8OsC0O8Ey",
-    "id": "2LVl4CKovkFDj8OsC0O8Ey"
-   },
-   {
-    "title": "Held Under Light",
-    "type": "single",
-    "date": "2026-11-06",
-    "img": "https://i.scdn.co/image/ab67616d0000b2731f80933aa1be5a63c891f08f",
-    "url": "https://open.spotify.com/album/7zu1HOJp0QPGnddKDtO838",
-    "id": "7zu1HOJp0QPGnddKDtO838"
-   },
-   {
-    "title": "Undertow",
-    "type": "single",
-    "date": "2026-09-25",
-    "img": "https://i.scdn.co/image/ab67616d0000b2739e35ac3212a98e5777effa1b",
-    "url": "https://open.spotify.com/album/7CDd9gb1ZoFsVNa8wo6ORN",
-    "id": "7CDd9gb1ZoFsVNa8wo6ORN"
-   },
-   {
-    "title": "Paper Radio",
-    "type": "single",
-    "date": "2026-09-11",
-    "img": "https://i.scdn.co/image/ab67616d0000b2732cd7908f6f7e7bb24ce892f3",
-    "url": "https://open.spotify.com/album/2V2RtjCJogOxEIOmyhbXMI",
-    "id": "2V2RtjCJogOxEIOmyhbXMI"
-   }
   ]
  },
  "artist_images": {
@@ -342,6 +342,18 @@
   ],
   "rotwurm": [
    {
+    "id": "F0fgkiBGaao",
+    "title": "I was the seed, I am the worm | rotwurm - They Took My Flesh (Lyric Video) #deathmetal",
+    "date": "2026-12-28",
+    "short": false
+   },
+   {
+    "id": "LP2XsFbyb5I",
+    "title": "Has bent the gods down to their knees | rotwurm - Black Star #deathmetal #shorts",
+    "date": "2026-12-28",
+    "short": true
+   },
+   {
     "id": "zIvuSfyxNlI",
     "title": "The sea stands up | rotwurm - Surface #deathmetal #shorts",
     "date": "2026-12-27",
@@ -418,21 +430,21 @@
     "title": "Black hill, silent still | Blood Is the Key #blackmetal #shorts",
     "date": "2026-12-21",
     "short": true
-   },
-   {
-    "id": "6wMjdwlnqBM",
-    "title": "Ten billion years from where you're watching | The Inverse Tide #blackmetal #shorts",
-    "date": "2026-12-20",
-    "short": true
-   },
-   {
-    "id": "bW57vSXl6DY",
-    "title": "Black water, black ice | rotwurm - Surface (Music Video) #deathmetal",
-    "date": "2026-12-20",
-    "short": false
    }
   ],
   "kimmo-ihanus": [
+   {
+    "id": "3NLJIai6b2k",
+    "title": "Scalpel Psalm by Napalm Cunt: raw guitar play-along #guitar",
+    "date": "2026-12-28",
+    "short": true
+   },
+   {
+    "id": "8f4QFJo0Je0",
+    "title": "Kimmo Ihanus - After Violet | piano quintet, score play-along",
+    "date": "2026-12-28",
+    "short": false
+   },
    {
     "id": "dIN59p0yh0I",
     "title": "Hollow Eyes - Cometfall: working on the vocals #singing",
@@ -510,18 +522,6 @@
     "title": "Kimmo Ihanus - Orbit (Solo Piano) | Performed by Maryna Buksha",
     "date": "2026-12-22",
     "short": false
-   },
-   {
-    "id": "xhWSX4s0ptc",
-    "title": "Buried Elsewhere - Cometfall: the intro riff, playing along #guitar",
-    "date": "2026-12-21",
-    "short": true
-   },
-   {
-    "id": "6vr3oueAc2w",
-    "title": "No Dominion: follow the piano quintet score #shorts",
-    "date": "2026-12-21",
-    "short": true
    }
   ]
  },
