@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
@@ -292,12 +292,27 @@
       "upcoming": []
     },
     "erizou": {
-      "name": "erizou",
-      "genres": [],
-      "spotify": null,
+      "name": "Erizou",
+      "genres": [
+        "EDM",
+        "progressive house",
+        "reggaeton",
+        "latin"
+      ],
+      "spotify": "https://open.spotify.com/artist/7GY9sAyIvttsZav3Xtn6v1",
       "website": null,
-      "same_as": [],
-      "stores": [],
+      "same_as": [
+        "https://open.spotify.com/artist/7GY9sAyIvttsZav3Xtn6v1",
+        "https://www.youtube.com/@erizou_official",
+        "https://www.instagram.com/erizou_official/",
+        "https://www.tiktok.com/@erizou_"
+      ],
+      "stores": [
+        {
+          "name": "Spotify",
+          "url": "https://open.spotify.com/artist/7GY9sAyIvttsZav3Xtn6v1"
+        }
+      ],
       "latest": {
         "title": "Lado oscuro",
         "type": "album",
@@ -309,6 +324,18 @@
           "title": "Lado oscuro",
           "type": "album",
           "date": "2026-07-03"
+        },
+        {
+          "title": "Lado Oscuro",
+          "type": "single",
+          "date": "2026-06-19",
+          "spotify_url": "https://open.spotify.com/track/0vJyGeOx1jZxCtS9vx7zNz"
+        },
+        {
+          "title": "Cántame",
+          "type": "single",
+          "date": "2026-06-05",
+          "spotify_url": "https://open.spotify.com/track/1d3x2hBppw08tpzukKQ3f1"
         }
       ],
       "upcoming": []
