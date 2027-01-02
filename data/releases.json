@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-02",
   "generator": "music-projects/tools/site-kimmoihanus/export.py",
   "artists": {
     "cometfall": {
@@ -286,9 +286,24 @@
       "website": null,
       "same_as": [],
       "stores": [],
-      "latest": null,
+      "latest": {
+        "title": "Hangman",
+        "type": "single",
+        "date": "2026-07-13"
+      },
       "next": null,
-      "released": [],
+      "released": [
+        {
+          "title": "Hangman",
+          "type": "single",
+          "date": "2026-07-13"
+        },
+        {
+          "title": "Sunday Bubble",
+          "type": "single",
+          "date": "2026-06-27"
+        }
+      ],
       "upcoming": []
     },
     "erizou": {
